@@ -1,0 +1,4 @@
+# Python >= 3.9
+networkx>=3.2
+numpy>=1.26
+scipy>=1.11   # scipy.optimize.milp (HiGHS) for the exact solver

@@ -1,0 +1,206 @@
+# Interpretation decisions
+
+Each entry: what the paper leaves open, what we chose, and why.
+Tags `[Dn]` appear in the code.
+
+## GHCEVS (Abu-Khzam et al., AI4I 2021) — `src/heuristics/ghcevs.py`
+
+**D1. Order of conflict triples.** The paper says only "find a conflict
+triple". Default: the first triple (u, v, w) with u < w, ordered by center v
+and then (u, w) in lexicographic order. That makes runs deterministic. With
+`rng=`, a uniformly random triple is picked each step (used for best-of-N in
+step 4).
+
+**D2. Polishing formula.** Used as printed, with OR in both rules:
+permanent if |N[u]∩N[v]|/|N(u)| ≥ P_Th **or** |N[u]∩N[v]|/|N(v)| ≥ P_Th;
+forbidden if either ratio ≤ F_Th. The rules apply to any pair, edge or
+non-edge. For an edge, u and v themselves lie in N[u]∩N[v], so the ratio can
+exceed 1. P_Th = 0.75 and F_Th = 0.25, as in all of the paper's experiments.
+
+**D3. When labels are computed.** The paper says polishing is "re-checked
+after each operation on affected edges". We recompute a pair's label from the
+current graph every time it's needed. The result is the same, and labels
+can also be revoked.
+
+**D4. Both labels hold.** Because of the OR, a pair can be both permanent and
+forbidden. Example: a degree-1 vertex x against any vertex two hops away
+gives ratio 1/1 ≥ 0.75 on one side and a small ratio on the other.
+Default: **forbidden wins** (`prefer="forb"`). If permanent wins, a pendant
+vertex next to a K5 gets pulled into the clique with 4 additions instead of
+1 op. On test sets, `prefer="perm"` gave slightly higher k (ER 168.5 vs
+167.7; planted 127.7 vs 126.1).
+
+**D5. Pseudocode lines 5–9 and ties.** We read lines 7–9 as "if deleting uv
+is cheapest, delete uv; else delete vw", not "delete both". Cost ties are
+broken in the pseudocode's order: add uw, then delete uv, then delete vw.
+
+**D6. Cost of adding uw.** The paper says "ops needed to connect the
+neighbors of each of u and w". We use the number of non-adjacent pairs {x, y}
+with x ∈ N[u], y ∈ N[w], x ≠ y. This includes uw itself, so the minimum
+is 1.
+
+**D7. Cost of deleting uv.** The paper says "min ops to disconnect the
+common neighbors of u and v from the other elements of N[u] or N[v]". We use
+1 + min(e(C, N[u] \ C \ {v}), e(C, N[v] \ C \ {u})), where C = N(u)∩N(v).
+In words: all common neighbors go with one endpoint, whichever needs fewer
+cuts.
+
+**D8. Labels do not restrict edits (default).** Labels are used only to
+detect splitting conflict triples. Otherwise the paper performs "the
+lowest-cost edge-editing operation", with no filter. The paper's
+preliminaries do define permanent = "cannot be deleted" and forbidden =
+"cannot be added", so that reading is available as `respect_labels=True`.
+It is much worse: on ER graphs k averaged 220 vs 168 (mean |E| = 176), with
+up to 4.8·|E| on dense graphs, which is worse than deleting every edge.
+Using it as the baseline would be a strawman.
+
+**D9. Termination (not in the paper).** Taken literally, the greedy loop
+can cycle (seen in tests: add 1–11, delete 1–11, …). Rules we added:
+- A pair we added may not be deleted, and a pair we deleted may not be
+  re-added. The paper itself mentions pairs becoming forbidden after a
+  deletion. Locks carry over to split copies: an added edge moves to the copy
+  that keeps it, and a deleted pair is locked for both copies.
+- If all three edits of a triple are locked: split v if splitting is
+  allowed; otherwise delete (the cheaper of uv and vw), ignoring the lock.
+  Deleted pairs are never re-added, so without splits the run always
+  terminates. Such steps are counted in `Result.info["fallbacks"]`.
+- `max_ops` safety cap (10·n² + 10). It was never hit in 1,000+ test runs
+  up to n = 60.
+
+**D10. Which endpoint is "u" in a split.** The paper says "w.l.o.g., let u be
+the vertex with the largest number of common neighbors with v
+(|N(u)∩N(v)| ≥ |N(w)∩N(v)|)". We read this as choosing between the two
+endpoints of the triple (ties go to the smaller id). Then N(v1) = N[u]∩N(v)
+and N(v2) = N(v) \ N(v1). This always puts u with v1 and w with v2, as the
+split definition requires (w ∉ N[u] because uw is a non-edge). Picking u
+among *all* neighbors of v could put w on the wrong side. Note: the
+CLAUDE.md summary says "neighbor of v with the most common neighbors"; the
+paper's formula compares only u and w.
+
+**D11. Split definition.** The paper prints "u ∈ N(v1) and v ∈ N(v2)"; this
+is a typo for w ∈ N(v2). Exclusive split: N(v1) and N(v2) partition N(v),
+and v1, v2 are not adjacent. One split costs 1 op.
+
+**D12. Copies stay apart (not in the paper).** An add is blocked if it
+would make two copies of the same original vertex adjacent or give them a
+common neighbor. The split definition requires N[v1]∩N[v2] = ∅, and we keep
+that true afterwards. Without this rule, dense ER graphs looped forever
+(split v, then re-add the copy, then split again; the graph grew from 18 to
+450+ vertices). It also means no final cluster contains the same vertex
+twice.
+
+**Polishing does not add edges.** The paper once says "an edge is added
+between u and v if they share adequately large number of common neighbors",
+but the rule itself only says "Set uv to permanent", and the pseudocode never
+adds edges during polishing. So polishing only labels pairs, and costs no
+ops.
+
+**Metric.** k = #adds + #deletes + #splits. Every edit found by the
+greedy counts, including edits of the same pair made by the D9 fallback.
+
+## Graph generators — `src/generators/`, presets in `configs/generators.json`
+
+**D13. Planted overlapping clusters** (`planted.py`). Shuffle the n vertices
+and cut them into clusters with sizes uniform in [smin, smax]; a short last
+piece is merged into the previous cluster. A fraction `overlap` of vertices
+then join om − 1 extra random clusters. The graph is the union of the
+cluster cliques. Noise: each within-cluster edge is deleted with probability
+p_del, and each other pair is added with probability p_add. Default preset:
+sizes 4–8, 15% of vertices in 2 clusters, p_del = 0.05, p_add = 0.02.
+
+**D14. Upper bound on k (`k_upper`)** (`base.certificate`). We build an
+explicit CEVS solution that turns G into the ground truth: undo every noise
+flip, then give each vertex in m clusters m − 1 splits. If two vertices
+share c ≥ 2 clusters, their single edge must exist c times, so c − 1 adds
+are needed. `k_upper` = length of that op list. The list is replayed in
+tests and must give exactly the ground-truth clusters, so the bound is
+certified. It is an upper bound, not the optimum.
+The certificate's splits are not forced to resolve a conflict triple. In
+practice they all did: 0 of 1,320 splits over 90 planted/LFR instances
+lacked one. Nested clusters (one side of the split would be empty) are
+handled by moving one shared neighbor over and re-adding its edge.
+
+**D15. BA / WS / ER** (`random_graphs.py`) follow Li et al. (TNNLS 2025,
+Sec. VI-C): BA with 4 edges per new node; WS with 6 nearest neighbors and
+rewiring probability 0.2; ER connected, with p = 0.175 / 0.150 / 0.125 for
+20 / 40 / 60 nodes. Connectedness is enforced by resampling with seeds
+seed·1000 + t. Li et al. use signed edge weights U(−1, 1). Ours are
+unweighted, as CEVS requires, so these graphs share only their topology.
+No ground truth.
+
+**D16. LFR with overlaps** (`lfr.py`). We use the same code as the
+secondary baseline (Abu-Khzam, Isenmann, Thoumi 2024, footnote 1):
+eXascaleInfolab/LFR-Benchmark_UndirWeightOvp, pinned at commit 30e3282 and
+built with `bash scripts/build_lfr.sh`. It is GPL-2, so it stays in
+`third_party/` and is only called as a program. Edge weights are ignored,
+with μ_w = μ_t. Preset: average degree 5, max degree 8, μ = 0.1,
+communities of 5–9 vertices, 15% of nodes in 2 communities. This was chosen
+over (6, 10, 6–10) because the communities are denser (0.55–0.73) and so
+closer to cliques. LFR communities are not cliques, so `k_upper` (the cost
+of reaching the ground truth) is loose. GHCEVS already beats it at
+n = 20–60.
+
+**D17. Seeds.** Each instance is fully determined by (family, n, seed, preset).
+LFR gets seed + 1 through its seed file, because it needs a seed > 0. The
+paper's own synthetic generator is not described, so we cannot reproduce
+its tables.
+
+## Exact solver — `src/exact/`
+
+**D18. What "optimal k" means, and why the formula is exact.** A solution
+ends as a family of clusters; vertex v appears in m_v ≥ 1 of them (as m_v
+copies), and c_uv = #clusters that contain both u and v. Then
+
+  k = Σ_v (m_v − 1) + Σ_{u<v} |c_uv − e_uv|,   e_uv = [uv ∈ E].
+
+- *Lower bound.* A split moves each edge of v to exactly one copy, so it
+  never changes the number of edges between copies of u and copies of v.
+  Only an add (+1) or a delete (−1) changes that number. The final cluster
+  graph has exactly c_uv such edges, and reaching m_v copies takes
+  m_v − 1 splits. So any operation sequence ending in that family costs at
+  least k.
+- *Achievable.* `certificate()` (D14) builds a legal sequence with exactly
+  k ops for any family. Tests replay it and check every split: both sides
+  non-empty, and the split separates a conflict pair (strict form).
+- WLOG, no cluster holds two copies of the same vertex, no cluster is
+  duplicated, and a vertex with other clusters is never also alone. Each of
+  these strictly raises k.
+
+**D19. First model: cluster-slot ILP** (`ilp.py`). K = n slots with
+membership variables. It is correct, but symmetric and weak: its lower bound
+stayed near 2 and it timed out (60 s) on ER graphs with 12 nodes. It is
+kept only as an independent cross-check on tiny graphs. K = n slots is an
+assumption; no mismatch was seen in validation.
+
+**D20. Main model: cluster-cover ILP** (`cover_ilp.py`). Rewriting D18:
+
+  k = Σ_C |C|(|C|+1)/2 + 2·#(edges in no cluster) − n − |E|.
+
+So we pick candidate clusters (binary x_C) such that every vertex is covered,
+and pay 2 for each uncovered edge. Only clusters that can appear in an
+optimal solution are listed:
+- (b) every v ∈ C has |C| ≤ 2·deg_C(v) + 1. Otherwise removing v from C
+  saves |C| and costs at most 2·deg_C(v) + 1, so k strictly drops.
+- (a) C is connected (if not, splitting C strictly lowers k). This follows
+  from (b), since (b) forces G[C] to have diameter ≤ 2.
+The enumeration grows sets from their smallest vertex, uses only vertices
+within distance 2, and prunes when some member cannot reach (b). It matches
+an exhaustive subset check on 70 random graphs. Solver: SciPy `milp`
+(HiGHS), with no extra dependencies.
+
+**D21. Validation.** (1) Every solution is replayed and checked (legal
+ops, strict splits, final clusters equal the chosen family). (2)
+`experiments/validate_exact.py` covers all 208 graphs with ≤ 6 nodes plus
+40 random 7-node graphs. The slot ILP and cover ILP agree on all 248.
+Brute-force search over op sequences (plain and strict splits) finished on
+227 of them (k ≤ 5; 94 optimal solutions use a split) and agrees on all 227,
+with 0 mismatches. The other 21 hit the brute-force budget (150k states or
+60 s) and are marked "skipped" in `results/validate_exact.csv`. In every
+checked case, strict splits gave the same optimum as loose ones.
+
+**D22. Running experiments gently.** Heavy scripts run at the lowest CPU
+priority, with 2 worker processes and per-graph caps (brute force: 150k
+states / 60 s; ILP: 300 s). A graph that hits a cap is recorded, not
+retried. Rows are appended to the CSV as they finish, so a stopped run
+resumes where it left off (`experiments/common.py`). The first validation
+run, with 10 workers and no cap, used all 16 GB of RAM and was stopped.

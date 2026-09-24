@@ -204,3 +204,32 @@ states / 60 s; ILP: 300 s). A graph that hits a cap is recorded, not
 retried. Rows are appended to the CSV as they finish, so a stopped run
 resumes where it left off (`experiments/common.py`). The first validation
 run, with 10 workers and no cap, used all 16 GB of RAM and was stopped.
+
+## Non-learned baselines — `src/heuristics/`, `experiments/baselines.py`
+
+**D23. Best-of-N GHCEVS** (`best_of_n.py`). Run 0 is plain GHCEVS; runs
+1..N−1 pick a uniformly random conflict triple at each step (D1). We keep the
+smallest k. Seeds are fixed, and an optional time budget allows equal-time
+comparisons. N = 10 matches RL's H = 10 ensemble; N = 50 is a stronger
+version. "ghcevs_re" re-scores GHCEVS's final clusters with the exact cost
+formula (D18), which shows how many of its ops were wasted.
+
+**D24. Local search** (`local_search.py`). This is our own design, not from
+a paper (no published CEVS local search was found). It works on the cluster
+family with the exact cost of D18; a vertex in no cluster counts as a
+singleton. Moves: add v to a cluster (a split), remove v from a cluster
+(a cluster left with 1 vertex is dissolved), move v between clusters, merge
+two touching clusters, and make a pair cluster from an uncovered edge. Each
+move's cost change is computed incrementally; tests check it against a full
+recomputation over 8k+ random moves. Search: best-improvement per vertex
+in random order until no improvement, then a perturbation (3 random
+vertices each drop all their clusters or join a neighbor's cluster), then
+descend again. We keep the best solution and restart from it if a round
+ends worse. Start: GHCEVS's clusters. The output is turned into a legal op
+list with `certificate()`.
+
+**D25. Budgets and reproducibility.** Time budgets (1 s, 5 s) are used for
+fair equal-time comparisons, but the result then depends on machine speed.
+For exact reproducibility use `max_iters` (tested). The time-limited ILP
+(`ilp5`) caps the HiGHS time at 5 s; enumerating candidate clusters is not
+part of that cap. All runtimes are recorded.

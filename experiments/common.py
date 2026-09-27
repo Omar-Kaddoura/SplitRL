@@ -7,10 +7,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def be_gentle():
-    """Lowest CPU priority: the OS serves every other app first."""
+    """Lowest CPU priority: the OS serves every other app first.
+    Works on Linux/macOS (nice) and Windows (IDLE priority class)."""
     try:
-        os.nice(19)
-    except OSError:
+        if os.name == "nt":
+            import ctypes
+            IDLE_PRIORITY_CLASS = 0x40
+            k32 = ctypes.windll.kernel32
+            k32.SetPriorityClass(k32.GetCurrentProcess(), IDLE_PRIORITY_CLASS)
+        else:
+            os.nice(19)
+    except (OSError, AttributeError):
         pass
 
 

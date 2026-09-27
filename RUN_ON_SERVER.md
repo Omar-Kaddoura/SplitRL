@@ -6,6 +6,30 @@ has room to help (see DECISIONS.md D26).
 
 This test uses **CPU only**; the GPU is not needed yet.
 
+## 0. Windows: use WSL (recommended)
+
+WSL runs Ubuntu Linux inside Windows; after it is installed, every command in
+this guide works unchanged (and it is the easiest route to the GPU for RL later).
+
+1. Open **PowerShell as Administrator** and run: `wsl --install -d Ubuntu`
+2. Restart the PC. Ubuntu opens and asks for a new username and password.
+3. In the Ubuntu window, install the basics:
+   ```bash
+   sudo apt update && sudo apt install -y python3 python3-pip python3-venv git g++ make
+   ```
+4. Continue with step 1 below **inside the Ubuntu window**. Keep the project in
+   the Linux home folder (`cd ~`), not under `/mnt/c/...` (much faster).
+5. WSL stops when all Ubuntu windows are closed and idle. For the long run,
+   keep one Ubuntu window open (minimised is fine) and stop Windows from
+   sleeping (Settings > System > Power > Sleep: Never, while it runs).
+
+Newer Ubuntu may refuse `pip install` system-wide; then use a virtual env:
+`python3 -m venv .venv && source .venv/bin/activate` (and use `python` after that).
+
+Without WSL (native Windows): use `python` instead of `python3`, skip
+`build_lfr.sh` (it needs a C++ compiler) and add `--families ba ws er planted`
+to the run command; start it with `start /B python -u -m experiments.large_scaling ...`.
+
 ## 1. Setup (once)
 
 ```bash

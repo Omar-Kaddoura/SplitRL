@@ -197,6 +197,7 @@ class LSResult:
     runtime: float
     iterations: int
     start_k: int
+    checkpoints: dict = None    # seconds -> best k found by then
 
 
 def descend(state, rng, deadline):
@@ -230,10 +231,15 @@ def perturb(state, rng, strength):
                 state.apply(("add", v, rng.choice(sorted(near))))
 
 
-def local_search(G, start_clusters, time_budget=1.0, max_iters=None, seed=0, strength=3):
+def local_search(G, start_clusters, time_budget=1.0, max_iters=None, seed=0, strength=3,
+                 checkpoints=()):
     """Iterated local search from a start family (e.g. GHCEVS's clusters).
-    Stops after time_budget seconds or max_iters perturbation rounds."""
+    Stops after time_budget seconds or max_iters perturbation rounds.
+    checkpoints: times (s) at which to record the best k so far, so one run
+    gives e.g. the 10 s and 60 s results."""
     t0 = time.perf_counter()
+    marks = sorted(t for t in checkpoints if t <= time_budget)
+    seen = {}
     deadline = t0 + time_budget
     rng = random.Random(seed)
     state = ClusterState(G, start_clusters)
@@ -250,8 +256,13 @@ def local_search(G, start_clusters, time_budget=1.0, max_iters=None, seed=0, str
                 best_k, best_fam = state.cost, state.family()
         else:
             state = ClusterState(G, best_fam)         # restart from the best
+        while marks and time.perf_counter() - t0 >= marks[0]:
+            seen[marks.pop(0)] = best_k
+    for t in marks:                                   # budget ended before these marks
+        seen[t] = best_k
     assert cevs_cost(G, best_fam) == best_k, "incremental cost drifted"
     ops = certificate(G, best_fam)
     return LSResult(k=best_k, clusters=best_fam, ops=ops,
                     n_split=sum(o[0] == "split" for o in ops),
-                    runtime=time.perf_counter() - t0, iterations=it, start_k=start_k)
+                    runtime=time.perf_counter() - t0, iterations=it, start_k=start_k,
+                    checkpoints=seen)

@@ -233,3 +233,18 @@ fair equal-time comparisons, but the result then depends on machine speed.
 For exact reproducibility use `max_iters` (tested). The time-limited ILP
 (`ilp5`) caps the HiGHS time at 5 s; enumerating candidate clusters is not
 part of that cap. All runtimes are recorded.
+
+## Large-graph scaling test — `experiments/large_scaling.py`, `configs/large_scaling.json`
+
+**D26. Why and how.** At n = 20-60, local search is within about 0-2% of
+optimal and the exact ILP solves everything, so RL has no room there (step 5
+question). This test measures that on n = 200, 500, 1,000, 2,000 (5 families,
+5 seeds). Presets: BA, WS and LFR keep the same parameters. ER p and planted
+p_add are scaled with n so that the average degree (about 8) and the noise
+per vertex (about 1.2 random neighbors) match n = 60; otherwise large ER and
+planted graphs would be much denser. Methods per graph: GHCEVS, best-of-10
+(capped at 60 s), one local-search run of 60 s (best k also recorded at 1 s
+and 10 s), and the cover ILP with a 30 min limit (best k and lower bound).
+Gaps are measured against the ILP lower bound, which equals the optimum when
+the ILP finishes. The run is designed for the server (RUN_ON_SERVER.md) and is
+resumable; a graph that fails is recorded with its error, not retried.

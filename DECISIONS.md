@@ -260,3 +260,12 @@ never wait for input. Consequence: LFR graphs from the Mac and from the
 GPU PC may differ. Within one experiment, all methods always run on the same
 generated graphs, so comparisons stay fair. For the final paper, generate the
 datasets once on one machine and save them.
+
+**D28. Patched LFR build.** The real cause of the WSL hang: four LFR
+functions are declared `int` but have no `return` (undefined behavior).
+GCC -O3 on Linux compiled this into an endless loop at the end of every run;
+clang on macOS did not. `scripts/build_lfr.sh` now runs `scripts/patch_lfr.py`,
+which adds `return 0;` to those four functions (print.cpp: 2, histograms.cpp:
+2) before building. On macOS the patched build gives identical graphs (12/12
+checked), so earlier results are unaffected. D27's timeout/retry stays as a
+safety net.

@@ -248,3 +248,15 @@ and 10 s), and the cover ILP with a 30 min limit (best k and lower bound).
 Gaps are measured against the ILP lower bound, which equals the optimum when
 the ILP finishes. The run is designed for the server (RUN_ON_SERVER.md) and is
 resumable; a graph that fails is recorded with its error, not retried.
+
+**D27. LFR can hang; graphs are machine-dependent.** On WSL/Ubuntu the LFR
+program looped forever on a 20-node preset that works on macOS. The same seed
+can take a different path on another compiler or platform, and LFR is known
+to loop when its constraints are hard to meet at small N. The wrapper
+therefore stops each attempt after 20 s and retries with the next seed of a
+fixed list (seed + 1, then 1,000,003·(seed + 1) + t, t = 1..4), and stores the
+LFR seed actually used in `params["lfr_seed"]`. stdin is closed so LFR can
+never wait for input. Consequence: LFR graphs from the Mac and from the
+GPU PC may differ. Within one experiment, all methods always run on the same
+generated graphs, so comparisons stay fair. For the final paper, generate the
+datasets once on one machine and save them.

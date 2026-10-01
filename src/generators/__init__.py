@@ -14,8 +14,12 @@ def make(family, seed, **params) -> Instance:
 def from_config(cfg, family, n, seed) -> Instance:
     """Build an instance of `family` with n nodes from a configs/generators.json dict."""
     p = dict(cfg["families"][family])
+    gen = p.pop("gen", family)                     # a preset may reuse another generator
     p = {k: (v[str(n)] if isinstance(v, dict) else v) for k, v in p.items()}
-    if family == "lfr":
+    if gen == "lfr":
         p["on"] = round(p.pop("on_frac") * n)
-        return make(family, seed, N=n, **p)
-    return make(family, seed, n=n, **p)
+        inst = make(gen, seed, N=n, **p)
+    else:
+        inst = make(gen, seed, n=n, **p)
+    inst.family = family
+    return inst

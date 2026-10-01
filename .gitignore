@@ -22,3 +22,9 @@ results/big/
 checkpoints/
 runs/
 *.pt
+
+# Downloaded datasets (fetched by scripts/get_*.sh)
+data/
+
+# Local Claude Code files (council notes, etc.)
+.claude/

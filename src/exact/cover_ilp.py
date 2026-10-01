@@ -78,11 +78,11 @@ def candidate_clusters(G, max_nodes=20_000_000):
     return out, count
 
 
-def solve_cover(G, time_limit=600) -> ExactResult:
+def solve_cover(G, time_limit=600, max_nodes=20_000_000) -> ExactResult:
     t0 = time.perf_counter()
     n = G.number_of_nodes()
     assert sorted(G.nodes()) == list(range(n))
-    cands, _ = candidate_clusters(G)
+    cands, _ = candidate_clusters(G, max_nodes=max_nodes)
     edges = sorted(tuple(sorted(e)) for e in G.edges())
     eidx = {e: i for i, e in enumerate(edges)}
     nc, ne = len(cands), len(edges)

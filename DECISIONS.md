@@ -332,3 +332,20 @@ step that finds the cluster with the most positive reduced value.
   optimum (LP relaxation is tight). On the hardest one (planted, n = 40) it
   reaches the optimum, 31, in ≤ 180 s. Never above the optimum in 25 random
   small graphs.
+
+## Dense headroom test (Phase 1) — `experiments/dense_headroom.py`
+
+**D36. Instances and procedure.** Dense presets (`configs/dense.json`, n = 40,
+60, 100, seeds 0–2): planted overlapping groups of 8–20 vertices (25% of
+vertices in two groups, 10% of in-group edges deleted, 5% random edges
+added), ER with p = 0.3 and 0.5, and dense overlapping LFR (average degree
+15, communities 12–25). Densities 15–51%. Real graphs: the PACE 2021 Cluster
+Editing exact-track instances with n ≤ 100 (47 graphs, median density 0.40),
+fetched at a pinned commit by `scripts/get_pace2021.sh` (data stays out of
+git). Per graph: GHCEVS; local search for 120 s (best k also recorded at 1,
+10, 60 s) plus 2 more seeds, giving the best-known value; an exact cover-ILP
+attempt (300 s, at most 3M candidate-search steps); and the column-generation
+lower bound of D35 (900 s). The headline number is the gap between local
+search (60 s) and the proven lower bound. The decision rule from the plan:
+if local search is within about 1% of the bound on (almost) all dense graphs,
+RL has little room and the plan is reconsidered before building RL.

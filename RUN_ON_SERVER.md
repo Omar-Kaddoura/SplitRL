@@ -84,3 +84,37 @@ git add results/large_scaling.csv
 git commit -m "Large-graph scaling results"
 git push
 ```
+
+
+---
+
+# Dense headroom test (Phase 1): does RL have room?
+
+Question: on dense graphs, how far is local search from a **proven lower
+bound**? Details in DECISIONS.md D35-D36. CPU only.
+
+```bash
+git pull
+bash scripts/get_pace2021.sh            # downloads the PACE 2021 graphs (13 MB)
+python3 -m tests.test_twoclub && python3 -m tests.test_lower_bounds
+```
+
+Smoke test first (a few minutes):
+
+```bash
+python3 -u -m experiments.dense_headroom --sources pace --pace-max-n 12 \
+  --ls-time 5 --ls-marks 1 --ls-seeds 1 --exact-time 20 --lb-time 60 \
+  --workers 1 --out results/dense_smoke.csv
+```
+
+Full run (83 graphs; worst case about 26 min per graph, so about 12 h with
+3 workers; usually much less):
+
+```bash
+nohup python3 -u -m experiments.dense_headroom --workers 3 > results/dense_headroom.log 2>&1 &
+tail -5 results/dense_headroom.log                       # progress
+python3 -m experiments.dense_headroom --summary-only      # table at any time
+```
+
+Resume after a stop: run the same command again. When done, push only
+`results/dense_headroom.csv`.

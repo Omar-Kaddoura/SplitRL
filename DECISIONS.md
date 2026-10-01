@@ -309,3 +309,26 @@ use {v, lowest-degree neighbour}. Each round removes ≥ 1 edge or ≥ 1 isolate
 vertex from the unassigned graph, so the loop terminates. The outside copy of
 a split vertex stays unassigned. Algorithm 1 (2CCED, no splitting) is not
 implemented: as printed its loop never ends, and it is not needed.
+
+## Lower bounds for dense graphs — `src/exact/lower_bounds.py`
+
+**D35. Column-generation LP bound.** The exact cover ILP fails on dense graphs
+because listing candidate clusters explodes (e.g. 60 nodes at 30% density).
+We solve the LP relaxation of the same cover model over *all* vertex sets by
+column generation: a master LP over the clusters found so far, plus a pricing
+step that finds the cluster with the most positive reduced value.
+- Pricing: fast local search (add/remove a vertex) from every vertex and the
+  recent columns, then an exact MILP. The MILP is pruned safely: in a best
+  cluster of size s ≥ 2, every member u has μ_u + Σ_{e∋u} π_e ≥ s ≥ 2 (else
+  removing u is better), so other vertices are dropped and s ≤ max of that
+  value. Tested against brute force over all subsets (40 random cases).
+- Bound valid at every iteration: max of a Lagrangian bound
+  (Σμ + Σπ − δ·(n + UB), using |S| ≤ n + #splits ≤ n + UB) and a Farley bound
+  (Σμ + Σπ)/(1 + δ), where δ is the MILP's *upper* bound on the pricing
+  optimum. So a time-limited run still returns a proven bound.
+- Wentges dual smoothing (α = 0.7, reset to 0 after a mis-pricing) fixes the
+  degeneracy that stalled convergence on dense planted graphs.
+- Results: on all 10 sparse preset graphs (n = 20, 40) the bound equals the
+  optimum (LP relaxation is tight). On the hardest one (planted, n = 40) it
+  reaches the optimum, 31, in ≤ 180 s. Never above the optimum in 25 random
+  small graphs.

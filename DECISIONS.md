@@ -269,3 +269,43 @@ which adds `return 0;` to those four functions (print.cpp: 2, histograms.cpp:
 2) before building. On macOS the patched build gives identical graphs (12/12
 checked), so earlier results are unaffected. D27's timeout/retry stays as a
 safety net.
+
+## 2-club heuristic (2CCEDVS) — `src/heuristics/twoclub.py`
+
+Reimplemented from Abu-Khzam, Isenmann, Thoumi (arXiv:2412.02704, Sec. 3,
+Algorithm 2); no code was published and the authors were not contacted.
+Problem: reach a disjoint union of 2-clubs with the fewest edge deletions +
+vertex splits (no additions).
+
+**D29. 2-club = induced diameter ≤ 2.** The paper says "any two vertices
+within distance s"; we use the standard definition (distance measured inside
+the group), which is what a disjoint union of 2-clubs requires.
+
+**D30. Random walk.** H_v = closed 2-neighbourhood of v (current graph), edges
+weight 1 both ways, plus an arc u → v for each u at distance 2, weighted by
+u's neighbours outside N2[v]. "Multiply the 8th power of the transition matrix
+by e_v" is read as the distribution of an 8-step walk started at v
+(p = e_vᵀ P⁸); vertices are ranked by it, ties by smaller id. numpy 2.0 on
+Apple Accelerate emits false overflow warnings for this product at ≥ 32
+vertices; the results were checked against a pure-Python product on 4,075
+walks and match, so warnings are silenced only there and the result is
+asserted to be a probability distribution.
+
+**D31. Prefix choice.** All prefixes of the ranking that are 2-clubs are
+scored: (#members with an outside neighbour) / |X| (one deletion if one
+outside edge, else one split). Ties go to the **larger** prefix.
+
+**D32. Degenerate singleton.** The prefix {v} is skipped when v has ≥ 2
+neighbours: the paper's rule would "split" v into an isolated copy and a copy
+with all neighbours, which costs 1 and changes nothing.
+
+**D33. Seeds.** Unassigned vertex of minimum degree (ties: smaller id) and of
+maximum degree (ties: smaller id); degrees in the current graph. If both are
+the same vertex, one seed. Between seeds, strict "<" keeps the first, as in
+the pseudocode.
+
+**D34. Fallback and termination.** If no prefix qualifies (not seen in tests),
+use {v, lowest-degree neighbour}. Each round removes ≥ 1 edge or ≥ 1 isolated
+vertex from the unassigned graph, so the loop terminates. The outside copy of
+a split vertex stays unassigned. Algorithm 1 (2CCED, no splitting) is not
+implemented: as printed its loop never ends, and it is not needed.

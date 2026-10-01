@@ -186,11 +186,13 @@ def _price_exact(n, edges, mu, pi, time_limit):
 
 
 def cevs_lower_bound(G, init_clusters=(), ub=None, time_limit=300, smoothing=0.7,
-                     pricing_time=60, max_iters=10_000) -> LowerBound:
+                     pricing_time=60, max_iters=10_000, progress=None) -> LowerBound:
     """Column-generation lower bound on the optimal CEVS k.
     init_clusters: clusters of a good solution (e.g. local search) as starting
     columns. ub: value of any known solution (needed for the bound before
-    convergence; defaults to |E|, the cost of deleting every edge)."""
+    convergence; defaults to |E|, the cost of deleting every edge).
+    progress: optional callback(iteration, proven_lb, lp_value, seconds), called
+    once per iteration (k scale), for live progress output."""
     t0 = time.perf_counter()
     n, m = G.number_of_nodes(), G.number_of_edges()
     assert sorted(G.nodes()) == list(range(n))
@@ -232,6 +234,8 @@ def cevs_lower_bound(G, init_clusters=(), ub=None, time_limit=300, smoothing=0.7
             best_lag, center = lag, (smu.copy(), spi.copy())
         if C is not None and value(C, mu, pi) > 1e-7:
             added += M.add(C)
+        if progress is not None:
+            progress(it, max(0, math.ceil(best_lag + const - 1e-6)), lp + const, time.perf_counter() - t0)
         if added == 0:
             if alpha > 0:                          # mis-pricing: next round uses the true duals
                 alpha = 0.0

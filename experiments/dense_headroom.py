@@ -14,10 +14,11 @@ Examples:
 """
 import argparse
 import json
-import math
+import multiprocessing
 import statistics as st
 import time
 import traceback
+from datetime import datetime
 from multiprocessing import Pool
 
 import networkx as nx
@@ -29,6 +30,16 @@ from src.generators import from_config
 from src.generators.pace import pace_instances
 from src.heuristics.ghcevs import ghcevs
 from src.heuristics.local_search import local_search
+
+
+def log(msg):
+    """Timestamped progress line; flushed so `tail -f` on the log shows it at once."""
+    print(f"[{datetime.now():%H:%M:%S}] {msg}", flush=True)
+
+
+def fmt(sec):
+    sec = int(sec)
+    return f"{sec // 3600}h{sec % 3600 // 60:02d}m" if sec >= 3600 else f"{sec // 60}m{sec % 60:02d}s"
 
 
 def instances(a):
@@ -56,24 +67,30 @@ def job(args):
     be_gentle()
     src, fam, n, seed = spec
     row = dict(source=src, family=fam, n=n, seed=seed)
+    tag = f"{fam} n={n} seed={seed}" if src == "synthetic" else f"PACE {fam} (n={n})"
     t_all = time.perf_counter()
     try:
         G = load(spec, a)
         row.update(m=G.number_of_edges(), density=round(nx.density(G), 3))
+        log(f"  start   {tag}: {G.number_of_edges()} edges, density {row['density']}")
         gh = ghcevs(G)
         row.update(ghcevs=gh.k)
+        log(f"  {tag}: GHCEVS k={gh.k}; local search 1/{a.ls_seeds} ({a.ls_time:g}s)")
         marks = sorted(set(a.ls_marks) | {a.ls_time})
         ls = local_search(G, gh.clusters, time_budget=a.ls_time, seed=seed, checkpoints=marks)
         for t in marks:
             row[f"ls_{t:g}s"] = ls.checkpoints.get(t, ls.k)
         best, best_clusters = ls.k, ls.clusters
+        log(f"  {tag}: local search 1/{a.ls_seeds} k={ls.k}")
         for extra in range(1, a.ls_seeds):
             r = local_search(G, gh.clusters, time_budget=a.ls_time, seed=1000 * extra + seed)
             if r.k < best:
                 best, best_clusters = r.k, r.clusters
+            log(f"  {tag}: local search {extra + 1}/{a.ls_seeds} k={r.k} (best {best})")
         row["best_known"] = min(best, gh.k)
         opt = None
         if a.exact_time > 0:
+            log(f"  {tag}: exact solver attempt (up to {a.exact_time:g}s)")
             try:
                 ex = solve_cover(G, time_limit=a.exact_time, max_nodes=a.exact_max_nodes)
                 if ex.optimal:
@@ -81,9 +98,19 @@ def job(args):
                 row["exact_status"] = "optimal" if ex.optimal else "time limit"
             except RuntimeError:
                 row["exact_status"] = "too many candidate clusters"
+            log(f"  {tag}: exact solver -> {row['exact_status']}" + (f", optimum {opt}" if opt is not None else ""))
         row["opt"] = opt if opt is not None else ""
+        log(f"  {tag}: lower bound (up to {fmt(a.lb_time)}), best known = {row['best_known']}")
+        last = [0.0]
+
+        def lb_progress(it, lb_now, lp_now, sec):
+            if sec - last[0] >= 30:
+                last[0] = sec
+                log(f"  {tag}: lower bound {fmt(sec)}: proven >= {lb_now}, LP {lp_now:.1f}, "
+                    f"best known {row['best_known']} (iteration {it})")
+
         lb = cevs_lower_bound(G, init_clusters=best_clusters, ub=row["best_known"],
-                              time_limit=a.lb_time, pricing_time=min(120, a.lb_time))
+                              time_limit=a.lb_time, pricing_time=min(120, a.lb_time), progress=lb_progress)
         row.update(lb=lb.lb, lb_converged=lb.converged, lp_value=round(lb.lp_value, 2),
                    lb_iters=lb.iterations, t_lb=round(lb.runtime, 1))
         if opt is not None and lb.lb > opt:
@@ -154,13 +181,29 @@ def main():
     if not a.summary_only:
         done = load_done(out, ["source", "family", "n", "seed"])
         todo = [(s, a) for s in instances(a) if tuple(map(str, s)) not in done]
-        print(f"{len(done)} graphs already in {a.out}; {len(todo)} to run with {a.workers} workers", flush=True)
+        total = len(todo)
+        log(f"{len(done)} graphs already in {a.out}; {total} to run with {a.workers} workers")
+        t0, finished, times = time.perf_counter(), 0, []
         with Pool(a.workers) as pool:
-            for r in pool.imap_unordered(job, todo):
+            it = pool.imap_unordered(job, todo)
+            while finished < total:
+                try:
+                    r = it.next(timeout=60)
+                except multiprocessing.TimeoutError:          # heartbeat once a minute
+                    el = time.perf_counter() - t0
+                    eta = (f", about {fmt(st.mean(times) * (total - finished) / a.workers)} left"
+                           if times else "")
+                    log(f"... running: {finished}/{total} graphs done, {fmt(el)} elapsed{eta}")
+                    continue
+                finished += 1
+                times.append(r["t_total"])
                 append_row(out, normalise(r, marks))
-                msg = "ERROR" if r["error"] else (f"ls={r.get(f'ls_{a.ls_time:g}s')} best={r.get('best_known')} "
-                                                  f"lb={r.get('lb')} ({'tight' if r.get('lb_converged') else 'not converged'})")
-                print(f"{r['source']:9s} {r['family']:14s} n={r['n']:3} seed={r['seed']} {msg} [{r['t_total']}s]", flush=True)
+                msg = "ERROR (see CSV)" if r["error"] else (
+                    f"local search {r.get(f'ls_{a.ls_time:g}s')}, best {r.get('best_known')}, "
+                    f"lower bound {r.get('lb')} ({'proven optimal' if str(r.get('lb')) == str(r.get('best_known')) else 'gap remains'})")
+                eta = fmt(st.mean(times) * (total - finished) / a.workers)
+                log(f"DONE {finished}/{total}: {r['family']} n={r['n']} seed={r['seed']}: {msg} "
+                    f"[{fmt(r['t_total'])}; about {eta} left]")
     summary(out, marks)
 
 

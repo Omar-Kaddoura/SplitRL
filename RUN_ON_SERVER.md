@@ -112,8 +112,16 @@ Full run (83 graphs; worst case about 26 min per graph, so about 12 h with
 
 ```bash
 nohup python3 -u -m experiments.dense_headroom --workers 3 > results/dense_headroom.log 2>&1 &
-tail -5 results/dense_headroom.log                       # progress
+tail -f results/dense_headroom.log                       # watch live (Ctrl-C stops watching, not the run)
 python3 -m experiments.dense_headroom --summary-only      # table at any time
+```
+
+The log shows a timestamped line for every step of every graph (GHCEVS, each
+local-search run, the exact attempt, the lower bound every 30 s with its
+current value), a "DONE i/N" line with the result and an estimate of the time
+left after each graph, and a heartbeat line every minute.
+
+```bash
 ```
 
 Resume after a stop: run the same command again. When done, push only

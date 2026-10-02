@@ -15,7 +15,9 @@ Examples:
 import argparse
 import json
 import multiprocessing
+import resource
 import statistics as st
+import sys
 import time
 import traceback
 from datetime import datetime
@@ -46,7 +48,7 @@ def instances(a):
     if "synthetic" in a.sources:
         cfg = json.loads((ROOT / a.config).read_text())
         for n in a.sizes or cfg["sizes"]:
-            for fam in cfg["families"]:
+            for fam in a.families or cfg["families"]:
                 for s in a.seeds:
                     yield ("synthetic", fam, n, s)
     if "pace" in a.sources:
@@ -92,12 +94,15 @@ def job(args):
         if a.exact_time > 0:
             log(f"  {tag}: exact solver attempt (up to {a.exact_time:g}s)")
             try:
-                ex = solve_cover(G, time_limit=a.exact_time, max_nodes=a.exact_max_nodes)
+                ex = solve_cover(G, time_limit=a.exact_time, max_nodes=a.exact_max_nodes,
+                                 max_candidates=a.exact_max_candidates)
                 if ex.optimal:
                     opt = ex.k
                 row["exact_status"] = "optimal" if ex.optimal else "time limit"
             except RuntimeError:
                 row["exact_status"] = "too many candidate clusters"
+            except Exception as e:                     # never lose the graph's other results
+                row["exact_status"] = f"error: {type(e).__name__}: {e}"[:200]
             log(f"  {tag}: exact solver -> {row['exact_status']}" + (f", optimum {opt}" if opt is not None else ""))
         row["opt"] = opt if opt is not None else ""
         log(f"  {tag}: lower bound (up to {fmt(a.lb_time)}), best known = {row['best_known']}")
@@ -119,12 +124,15 @@ def job(args):
     except Exception:
         row["error"] = traceback.format_exc(limit=3).replace("\n", " | ")[:500]
     row["t_total"] = round(time.perf_counter() - t_all, 1)
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss      # KB on Linux, bytes on macOS
+    row["peak_mem_mb"] = round(rss / 1024 if sys.platform != "darwin" else rss / 2**20)
     return row
 
 
 def normalise(row, marks):
     cols = (["source", "family", "n", "seed", "m", "density", "ghcevs"] + [f"ls_{t:g}s" for t in marks] +
-            ["best_known", "exact_status", "opt", "lb", "lb_converged", "lp_value", "lb_iters", "t_lb", "error", "t_total"])
+            ["best_known", "exact_status", "opt", "lb", "lb_converged", "lp_value", "lb_iters", "t_lb", "error",
+             "t_total", "peak_mem_mb"])
     return {c: row.get(c, "") for c in cols}
 
 
@@ -162,15 +170,19 @@ def main():
     p.add_argument("--config", default="configs/dense.json")
     p.add_argument("--sources", nargs="*", default=["synthetic", "pace"])
     p.add_argument("--sizes", type=int, nargs="*")
+    p.add_argument("--families", nargs="*", help="only these synthetic presets (default: all)")
     p.add_argument("--seeds", type=int, nargs="*", default=[0, 1, 2])
     p.add_argument("--pace-max-n", type=int, default=100)
     p.add_argument("--pace-min-density", type=float, default=0.0)
-    p.add_argument("--workers", type=int, default=2)
+    p.add_argument("--workers", type=int, default=2,
+                   help="graphs in parallel; each dense n=100 graph can need several GB (see RUN_ON_SERVER.md)")
     p.add_argument("--ls-time", type=float, default=120)
     p.add_argument("--ls-marks", type=float, nargs="*", default=[1, 10, 60])
     p.add_argument("--ls-seeds", type=int, default=3, help="local-search runs per graph (best = best known)")
     p.add_argument("--exact-time", type=float, default=300)
     p.add_argument("--exact-max-nodes", type=int, default=3_000_000)
+    p.add_argument("--exact-max-candidates", type=int, default=200_000,
+                   help="give up the exact attempt beyond this many candidate clusters (memory guard)")
     p.add_argument("--lb-time", type=float, default=900)
     p.add_argument("--out", default="results/dense_headroom.csv")
     p.add_argument("--summary-only", action="store_true")
@@ -184,7 +196,7 @@ def main():
         total = len(todo)
         log(f"{len(done)} graphs already in {a.out}; {total} to run with {a.workers} workers")
         t0, finished, times = time.perf_counter(), 0, []
-        with Pool(a.workers) as pool:
+        with Pool(a.workers, maxtasksperchild=1) as pool:     # fresh process per graph frees memory
             it = pool.imap_unordered(job, todo)
             while finished < total:
                 try:
@@ -203,7 +215,7 @@ def main():
                     f"lower bound {r.get('lb')} ({'proven optimal' if str(r.get('lb')) == str(r.get('best_known')) else 'gap remains'})")
                 eta = fmt(st.mean(times) * (total - finished) / a.workers)
                 log(f"DONE {finished}/{total}: {r['family']} n={r['n']} seed={r['seed']}: {msg} "
-                    f"[{fmt(r['t_total'])}; about {eta} left]")
+                    f"[{fmt(r['t_total'])}, peak {r.get('peak_mem_mb')} MB; about {eta} left]")
     summary(out, marks)
 
 

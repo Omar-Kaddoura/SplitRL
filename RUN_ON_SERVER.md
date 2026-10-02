@@ -91,7 +91,11 @@ git push
 # Dense headroom test (Phase 1): does RL have room?
 
 Question: on dense graphs, how far is local search from a **proven lower
-bound**? Details in DECISIONS.md D35-D36. CPU only.
+bound**? Details in DECISIONS.md D35-D39. CPU only.
+
+**Memory:** a dense n = 100 graph can need several GB (the first run reached
+7 GB per worker before the fixes in D39). Use `--workers 2` on a 16 GB machine,
+and `--workers 1` if `free -g` shows less than about 8 GB available.
 
 ```bash
 git pull
@@ -99,30 +103,32 @@ bash scripts/get_pace2021.sh            # downloads the PACE 2021 graphs (13 MB)
 python3 -m tests.test_twoclub && python3 -m tests.test_lower_bounds
 ```
 
-Smoke test first (a few minutes):
+**Check the bound first** (3 dense graphs where the old bound was stuck near
+0; about 15-60 min):
 
 ```bash
-python3 -u -m experiments.dense_headroom --sources pace --pace-max-n 12 \
-  --ls-time 5 --ls-marks 1 --ls-seeds 1 --exact-time 20 --lb-time 60 \
-  --workers 1 --out results/dense_smoke.csv
+python3 -u -m experiments.dense_headroom --sources synthetic --families planted_dense \
+  --sizes 40 --seeds 0 1 2 --workers 2 --out results/dense_check.csv
 ```
 
-Full run (83 graphs; worst case about 26 min per graph, so about 12 h with
-3 workers; usually much less):
+The "lower bound" lines should now climb towards the best-known value
+(earlier: 79/86/88 best known vs proven 0/0/17).
+
+**Full run** (83 graphs; worst case about 26 min per graph, so up to about
+18 h with 2 workers; usually much less):
 
 ```bash
-nohup python3 -u -m experiments.dense_headroom --workers 3 > results/dense_headroom.log 2>&1 &
+nohup python3 -u -m experiments.dense_headroom --workers 2 > results/dense_headroom.log 2>&1 &
 tail -f results/dense_headroom.log                       # watch live (Ctrl-C stops watching, not the run)
 python3 -m experiments.dense_headroom --summary-only      # table at any time
 ```
 
 The log shows a timestamped line for every step of every graph (GHCEVS, each
 local-search run, the exact attempt, the lower bound every 30 s with its
-current value), a "DONE i/N" line with the result and an estimate of the time
-left after each graph, and a heartbeat line every minute.
+current value), a "DONE i/N" line with the result, peak memory and an estimate
+of the time left after each graph, and a heartbeat line every minute.
 
-```bash
-```
-
-Resume after a stop: run the same command again. When done, push only
+A run resumes after a stop (run the same command again; finished graphs are
+skipped). If the bound or solver code changed since rows were written, move
+the old CSV away first so every graph is recomputed. When done, push only
 `results/dense_headroom.csv`.

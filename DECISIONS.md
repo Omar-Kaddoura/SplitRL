@@ -349,3 +349,30 @@ lower bound of D35 (900 s). The headline number is the gap between local
 search (60 s) and the proven lower bound. The decision rule from the plan:
 if local search is within about 1% of the bound on (almost) all dense graphs,
 RL has little room and the plan is reconsidered before building RL.
+
+**D37. Faster pricing (fix for a weak bound).** The first dense run (81/83
+graphs, 2026-10-02) gave proven bounds near 0 on most dense graphs, even when
+the LP value equalled the best-known k (e.g. planted n = 40: LP 79, best 79,
+proven 0 after 900 s and only 30 iterations). Cause: the pricing MILP used one
+variable per vertex pair (n²/2), which is large and has a weak LP relaxation
+on dense graphs, so each round was slow and its upper bound δ stayed large;
+both the Lagrangian and the Farley bound depend on δ. Fix: the cluster cost
+w = s(s+1)/2 depends only on the size s = Σ y_v, so it is written exactly
+with one variable P and the tangent lines P ≥ j·s − j(j−1)/2 (j = 1..cap),
+which are tight at every integer s. The model shrinks from n + |E| + n²/2 to
+n + |E| + 1 variables; only y is integer. The brute-force pricing test checks
+it. All results of the first dense run are superseded.
+
+**D38. Time-limited exact solutions.** When the cover ILP stops on its time
+limit, its incumbent may pay 2 for an edge that is in fact covered, and may
+contain a duplicate or redundant single-vertex cluster. Such a solution is
+cleaned (which only lowers its cost) and scored with the true cost formula;
+equality with the solver objective is required only when the solver proves
+optimality. (This assertion failed on PACE exact009 in the first run.)
+
+**D39. Memory.** The exact attempt in the headroom test can list millions of
+candidate clusters on dense graphs (up to 7 GB per worker, and the Linux
+out-of-memory killer stopped the first run at 81/83). It now gives up beyond
+200,000 candidates; any exact-solver error is recorded instead of failing the
+graph; each graph runs in a fresh process (Pool maxtasksperchild = 1) so memory
+is returned; the peak memory of every graph is recorded; default 2 workers.

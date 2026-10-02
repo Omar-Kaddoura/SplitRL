@@ -20,7 +20,7 @@ import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse import coo_matrix
 
-from src.exact.ilp import ExactResult, cevs_cost
+from src.exact.ilp import ExactResult, _clean, cevs_cost
 from src.generators.base import certificate
 
 
@@ -28,7 +28,7 @@ def _popcount(x):
     return bin(x).count("1")
 
 
-def candidate_clusters(G, max_nodes=20_000_000):
+def candidate_clusters(G, max_nodes=20_000_000, max_candidates=None):
     """All vertex sets satisfying (a) and (b), singletons included.
 
     With slack_v(C) = 2 deg_C(v) - |C| + 1, condition (b) is slack_v >= 0
@@ -37,6 +37,8 @@ def candidate_clusters(G, max_nodes=20_000_000):
     member s; add larger vertices in order, each within distance 2 (in G)
     of every member so far; prune when some member v cannot reach
     slack >= 0 even if all remaining neighbors of v were added.
+    max_candidates: stop (RuntimeError) once more sets than this are found, to
+    bound memory on dense graphs.
     Returns (candidates, #search nodes)."""
     n = G.number_of_nodes()
     nb = [0] * n
@@ -62,6 +64,8 @@ def candidate_clusters(G, max_nodes=20_000_000):
         size = len(members)
         if all(2 * _popcount(nb[v] & S) - size + 1 >= 0 for v in members):
             out.append(frozenset(members))
+            if max_candidates is not None and len(out) > max_candidates:
+                raise RuntimeError(f"more than {max_candidates} candidate clusters; graph too dense")
         while R:
             low = R & -R
             w = low.bit_length() - 1
@@ -78,11 +82,11 @@ def candidate_clusters(G, max_nodes=20_000_000):
     return out, count
 
 
-def solve_cover(G, time_limit=600, max_nodes=20_000_000) -> ExactResult:
+def solve_cover(G, time_limit=600, max_nodes=20_000_000, max_candidates=None) -> ExactResult:
     t0 = time.perf_counter()
     n = G.number_of_nodes()
     assert sorted(G.nodes()) == list(range(n))
-    cands, _ = candidate_clusters(G, max_nodes=max_nodes)
+    cands, _ = candidate_clusters(G, max_nodes=max_nodes, max_candidates=max_candidates)
     edges = sorted(tuple(sorted(e)) for e in G.edges())
     eidx = {e: i for i, e in enumerate(edges)}
     nc, ne = len(cands), len(edges)
@@ -107,12 +111,17 @@ def solve_cover(G, time_limit=600, max_nodes=20_000_000) -> ExactResult:
     runtime = time.perf_counter() - t0
     if res.x is None:
         return ExactResult(None, False, -np.inf, None, None, None, runtime, nc, None, res.message)
-    clusters = [cands[j] for j in np.flatnonzero(np.round(res.x[:nc]))]
-    k = int(round(res.fun + const))
-    assert cevs_cost(G, clusters) == k, "cover objective != cost formula"
+    clusters = _clean([cands[j] for j in np.flatnonzero(np.round(res.x[:nc]))])  # no-op when optimal
+    optimal = res.status == 0
+    k_obj = int(round(res.fun + const))
+    # [D38] A time-limited solution may pay 2 for an edge that is in fact covered,
+    # so its objective can exceed the true cost of its clusters. Use the true
+    # cost; it must match the objective exactly when the solver proves optimality.
+    k = cevs_cost(G, clusters)
+    assert k <= k_obj, "cluster cost above the solver objective"
+    assert k == k_obj or not optimal, "optimal objective != cost formula"
     ops = certificate(G, clusters)
     assert len(ops) == k, "certificate length != cost formula"
-    optimal = res.status == 0
     lb = k if optimal else (getattr(res, "mip_dual_bound", None) or -np.inf) + const
     return ExactResult(k=k, optimal=optimal, lower_bound=lb, clusters=clusters, ops=ops,
                        n_split=sum(o[0] == "split" for o in ops), runtime=runtime,

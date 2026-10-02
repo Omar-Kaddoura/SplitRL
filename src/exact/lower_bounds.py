@@ -128,9 +128,17 @@ def _price_heuristic(G, adj, mu, pi, eidx, max_cols=60, starts=None):
 
 
 def _price_exact(n, edges, mu, pi, time_limit):
-    """MILP pricing: max sum mu_v y_v + sum pi_e z_e - sum_v y_v - sum_{u<v} t_uv
-    (= sum mu + sum pi - w(C)). Returns (best set or None, value, upper bound
-    on the optimum).
+    """MILP pricing: max over vertex sets C of sum_{v in C} mu_v + sum_{e in C} pi_e - w(C),
+    with w(C) = s(s+1)/2 and s = |C|. Returns (best set or None, value,
+    upper bound on the optimum).
+
+    Formulation [D37]: y_v (v in C), z_e <= y_a, z_e <= y_b (edge inside C),
+    and one variable P >= w. Because w depends only on s = sum y, it is
+    written exactly with the tangent lines of s(s+1)/2 at the integers:
+        P >= j*s - j(j-1)/2,  j = 1..cap
+    (equality holds at s = j-1 and s = j, so P = s(s+1)/2 at every integer s).
+    This replaces the earlier one-variable-per-vertex-pair model, which was
+    large and had a weak LP relaxation on dense graphs (D35 bound stuck near 0).
 
     Pruning [D35]: in an optimal C with |C| = s >= 2, removing u saves w-cost s
     and loses mu_u + (pi of u's edges inside C), so every member has
@@ -146,39 +154,46 @@ def _price_exact(n, edges, mu, pi, time_limit):
     if len(keep) < 2:
         val = best_single[1]
         return (best_single[0] if val > 0 else None), val, max(val, 0.0)
-    cap = int(math.floor(max(pot[v] for v in keep) + 1e-9))
+    cap = min(len(keep), int(math.floor(max(pot[v] for v in keep) + 1e-9)))
     loc = {v: i for i, v in enumerate(keep)}
     E = [(loc[a], loc[b], i) for i, (a, b) in enumerate(edges) if a in loc and b in loc]
-    k = len(keep)
-    pairs = list(itertools.combinations(range(k), 2))
-    ny, nz, nt = k, len(E), len(pairs)
+    k, nz = len(keep), len(E)
     Y = lambda v: v
-    Z = lambda i: ny + i
-    T = lambda i: ny + nz + i
-    nv = ny + nz + nt
+    Z = lambda i: k + i
+    PV = k + nz                                       # the penalty variable P
+    nv = k + nz + 1
     c = np.zeros(nv)
-    c[:ny] = -(mu[keep] - 1.0)
-    c[ny:ny + nz] = [-pi[i] for _, _, i in E]
-    c[ny + nz:] = 1.0
+    c[:k] = -mu[keep]
+    c[k:k + nz] = [-pi[i] for _, _, i in E]
+    c[PV] = 1.0
     rows, cols, vals, lo, hi = [], [], [], [], []
     r = 0
-    for j, (a, b, _) in enumerate(E):                  # z_e <= y_a, z_e <= y_b
+    for jdx, (a, b, _) in enumerate(E):               # z_e <= y_a, z_e <= y_b
         for x in (a, b):
-            rows += [r, r]; cols += [Z(j), Y(x)]; vals += [1, -1]; lo.append(-np.inf); hi.append(0); r += 1
-    for j, (a, b) in enumerate(pairs):                 # t_ab >= y_a + y_b - 1
-        rows += [r, r, r]; cols += [Y(a), Y(b), T(j)]; vals += [1, 1, -1]; lo.append(-np.inf); hi.append(1); r += 1
+            rows += [r, r]; cols += [Z(jdx), Y(x)]; vals += [1, -1]; lo.append(-np.inf); hi.append(0); r += 1
+    for jj in range(1, cap + 1):                       # P >= jj * sum(y) - jj(jj-1)/2
+        rows += [r] * (k + 1); cols += list(range(k)) + [PV]; vals += [jj] * k + [-1]
+        lo.append(-np.inf); hi.append(jj * (jj - 1) / 2); r += 1
     rows += [r] * k; cols += list(range(k)); vals += [1] * k; lo.append(-np.inf); hi.append(cap); r += 1
     A = coo_matrix((vals, (rows, cols)), shape=(r, nv)).tocsr()
-    res = milp(c, constraints=LinearConstraint(A, lo, hi), integrality=np.ones(nv),
-               bounds=Bounds(0, 1), options={"time_limit": time_limit, "disp": False})
+    integrality = np.zeros(nv)
+    integrality[:k] = 1                                # z and P follow from y
+    ubv = np.ones(nv)
+    ubv[PV] = np.inf
+    res = milp(c, constraints=LinearConstraint(A, lo, hi), integrality=integrality,
+               bounds=Bounds(np.zeros(nv), ubv), options={"time_limit": time_limit, "disp": False})
     dual = getattr(res, "mip_dual_bound", None)
     ub = -dual if dual is not None and np.isfinite(dual) else math.inf
     C, val = None, -math.inf
     if res.x is not None:
-        C = frozenset(keep[i] for i in np.flatnonzero(np.round(res.x[:ny])))
-        val = -res.fun
+        members = [keep[i] for i in np.flatnonzero(np.round(res.x[:k]))]
+        C = frozenset(members)
+        # value recomputed from the set itself (robust to solver tolerances)
+        eset = {(a, b): i for i, (a, b) in enumerate(edges)}
+        val = (sum(mu[v] for v in members) - len(members) * (len(members) + 1) / 2
+               + sum(pi[eset[e]] for e in itertools.combinations(sorted(members), 2) if e in eset))
         if res.status == 0:
-            ub = val
+            ub = max(val, -res.fun)
     if best_single[1] > val:
         C, val = best_single
     ub = max(ub, best_single[1], val)

@@ -1,8 +1,14 @@
-# RL for Vertex Splitting (Cluster Editing with Vertex Splitting)
+# RL for Vertex Splitting
 
 ## Goal
-Show that a reinforcement-learning policy improves vertex-splitting heuristics.
-Target: a Q1 journal paper. Keep explanations to me short and simple.
+Show that reinforcement learning (RL) improves vertex-splitting decisions,
+for vertex splitting in general: one agent, several splitting problems
+(first CEVS, then 2-club with splitting, split-only clustering, and
+planarization by splitting if feasible). Target: a Q1 journal paper whose
+contribution is the RL method only; exact solvers, lower bounds and plain
+local search appear as evaluation tools and as the ablation, not as
+contributions. Keep explanations to me short and simple; I am a visual
+learner (pages with diagrams help).
 
 ## Problem: CEVS (Cluster Editing with Vertex Splitting)
 - Input: simple, unweighted, undirected graph G.
@@ -27,8 +33,9 @@ Summary of the method:
    "forbidden" if ≤ F_Th.
 2. Repeat until no conflict triple remains:
    - If splitting is allowed and (u, v, w) is a *splitting conflict triple*
-     (uv and vw permanent, uw forbidden): split v. Let u be the neighbor of v
-     with the most common neighbors; N(v1) = N[u] ∩ N(v), N(v2) = N(v) \ N(v1).
+     (uv and vw permanent, uw forbidden): split v. Let u be the endpoint,
+     between u and w of the triple, the one with more common neighbours
+     with v (DECISIONS D10); N(v1) = N[u] ∩ N(v), N(v2) = N(v) \ N(v1).
    - Otherwise do the lowest-cost edge edit (add uw, or delete uv / vw).
    - After each operation, re-check polishing on affected edges.
 3. Costs: adding uv = ops needed to connect neighbors of u and v;
@@ -42,12 +49,15 @@ Known gaps / ambiguities (decide, then record in DECISIONS.md):
   (likely a typo; probably "delete uv, else delete vw").
 - The synthetic graph generator is not described; no code is published.
 
-## Secondary baseline
+## Second published competitor (2-club problem)
 Abu-Khzam, Isenmann, Thoumi (2024), "Correlation Clustering with Overlap:
-a Heuristic Graph Editing Approach", arXiv 2412.02704. Different target
-(2-clubs + edge deletion + splitting), evaluated on LFR overlapping
-benchmark and Network Repository bio graphs. Use for datasets and as a
-secondary comparison.
+a Heuristic Graph Editing Approach", arXiv 2412.02704. Target: disjoint
+2-clubs via edge deletion + splitting; heuristic 2CCEDVS, evaluated on LFR
+overlapping benchmark and Network Repository bio graphs (F-score, intra/inter
+cluster distance). Reimplemented from the paper in `src/heuristics/twoclub.py`
+(choices D29-D34; authors not contacted). Also used as baselines there:
+ClusterONE, MCL, KaPoCE (PACE 2021 heuristic winner, cluster editing without
+splitting, public code).
 
 ## RL template: Li et al. (IEEE TNNLS 2025, Q1)
 Paper: `papers/Deep_Graph_Reinforcement_Learning_for_Solving_Multicut_Problem.pdf`
@@ -87,39 +97,66 @@ Key differences for us (risks to handle):
 - Always compare H = 1 and H = 10 against best-of-N baselines fairly
   (same N / same time budget).
 
-## Existing code
-`src/cluster_vertex_splitting.py` — from the planning phase. Solves the
-SPLIT-ONLY variant (no edge edits): exact ILP, greedy, best-of-N, planted
-generator. Headroom finding on that variant: greedy is ~6–10% worse than
-optimal on dense/larger random graphs (n = 18–26), best-of-50 still ~4–5%
-worse; near-optimal on planted overlapping clusters. Reuse its structure,
-but CEVS needs its own exact solver.
+## Status (2026-10-04)
+Done and tested (details and every interpretation choice in DECISIONS.md):
+- `src/heuristics/ghcevs.py` GHCEVS; `best_of_n.py`; `local_search.py`
+  (our iterated local search over cluster families; becomes the search the
+  RL agent guides); `twoclub.py` 2CCEDVS.
+- `src/exact/cover_ilp.py` exact CEVS (cluster-cover ILP; optimal on sparse
+  graphs up to 2,000 nodes, fails on dense graphs from about 60 nodes / 30%
+  density); `brute_force.py`; `lower_bounds.py` (column-generation bound:
+  tight on sparse graphs, NOT working on dense graphs yet, D35-D37).
+- `src/generators/` planted, ER/BA/WS, LFR (patched build), PACE 2021 loader.
+- Headroom results (results/*.csv): GHCEVS is 12-330% above optimal/best;
+  local search is within ~0.4% on structured and real dense graphs, but
+  1-3% off after 60 s and 4-6% off after 1 s on dense random graphs. RL's
+  target: better/faster choices of where to act, on dense graphs.
+- Proposal: docs/Research_Proposal_RL_Vertex_Splitting.docx (local only),
+  literature map with 4 themes / 40 papers.
+Open: Google Scholar novelty check; proposal main text still has the old
+framing; bio networks not loaded.
 
-## Plan (do in order; confirm each step works before the next)
-1. Reimplement GHCEVS faithfully. Unit-test on tiny graphs with known answers.
-   Write every interpretation choice to DECISIONS.md.
-2. Graph generators: planted overlapping clusters + noise (known upper bound
-   on k), Erdős–Rényi, LFR overlapping benchmark.
-3. Exact CEVS solver for small graphs (ILP or branch-and-bound) to get
-   optimal k.
-4. Stronger non-learned baselines: best-of-N randomized GHCEVS, local search.
-5. Headroom test for CEVS: GHCEVS and best-of-N vs optimal. If the gap is
-   small everywhere, stop and report before building RL.
-6. RL environment, modeled on Li et al.'s EC-MDP: state = current graph +
-   original graph with split/edit marks; factored action = conflict triple,
-   then operation (add / delete / split, plus neighbor division); reward =
-   -1 per operation (optionally shaped); ends when graph is a cluster graph.
-7. Agent: adapt Li et al.'s code (bilevel GNN + N-step D3QN). Start on tiny
-   graphs (10–20 nodes), then 20 / 40 / 60 nodes. Use ensemble inference
-   (H = 1 and H = 10).
-8. Evaluation (mirror Li et al.): 500/50/50 splits; BA, WS, ER + planted
-   overlapping clusters + LFR; baselines = GHCEVS, best-of-N, local search,
-   exact solver on small graphs; generalization to larger graphs and other
-   graph types; ablations (each learned decision, bilevel vs single graph,
-   H); runtime.
+## Plan (do in order; confirm each checkpoint before the next)
+Phase 2 - RL-guided local search for CEVS (decided 2026-10-04):
+- Design: improvement MDP in the style of ECO-DQN (Barrett et al. 2020).
+  State = graph + current cluster family (+ per-vertex features: move gains,
+  #clusters, #conflicts, steps since last moved; global: current vs best
+  score, steps left). Actions = move one vertex (split / move / remove /
+  merge), reversible. Reward = improvement over the best score so far.
+  Fixed episode length (~2n steps). Start from GHCEVS's clusters.
+- Problem-independent core: the game knows vertices, clusters and moves;
+  each problem is a plug-in (move costs, allowed moves, target). CEVS first.
+- Version A first: the agent picks WHICH VERTEX; a rule picks the best move
+  for it. Version B (agent also picks the move) only if A works.
+- Network: own implementation (not Li et al.'s code), GNN with 2
+  message-passing rounds, 64-dim embeddings, two edge types (original edges +
+  same-cluster links, the bilevel idea of Li et al.). PyTorch + PyTorch
+  Geometric on the PC's GPU.
+- Learning: n-step dueling double DQN, replay memory, target network,
+  epsilon 0.3 -> 0.05; train on fresh dense graphs with 20-40 nodes; fixed,
+  saved validation/test sets.
+- Checkpoints: M0 environment correct (incremental costs = full recount,
+  legal replay); M1 tiny graphs (10-15 nodes, optimum known): learns to reach
+  the optimum in fewer steps than random; M2 (go/no-go) dense 20-40 nodes:
+  learned vs unguided search at equal steps AND equal time - if RL is not
+  better, stop and rethink; M3 generalisation (60-100 nodes, PACE, unseen
+  graph types).
+- Comparison: same budget for all; unguided search (ablation), random
+  choices, GHCEVS, best-of-N; H = 1 and H = 10; several seeds.
+- Training time per run: quick checks <= 30 min, main experiments 2-4 h,
+  final runs overnight (<= 12 h); save checkpoints so runs can resume.
+Phase 3 - more problems as plug-ins: 2-club (vs 2CCEDVS), split-only
+(check the split rule used by Firbas et al. 2024 first), planarization
+(feasibility check first: code, baselines, test graphs).
+Phase 4 - full evaluation and paper.
 
 ## Rules
 - Fixed seeds; configs in files; results saved as CSV in `results/`.
 - Never report a result without the baseline run on the same graphs.
 - Keep code simple and modular: `src/heuristics/`, `src/exact/`,
   `src/generators/`, `src/rl/`, `experiments/`.
+- NOTHING runs on the Mac laptop (it overheats): write and commit code there,
+  then give me a copy-paste prompt for Claude Code on the Windows PC
+  (inside WSL/Ubuntu, repo at ~/rl-vertex-splitting, RTX A4500). Long runs:
+  nohup, live progress in a log file, resumable, results pushed back as CSV.
+  Guide for the PC: RUN_ON_SERVER.md.

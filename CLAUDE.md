@@ -62,8 +62,8 @@ splitting, public code).
 ## RL template: Li et al. (IEEE TNNLS 2025, Q1)
 Paper: `papers/Deep_Graph_Reinforcement_Learning_for_Solving_Multicut_Problem.pdf`
 ("Deep Graph Reinforcement Learning for Solving Multicut Problem",
-vol. 36, no. 7, pp. 12707–12720). Open-source code to adapt:
-https://github.com/lizhenchen/DGRL_solve_multicut
+vol. 36, no. 7, pp. 12707–12720). Code (reference only; we write our own
+agent, decided 2026-10-04): https://github.com/lizhenchen/DGRL_solve_multicut
 
 Their design (multicut / correlation clustering, no overlaps):
 - MDP ("EC-MDP"): state = current contracted graph + original graph with
@@ -87,13 +87,12 @@ Their design (multicut / correlation clustering, no overlaps):
   partitioning problems — our paper extends to overlaps via splitting.
 
 Key differences for us (risks to handle):
-- Our graph GROWS with splits (theirs shrinks) -> cap episode length,
-  track original vertex of every copy.
-- Several action types (add / delete / split + neighbor division) ->
-  factor the action: pick conflict triple, then pick operation; use
-  action masking for invalid moves.
-- Unweighted CEVS: every op costs 1 -> reward ties; consider shaping, e.g.
-  reward = -1 per op plus change in #conflict triples (report both).
+- Our graph GROWS with splits (theirs shrinks); in the improvement design
+  this is handled by working on cluster families (copies = memberships).
+- Several move types -> Version A lets the agent pick only the vertex;
+  Version B adds the move choice, with masking of invalid moves.
+- Unweighted CEVS: every op costs 1 -> many ties; reward = improvement over
+  the best score so far (ECO-DQN style).
 - Always compare H = 1 and H = 10 against best-of-N baselines fairly
   (same N / same time budget).
 

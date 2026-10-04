@@ -376,3 +376,25 @@ out-of-memory killer stopped the first run at 81/83). It now gives up beyond
 200,000 candidates; any exact-solver error is recorded instead of failing the
 graph; each graph runs in a fresh process (Pool maxtasksperchild = 1) so memory
 is returned; the peak memory of every graph is recorded; default 2 workers.
+
+## RL environment (Phase 2, checkpoint M0) — `src/rl/`
+
+**D40. The game (Version A).** Improvement game in the style of ECO-DQN
+(Barrett et al. 2020). Start: GHCEVS's clusters. Each step the agent picks
+one vertex; the rule then applies that vertex's best move (add/split, move,
+remove, merge, or pair with an uncovered neighbour; the local-search move
+set), even if it is uphill, so the agent can leave local optima. Reward =
+(best cost so far − new cost)/n when a new best is reached, else 0, so the
+rewards of an episode add up to (start − best)/n. Episode length T = 2n.
+Observation: 8 features per vertex (degree, #clusters, best gain overall and
+per move type, cost contribution, steps since last chosen; gains are cost
+changes divided by 1 + degree, clipped to ±5), two edge sets (original edges
+and same-cluster links, for the bilevel network), a mask of vertices with at
+least one move, and 3 global features. Costs come from a problem plug-in
+(CEVS first, using the incremental ClusterState of the local search). The
+reported result is the best family of the episode, cleaned (duplicate and
+redundant single-vertex clusters removed, which can only lower the cost) and
+turned into a legal op list. Comparison players in the same game: random
+vertex, and greedy (largest gain, 5-step tabu) = the unguided search. Speed
+is not optimised yet (all vertex moves are recomputed every step);
+`experiments/env_speed.py` measures it.

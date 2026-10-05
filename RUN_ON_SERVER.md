@@ -132,3 +132,37 @@ A run resumes after a stop (run the same command again; finished graphs are
 skipped). If the bound or solver code changed since rows were written, move
 the old CSV away first so every graph is recomputed. When done, push only
 `results/dense_headroom.csv`.
+
+---
+
+# Phase 2, checkpoint M1: does the RL agent learn at all?
+
+Needs PyTorch with GPU support (once):
+
+```bash
+python3 -m pip install torch --index-url https://download.pytorch.org/whl/cu124
+python3 -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+```
+
+The second line should print `True NVIDIA RTX A4500`. If it prints False, the
+Windows NVIDIA driver may need updating for WSL; training still works on the
+CPU, only slower.
+
+Tests:
+
+```bash
+python3 -m tests.test_rl_agent && python3 -m tests.test_env
+```
+
+Training (30 minutes, live progress in the log, resumable):
+
+```bash
+nohup python3 -u -m experiments.train_m1 --fresh > results/m1.log 2>&1 &
+tail -f results/m1.log
+```
+
+Every 3 minutes the log shows the learned player on 60 fixed tiny graphs
+(gap to the optimum, % solved optimally, steps until the optimum is
+reached); random and greedy are printed at the start. The last line says
+"M1 PASSED" or "M1 NOT PASSED". Push `results/m1_curve.csv`,
+`results/m1_summary.csv` and `results/m1.log`.

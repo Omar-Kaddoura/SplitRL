@@ -398,3 +398,23 @@ turned into a legal op list. Comparison players in the same game: random
 vertex, and greedy (largest gain, 5-step tabu) = the unguided search. Speed
 is not optimised yet (all vertex moves are recomputed every step);
 `experiments/env_speed.py` measures it.
+
+**D41. M1: first learning test.** Network (`src/rl/model.py`): plain PyTorch
+(no PyTorch Geometric; message passing with index_add, enough for these graph
+sizes and avoids a hard install). Input layer, 2 message-passing rounds over
+two edge types (original edges and same-cluster links, each averaged
+separately), 64 hidden units, dueling head Q = V + A − mean(A over vertices
+with a move), vertices without a move masked. Learning (`src/rl/dqn.py`):
+3-step returns, γ = 0.95, double DQN target, Huber loss, AdamW (lr 3e-4),
+gradient clipping 10, hard target update every 1,000 learning steps, replay
+memory 50,000, batch 64 transitions, one learning step per round of 16
+parallel games, exploration 0.3 → 0.05 over the first half of the time budget
+(Li et al.'s range). M1 setup (`configs/rl_m1.json`): tiny graphs (10–15
+nodes, half ER p ∈ [0.3, 0.6], half small planted groups), episodes start
+from singletons (every vertex alone) so there is something to learn,
+episode length 3n, 30 minutes. Validation: 60 fixed graphs with exact
+optimum; measured: gap to optimum, share solved optimally, steps until the
+optimum is first reached. Pass: the learned player reaches the optimum more
+often and in fewer steps than random. M1 is only a sanity check of the
+learning machinery, not a result: the target graphs are dense ones without
+a known optimum (M2, M3).

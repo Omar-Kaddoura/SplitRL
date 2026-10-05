@@ -1,0 +1,5 @@
+# Extra packages for the RL agent (Phase 2), on top of requirements.txt.
+# On the GPU PC (WSL, NVIDIA driver installed on Windows), install the CUDA build:
+#   python3 -m pip install torch --index-url https://download.pytorch.org/whl/cu124
+# then check: python3 -c "import torch; print(torch.cuda.is_available())"   -> True
+torch>=2.3

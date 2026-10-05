@@ -1,0 +1,21 @@
+{
+  "_comment": "Checkpoint M1: does learning work at all? Tiny graphs with known optimum. See DECISIONS.md D41.",
+  "n_min": 10, "n_max": 15,
+  "start": "singletons",
+  "episode_factor": 3,
+  "envs": 16,
+  "batch_size": 64,
+  "replay": 50000,
+  "warmup": 2000,
+  "learn_every": 1,
+  "lr": 0.0003,
+  "gamma": 0.95,
+  "n_step": 3,
+  "target_every": 1000,
+  "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5,
+  "hidden": 64, "rounds": 2,
+  "val_graphs": 60,
+  "eval_every_minutes": 3,
+  "minutes": 30,
+  "seed": 0
+}

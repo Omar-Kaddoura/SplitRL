@@ -1,0 +1,22 @@
+[19:28:36] device: cuda (NVIDIA RTX A4500)
+[19:28:36] building validation set (60 tiny graphs, exact optimum)...
+[19:28:45] baseline random : gap 29.08% | optimum reached  11.7% | steps to optimum  35.7
+[19:28:45] baseline greedy : gap  1.18% | optimum reached  86.7% | steps to optimum  18.3
+[19:28:47] training for 30 min with 16 games in parallel
+/home/omarkadd/rl-vertex-splitting/src/rl/dqn.py:120: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(loss)
+[19:31:53]   3.0 min |    66416 steps | eps 0.25 | loss 0.0043 | learned: gap  1.30%, optimum  86.7%, steps to optimum  17.3
+[19:34:52]   6.0 min |   129088 steps | eps 0.20 | loss 0.0030 | learned: gap  1.26%, optimum  86.7%, steps to optimum  16.2
+[19:37:53]   9.0 min |   191088 steps | eps 0.15 | loss 0.0026 | learned: gap  0.93%, optimum  86.7%, steps to optimum  16.9
+[19:40:53]  12.0 min |   252416 steps | eps 0.10 | loss 0.0022 | learned: gap  0.90%, optimum  86.7%, steps to optimum  15.7
+[19:43:53]  15.0 min |   314496 steps | eps 0.05 | loss 0.0020 | learned: gap  0.64%, optimum  90.0%, steps to optimum  15.9
+[19:46:53]  18.0 min |   376112 steps | eps 0.05 | loss 0.0019 | learned: gap  1.39%, optimum  80.0%, steps to optimum  16.4
+[19:49:53]  21.0 min |   437552 steps | eps 0.05 | loss 0.0020 | learned: gap  0.70%, optimum  90.0%, steps to optimum  16.2
+[19:52:53]  24.0 min |   500880 steps | eps 0.05 | loss 0.0017 | learned: gap  0.51%, optimum  91.7%, steps to optimum  15.7
+[19:55:53]  27.0 min |   562288 steps | eps 0.05 | loss 0.0016 | learned: gap  1.19%, optimum  85.0%, steps to optimum  15.8
+[19:58:53] final comparison on the 60 validation graphs (lower gap / fewer steps = better):
+[19:58:53]   random   gap 29.08% | optimum reached  11.7% | steps to optimum  35.7
+[19:58:53]   greedy   gap  1.18% | optimum reached  86.7% | steps to optimum  18.3
+[19:58:53]   learned  gap  0.65% | optimum reached  90.0% | steps to optimum  14.8
+[19:58:53] M1 PASSED: learned vs random (steps 14.8 vs 35.7, optimum 90% vs 12%)

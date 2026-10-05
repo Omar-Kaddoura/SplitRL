@@ -166,3 +166,40 @@ Every 3 minutes the log shows the learned player on 60 fixed tiny graphs
 reached); random and greedy are printed at the start. The last line says
 "M1 PASSED" or "M1 NOT PASSED". Push `results/m1_curve.csv`,
 `results/m1_summary.csv` and `results/m1.log`.
+
+---
+
+# Phase 2, checkpoint M2 (go/no-go): RL vs unguided search on dense graphs
+
+```bash
+git pull
+python3 -m tests.test_rl_m2 && python3 -m tests.test_rl_agent
+```
+
+**Smoke test first** (about 10 min; separate name so the real run is untouched):
+
+```bash
+python3 -u -m experiments.train_rl --minutes 4 --eval-every 1 --name m2_smoke --fresh
+python3 -u -m experiments.eval_m2 --name m2_smoke --limit 3
+```
+
+**Training** (3 hours, live progress, resumable, saves 10 snapshots + best.pt):
+
+```bash
+nohup python3 -u -m experiments.train_rl --config configs/rl_m2.json --fresh > results/m2_train.log 2>&1 &
+tail -f results/m2_train.log
+```
+
+Every 10 minutes a line says how much better or worse than greedy the agent is
+on 40 fixed validation graphs (wins / ties / losses).
+
+**Evaluation** (after training; about 1-2 hours, resumable):
+
+```bash
+nohup python3 -u -m experiments.eval_m2 > results/m2_eval.log 2>&1 &
+tail -f results/m2_eval.log
+python3 -m experiments.eval_m2 --summary-only      # table at any time
+```
+
+Push `results/m2_curve.csv`, `results/m2_train.log`, `results/m2_eval.csv`,
+`results/m2_eval.log`. Do not push `checkpoints/` (large; kept on the PC).

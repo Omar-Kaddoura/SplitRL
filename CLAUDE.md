@@ -112,6 +112,10 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   target: better/faster choices of where to act, on dense graphs.
 - Proposal: docs/Research_Proposal_RL_Vertex_Splitting.docx (local only),
   literature map with 4 themes / 40 papers.
+- Phase 2: M0 passed (game correct; 3-10 ms per step at 40 nodes). M1 passed
+  (tiny graphs, 30 min on the RTX A4500): learned 0.65% gap / 90% optimal /
+  14.8 steps to optimum vs greedy 1.18% / 86.7% / 18.3 vs random 29% / 12% /
+  35.7. M2 code ready (train_rl.py, eval_m2.py), not yet run.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 
@@ -159,3 +163,13 @@ Phase 4 - full evaluation and paper.
   (inside WSL/Ubuntu, repo at ~/rl-vertex-splitting, RTX A4500). Long runs:
   nohup, live progress in a log file, resumable, results pushed back as CSV.
   Guide for the PC: RUN_ON_SERVER.md.
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+Rules:
+- For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).

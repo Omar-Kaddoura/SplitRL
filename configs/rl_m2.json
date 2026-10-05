@@ -1,0 +1,41 @@
+{
+  "_comment": "Checkpoint M2 (go/no-go): dense graphs with 20-40 nodes, games start from GHCEVS. Training: experiments/train_rl.py; evaluation: experiments/eval_m2.py. See DECISIONS.md D42.",
+  "name": "m2",
+  "train_graphs": [
+    {"gen": "er", "n": [20, 40], "p": [0.3, 0.5], "connected": true},
+    {"gen": "planted", "n": [20, 40], "smin": 5, "smax": 14, "overlap": 0.25, "om": 2, "p_del": 0.1, "p_add": 0.05}
+  ],
+  "start": "ghcevs",
+  "episode_factor": 2,
+  "envs": 16,
+  "batch_size": 64,
+  "replay": 100000,
+  "warmup": 5000,
+  "lr": 0.0003,
+  "gamma": 0.95,
+  "n_step": 3,
+  "target_every": 1000,
+  "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5,
+  "hidden": 64, "rounds": 2,
+  "val_graphs": 40,
+  "eval_every_minutes": 10,
+  "snapshots": 10,
+  "minutes": 180,
+  "seed": 0,
+
+  "test": {
+    "seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109],
+    "sizes": [20, 30, 40],
+    "families": {
+      "er30": {"gen": "er", "p": 0.3, "connected": true},
+      "er50": {"gen": "er", "p": 0.5, "connected": true},
+      "planted": {"gen": "planted", "smin": 5, "smax": 14, "overlap": 0.25, "om": 2, "p_del": 0.1, "p_add": 0.05}
+    },
+    "unseen": {
+      "lfr_dense": {"gen": "lfr", "k": 15, "maxk": 25, "mu": 0.2, "minc": 12, "maxc": 25, "on_frac": 0.2, "om": 2, "sizes": [40]},
+      "pace": {"n_min": 20, "n_max": 40}
+    },
+    "time_budgets": [1, 5],
+    "ensemble": 10
+  }
+}

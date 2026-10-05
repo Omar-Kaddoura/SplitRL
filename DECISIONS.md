@@ -418,3 +418,27 @@ optimum is first reached. Pass: the learned player reaches the optimum more
 often and in fewer steps than random. M1 is only a sanity check of the
 learning machinery, not a result: the target graphs are dense ones without
 a known optimum (M2, M3).
+
+**D42. M2 (go/no-go) setup.** Training (`experiments/train_rl.py`,
+`configs/rl_m2.json`): fresh dense graphs with 20–40 nodes (half ER with
+p ∈ [0.3, 0.5], half planted overlapping groups of 5–14 vertices, 25% of
+vertices in two groups, 10% of in-group edges deleted, 5% random edges),
+games start from GHCEVS's clusters, 2n steps per game, 3 hours, other
+settings as D41 (replay 100,000, warm-up 5,000). Every 10 minutes the learned
+player (no exploration) plays 40 fixed validation graphs and is compared with
+the greedy player at the same number of steps; a snapshot is saved each time,
+the last 10 form the H = 10 ensemble, and the best-validation snapshot is
+best.pt (selection uses validation graphs only, never test graphs).
+Evaluation (`experiments/eval_m2.py`): separate test graphs: dense ER 30% and
+50% and planted groups at 20/30/40 nodes, 10 seeds each (90 graphs), plus
+unseen types: dense LFR at 40 nodes (10) and the PACE 2021 graphs with 20–40
+nodes. Methods: equal steps (one game of 2n steps from GHCEVS: learned H = 1
+and H = 10, greedy H = 1 and H = 10 seeds, random H = 10) and equal time (1 s
+and 5 s: learned and greedy play repeated games from the best family found,
+the learned player uses 5% exploration after its first game so repeated games
+differ; our iterated local search; best-of-N GHCEVS). Reference: best answer
+found by any method on that graph. Statistics: wins/ties/losses and a Wilcoxon
+signed-rank test for learned vs greedy (H = 1, H = 10, each time budget) and
+learned vs local search (each time budget). Equal time compares a GPU network
+with CPU search; the number of steps each player managed in the budget is
+recorded.

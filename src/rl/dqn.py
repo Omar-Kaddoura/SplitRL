@@ -117,7 +117,7 @@ class Agent:
         self.learn_steps += 1
         if self.learn_steps % self.target_every == 0:
             self.target.load_state_dict(self.online.state_dict())
-        return float(loss)
+        return loss.item()
 
     # -- checkpoints ------------------------------------------------------------
     def state_dict(self):

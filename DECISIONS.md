@@ -469,3 +469,15 @@ tabu = 0 kept the whole list (`list[-0:]`); M2 always used tabu = 5, so M2
 results are unaffected. Key test: learned_h10 vs greedy_div10 (Wilcoxon).
 If learned still wins clearly, the ensemble gain is learning; if diverse
 greedy catches up, it was variety. Either way Version B follows.
+
+**D45. Fairness check result.** (`results/m2_fair.csv`, 115 graphs, 0 errors.)
+Mean % above the best of the four teams: learned_h10 0.32, learned_eps10
+0.64, greedy_div10 0.64, greedy_h10 0.73. learned_h10 beats the diverse greedy
+team (34/67/14, p = 0.0009); diverse greedy is not better than greedy seeds
+(p = 0.22); one network with 5% noise only ties diverse greedy (p = 0.80).
+Largest gains on ER 50% (0.65 vs 1.71) and dense LFR (0.32 vs 0.86); on PACE
+greedy is slightly better (0.15 vs 0.37). Reading: the ensemble win is not
+just variety: the 10 snapshots learned different, useful ways to choose
+vertices, which random variety does not reproduce. But a single learned
+player still only ties greedy, and at equal time the learned player is 3x
+slower. Next: Version B (Step 2), then speed (Step 3).

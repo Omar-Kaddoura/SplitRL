@@ -122,6 +122,9 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   Next (2026-10-06): Step 1 fairness check (eval_fair.py, D44: learned
   ensemble vs 10 DIFFERENT greedy players) -> Step 2 Version B (agent picks
   vertex and move) -> Step 3 speed (fewer network calls, faster moves).
+  Step 1 done (D45): learned 10-snapshot team beats 10 DIFFERENT greedy
+  players (0.32% vs 0.64%, p = 0.0009) -> the team gain is learning, not
+  variety; one learned player still = greedy. Strongest on ER 50% / LFR.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

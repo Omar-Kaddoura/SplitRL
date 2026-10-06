@@ -115,7 +115,13 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
 - Phase 2: M0 passed (game correct; 3-10 ms per step at 40 nodes). M1 passed
   (tiny graphs, 30 min on the RTX A4500): learned 0.65% gap / 90% optimal /
   14.8 steps to optimum vs greedy 1.18% / 86.7% / 18.3 vs random 29% / 12% /
-  35.7. M2 code ready (train_rl.py, eval_m2.py), not yet run.
+  35.7. M2 run (3 h training, 115 test graphs; D43): one learned player =
+  greedy (p = 0.68); best of 10 snapshots beats best of 10 greedy seeds
+  (1.33% vs 1.76% above best, p = 0.0003); at 5 s ties greedy, beats our
+  local search; 3x fewer steps per second. Go/no-go not cleanly passed.
+  Next (2026-10-06): Step 1 fairness check (eval_fair.py, D44: learned
+  ensemble vs 10 DIFFERENT greedy players) -> Step 2 Version B (agent picks
+  vertex and move) -> Step 3 speed (fewer network calls, faster moves).
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

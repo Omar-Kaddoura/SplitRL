@@ -203,3 +203,19 @@ python3 -m experiments.eval_m2 --summary-only      # table at any time
 
 Push `results/m2_curve.csv`, `results/m2_train.log`, `results/m2_eval.csv`,
 `results/m2_eval.log`. Do not push `checkpoints/` (large; kept on the PC).
+
+# Phase 2, after M2: fairness check (is the ensemble win learning or variety?)
+
+Needs the M2 checkpoints (`checkpoints/m2/`, already on the PC). About 30-60 min, resumable.
+
+```bash
+git pull
+python3 -m tests.test_env && python3 -m tests.test_rl_m2
+python3 -u -m experiments.eval_fair --limit 2          # smoke test, about 1 min
+rm results/m2_fair.csv                                  # drop the smoke rows
+nohup python3 -u -m experiments.eval_fair > results/m2_fair.log 2>&1 &
+tail -f results/m2_fair.log
+python3 -m experiments.eval_fair --summary-only         # table at any time
+```
+
+Push `results/m2_fair.csv` and `results/m2_fair.log` only.

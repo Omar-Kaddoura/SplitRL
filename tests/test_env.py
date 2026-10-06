@@ -76,6 +76,18 @@ def test_greedy_reaches_known_optimum_on_small_graphs():
         assert opt <= res["k"] <= env.initial
 
 
+def test_greedy_variants():
+    G = from_config(CFG, "er30", 40, 0).graph
+    for tabu, eps in [(0, 0.0), (1, 0.0), (8, 0.1)]:
+        pol = GreedyPolicy(tabu=tabu, eps=eps, seed=0)
+        res, _, _ = run_episode(SplitEnv(G, seed=0), pol)
+        check_result(G, res)
+        assert len(pol.recent) <= tabu                     # tabu=0 keeps no list (D44 fix)
+    a = run_episode(SplitEnv(G, seed=1), GreedyPolicy(tabu=5, eps=0.0, seed=1))
+    b = run_episode(SplitEnv(G, seed=1), GreedyPolicy(tabu=5, seed=1))
+    assert a[2] == b[2]                                    # eps=0 behaves exactly as before
+
+
 def test_episodes_are_reproducible():
     G = from_config(CFG, "planted_dense", 40, 0).graph
     a = run_episode(SplitEnv(G, seed=4), RandomPolicy(seed=4))

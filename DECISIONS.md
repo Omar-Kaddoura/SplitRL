@@ -442,3 +442,30 @@ signed-rank test for learned vs greedy (H = 1, H = 10, each time budget) and
 learned vs local search (each time budget). Equal time compares a GPU network
 with CPU search; the number of steps each player managed in the budget is
 recorded.
+
+**D43. M2 result and reading.** (`results/m2_eval.csv`, 115 test graphs.)
+Mean % above the best answer found by any method: learned H = 1 3.29 vs
+greedy H = 1 3.01 (27/54/34 wins/ties/losses, p = 0.68: no difference);
+learned H = 10 1.33 vs greedy H = 10 1.76 (30/73/12, p = 0.0003); at 5 s,
+learned 0.76 vs greedy 0.82 (p = 0.28) and vs our iterated local search 1.74
+(p = 7e-5); at 1 s, learned 2.22 vs greedy 1.69 (p = 0.09). The learned
+player makes about 3× fewer steps per second (152 vs 454 in 1 s). Reading:
+the go/no-go is not cleanly passed. One learned player equals greedy; the
+ensemble win may come from variety (10 different networks vs one greedy rule
+with 10 tie-breaking seeds) rather than learning; the win over local search
+belongs to the game framework (greedy also beats it), not to RL. Next
+(decided 2026-10-06): (1) fairness check D44; (2) Version B (the agent also
+picks the move); (3) speed (fewer network calls, faster move computation).
+
+**D44. Fairness check of the M2 ensemble.** (`experiments/eval_fair.py`.)
+Same 115 test graphs, one game of 2n steps from GHCEVS per player, four
+teams of 10 players, best answer of the team counts: learned_h10 (the 10
+snapshots, as in M2), learned_eps10 (best.pt played 10 times with 5% random
+vertices), greedy_h10 (10 tie-breaking seeds, as in M2), greedy_div10 (10
+different greedy players: (tabu, random-vertex rate) = (1,0), (3,0), (5,0),
+(8,0), (12,0), (3,.05), (5,.05), (8,.05), (5,.1), (8,.1)). GreedyPolicy got
+an `eps` option for this; with eps = 0 it plays exactly as before. Also fixed:
+tabu = 0 kept the whole list (`list[-0:]`); M2 always used tabu = 5, so M2
+results are unaffected. Key test: learned_h10 vs greedy_div10 (Wilcoxon).
+If learned still wins clearly, the ensemble gain is learning; if diverse
+greedy catches up, it was variety. Either way Version B follows.

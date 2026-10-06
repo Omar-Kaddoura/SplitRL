@@ -21,12 +21,21 @@ class RandomPolicy:
 
 
 class GreedyPolicy:
-    def __init__(self, tabu=5, seed=0):
-        self.tabu = tabu
+    """eps > 0: with probability eps pick a random vertex with a move instead
+    (used to build a varied set of greedy players, D44)."""
+
+    def __init__(self, tabu=5, seed=0, eps=0.0):
+        self.tabu, self.eps = tabu, eps
         self.rng = np.random.default_rng(seed)
         self.recent = []
 
     def act(self, obs):
+        if self.eps > 0 and self.rng.random() < self.eps:
+            idx = np.flatnonzero(obs["mask"])
+            if len(idx):
+                v = int(self.rng.choice(idx))
+                self.recent = (self.recent + [v])[-self.tabu:] if self.tabu > 0 else []
+                return v
         gain = obs["x"][:, 2].astype(float).copy()          # best gain of any move
         gain[~obs["mask"]] = -np.inf
         for v in self.recent:
@@ -36,7 +45,7 @@ class GreedyPolicy:
             gain[~obs["mask"]] = -np.inf
         best = np.flatnonzero(gain == gain.max())
         v = int(self.rng.choice(best))
-        self.recent = (self.recent + [v])[-self.tabu:]
+        self.recent = (self.recent + [v])[-self.tabu:] if self.tabu > 0 else []   # list[-0:] would keep all
         return v
 
 

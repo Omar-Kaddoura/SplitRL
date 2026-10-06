@@ -126,7 +126,10 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   players (0.32% vs 0.64%, p = 0.0009) -> the team gain is learning, not
   variety; one learned player still = greedy. Strongest on ER 50% / LFR.
   Step 2 code ready (D46): Version B, agent picks vertex + move type
-  (configs/rl_m2b.json, compare_runs.py m2 m2b), not yet run.
+  (configs/rl_m2b.json, compare_runs.py m2 m2b). Run (D47): single B
+  player = greedy overall (p = 0.95) but beats it on ER 50% (20/6,
+  p = 0.003); loses on PACE/LFR and at equal time (3.5x slower); training
+  curve still rising at 3 h.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

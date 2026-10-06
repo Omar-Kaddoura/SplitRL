@@ -509,3 +509,16 @@ timed from its start, so checks ran back to back). Now the next check is
 timed from the end of the previous one, the log says "warm-up" instead of
 nan, and `--warmup` can be lowered for smoke tests. Learning itself was
 unchanged. M2 (Version A) used 10-minute checks, so it was not affected.
+
+**D47. Version B result.** (`results/m2b_eval.csv`, `m2b_curve.csv`, same 115
+test graphs as M2, 3 h training.) Overall a single Version B player still ties
+greedy (33/43/39, p = 0.95); the B ensemble no longer beats the greedy
+ensemble (25/66/24, p = 0.32; Version A's did, p = 0.0003); at equal time B
+loses to greedy (12/49/54 at 5 s; 3.5x fewer steps per second). By family,
+single player vs greedy at equal steps: ER 50% B wins 20/6 (p = 0.003; A was
+14/12, p = 0.12); ER 30% 10/15, LFR 2/8, PACE 1/9, planted 0/1. Reading: B
+beats greedy exactly where greedy is weakest (dense random graphs, the most
+headroom) and loses where greedy is already near the best answer. Training
+curve: B started far worse (-9.6% vs greedy at 10 min, A -1.0%) and was still
+improving at the end (best check was the last one, +0.04%), so 3 h may be too
+short for 5x more actions. Step 2 does not pass its criterion overall.

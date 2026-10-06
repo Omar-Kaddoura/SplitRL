@@ -501,3 +501,11 @@ validation and test sets); greedy, random, local search and best-of-N are the
 same baselines. Compared with Version A by `experiments/compare_runs.py`
 (Wilcoxon on the same 115 test graphs). Pass: a single Version B player beats
 greedy at equal steps (the thing Version A did not do).
+
+Smoke-test fix (2026-10-06): the first Version B smoke test showed "loss nan"
+(only because learning had not started: 3,648 steps < 5,000 warm-up) and
+almost no training (a validation check took > 1 min, and the next check was
+timed from its start, so checks ran back to back). Now the next check is
+timed from the end of the previous one, the log says "warm-up" instead of
+nan, and `--warmup` can be lowered for smoke tests. Learning itself was
+unchanged. M2 (Version A) used 10-minute checks, so it was not affected.

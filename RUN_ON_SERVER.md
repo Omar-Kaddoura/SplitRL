@@ -227,8 +227,10 @@ About 3 h training + 1-1.5 h evaluation, resumable. Same graphs as M2.
 ```bash
 git pull
 python3 -m tests.test_version_b && python3 -m tests.test_rl_agent && python3 -m tests.test_env && python3 -m tests.test_rl_m2
-# smoke test (about 10 min, separate name)
-python3 -u -m experiments.train_rl --config configs/rl_m2b.json --minutes 4 --eval-every 1 --name m2b_smoke --fresh
+# smoke test (about 15 min, separate name). It only checks that learning runs:
+# from the 2nd check on, the log must show "loss <number>" (not "warm-up"), and the step
+# count must keep growing between checks. The learned player will still be bad after 8 min.
+python3 -u -m experiments.train_rl --config configs/rl_m2b.json --minutes 8 --eval-every 2 --warmup 1000 --name m2b_smoke --fresh
 python3 -u -m experiments.eval_m2 --config configs/rl_m2b.json --name m2b_smoke --limit 3
 # real run: training then evaluation, one log
 nohup bash -c "python3 -u -m experiments.train_rl --config configs/rl_m2b.json --fresh && python3 -u -m experiments.eval_m2 --config configs/rl_m2b.json" > results/m2b.log 2>&1 &

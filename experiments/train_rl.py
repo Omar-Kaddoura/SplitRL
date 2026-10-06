@@ -63,6 +63,7 @@ def main():
     p.add_argument("--fresh", action="store_true")
     p.add_argument("--eval-every", type=float, help="minutes between checks (default from config)")
     p.add_argument("--name", help="run name (default from config); use e.g. m2_smoke for a test run")
+    p.add_argument("--warmup", type=int, help="steps before learning starts (default from config; lower for smoke tests)")
     a = p.parse_args()
     cfg = json.loads((ROOT / a.config).read_text())
     if a.minutes:
@@ -71,6 +72,8 @@ def main():
         cfg["eval_every_minutes"] = a.eval_every
     if a.name:
         cfg["name"] = a.name
+    if a.warmup is not None:
+        cfg["warmup"] = a.warmup
     name = cfg["name"]
     device = "cuda" if torch.cuda.is_available() else "cpu"
     log(f"device: {device}" + (f" ({torch.cuda.get_device_name(0)})" if device == "cuda" else ""))
@@ -135,8 +138,10 @@ def main():
             ks = score(lambda i: LearnedPolicy(agent), vg, vs, cfg)
             imp, w, t, l = compare(ks, k_greedy)
             loss = st.mean(losses[-500:]) if losses else float("nan")
-            log(f"{el / 60:6.1f} min | {env_steps:9d} steps | eps {eps:.2f} | loss {loss:.4f} | "
-                f"learned vs greedy: {imp:+.2f}% (wins {w}, ties {t}, losses {l})")
+            loss_txt = f"loss {loss:.4f}" if losses else f"warm-up {len(replay)}/{cfg['warmup']}, not learning yet"
+            took = time.perf_counter() - t_start - el
+            log(f"{el / 60:6.1f} min | {env_steps:9d} steps | eps {eps:.2f} | {loss_txt} | "
+                f"learned vs greedy: {imp:+.2f}% (wins {w}, ties {t}, losses {l}) [check took {took:.0f}s]")
             append_row(curve, dict(minutes=round(el / 60, 2), env_steps=env_steps, eps=round(eps, 3),
                                    loss=round(loss, 5), improvement_vs_greedy_pct=round(imp, 3),
                                    wins=w, ties=t, losses=l))
@@ -150,7 +155,8 @@ def main():
                 torch.save(agent.online.state_dict(), ckdir / "best.pt")
             torch.save({"agent": agent.state_dict(), "elapsed": el, "env_steps": env_steps,
                         "snap_id": snap_id, "best_val": best_val}, ckpt)
-            next_eval = el + cfg["eval_every_minutes"] * 60
+            # count from the END of the check, so a slow check cannot leave no time to train
+            next_eval = time.perf_counter() - t_start + cfg["eval_every_minutes"] * 60
 
     el = time.perf_counter() - t_start
     torch.save({"agent": agent.state_dict(), "elapsed": el, "env_steps": env_steps,

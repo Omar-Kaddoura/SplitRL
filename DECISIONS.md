@@ -481,3 +481,23 @@ just variety: the 10 snapshots learned different, useful ways to choose
 vertices, which random variety does not reproduce. But a single learned
 player still only ties greedy, and at equal time the learned player is 3x
 slower. Next: Version B (Step 2), then speed (Step 3).
+
+**D46. Version B: the agent picks the vertex AND the move type.** Five move
+types (the same move set as before): add/split (v joins another cluster;
+a split if v is already in one), move (v from A to B), remove (v leaves a
+cluster), merge (one of v's clusters with a touching cluster), new (v pairs
+with an uncovered neighbour). Action = v * 5 + type; the rule applies v's
+best move of that type, even uphill. So the agent decides e.g. to split
+where greedy would edit, which is the central choice in vertex splitting.
+Chosen over picking the exact target cluster (variable-size action set,
+needs cluster embeddings) to keep the network and the action count small
+(5n). Observation: 10 vertex features (best gain of each of the 5 types
+instead of Version A's 3; 'new' was merged into 'add' in A); mask per
+(vertex, type). Network: same GNN, advantage head with 5 outputs per vertex,
+dueling mean over valid actions. Version A behaves exactly as before
+(`mode="vertex"` default; M2 checkpoints load unchanged). Training and test
+setup identical to M2 (`configs/rl_m2b.json`: same graphs, 3 h, same
+validation and test sets); greedy, random, local search and best-of-N are the
+same baselines. Compared with Version A by `experiments/compare_runs.py`
+(Wilcoxon on the same 115 test graphs). Pass: a single Version B player beats
+greedy at equal steps (the thing Version A did not do).

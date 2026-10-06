@@ -7,6 +7,10 @@ fixed rule then applies the best move for that vertex (Version A), even if
 it makes the solution worse, so the agent can climb out of local optima.
 Moves are reversible. Reward = improvement over the best score seen so far.
 
+Version B (mode="vertex_move", D46): the agent picks a vertex AND a move type
+(add/split, move, remove, merge, new pair); the rule then applies the best
+move of that type for that vertex. Action index = v * 5 + type.
+
 The game knows only vertices, clusters and moves. The cost of a move comes
 from a problem plug-in; CEVS is the first plug-in (`CEVSProblem`), built on
 the incremental cost bookkeeping of src/heuristics/local_search.ClusterState
@@ -23,7 +27,11 @@ from src.generators.base import certificate
 from src.heuristics.ghcevs import ghcevs
 from src.heuristics.local_search import ClusterState
 
-N_FEATURES = 8
+N_FEATURES = 8                                          # Version A
+KINDS_B = ("add", "move", "remove", "merge", "new")      # Version B move types
+KIND_INDEX = {k: i for i, k in enumerate(KINDS_B)}
+N_FEATURES_B = 10
+MODES = {"vertex": (N_FEATURES, 1), "vertex_move": (N_FEATURES_B, len(KINDS_B))}   # (features, move types)
 
 
 # ---------------------------------------------------------------- plug-ins
@@ -77,10 +85,6 @@ def vertex_moves(st: ClusterState, v):
     return out
 
 
-def _kind(move):
-    return {"add": 0, "move": 1, "remove": 2, "merge": 3, "new": 0}[move[0]]
-
-
 # ---------------------------------------------------------------- environment
 @dataclass
 class StepResult:
@@ -96,7 +100,8 @@ class SplitEnv:
     obs = {"x": float32 [n, N_FEATURES] vertex features,
            "edges": int64 [2, E] original edges (both directions),
            "same": int64 [2, S] same-cluster links (both directions),
-           "mask": bool [n] vertices that have at least one move,
+           "mask": bool [n] vertices that have at least one move
+                   (Version B: bool [n * 5], vertex v has a move of type k at v * 5 + k),
            "glob": float32 [3] global features}
     Vertex features (all scaled to about [-1, 1]):
       0 degree / max degree           4 best 'move' gain
@@ -106,10 +111,15 @@ class SplitEnv:
     Gains are -(cost change) / (1 + degree), clipped to [-5, 5]: positive =
     improvement. Feature 6 is clipped to [0, 5].
     Global: (cost - best)/n, steps left / T, best / initial cost.
+    Version B features: 0 degree, 1 #clusters, 2 best gain of any move,
+      3-7 best gain of each move type (add, move, remove, merge, new),
+      8 cost contribution, 9 steps since last chosen.
     """
 
-    def __init__(self, G, problem="cevs", episode_factor=2.0, start_clusters=None, seed=0):
+    def __init__(self, G, problem="cevs", episode_factor=2.0, start_clusters=None, seed=0, mode="vertex"):
         self.G = G
+        self.mode = mode
+        self.n_features, self.K = MODES[mode]
         self.n = G.number_of_nodes()
         assert sorted(G.nodes()) == list(range(self.n))
         self.problem = PROBLEMS[problem]() if isinstance(problem, str) else problem
@@ -133,15 +143,18 @@ class SplitEnv:
         self._moves_cache = None
         return self._obs()
 
-    def step(self, v):
-        """Apply the best move for vertex v (Version A rule), even if it is uphill."""
-        v = int(v)
+    def step(self, a):
+        """Version A: a = vertex; apply its best move, even if it is uphill.
+        Version B: a = v * 5 + type; apply v's best move of that type."""
+        v, k = divmod(int(a), self.K)
         moves = self._moves()[v]
-        info = {"vertex": v, "move": None, "delta": 0}
+        if self.K > 1:
+            moves = [md for md in moves if md[0][0] == KINDS_B[k]]
+        info = {"vertex": v, "kind": None, "move": None, "delta": 0}
         if moves:
             move, delta = min(moves, key=lambda md: (md[1], str(md[0])))
             self.st.apply(move)
-            info.update(move=move, delta=delta)
+            info.update(kind=move[0], move=move, delta=delta)
         self.last_chosen[v] = self.t
         self.t += 1
         self._moves_cache = None
@@ -171,31 +184,32 @@ class SplitEnv:
 
     def _obs(self):
         n, st = self.n, self.st
-        x = np.zeros((n, N_FEATURES), dtype=np.float32)
-        mask = np.zeros(n, dtype=bool)
+        x = np.zeros((n, self.n_features), dtype=np.float32)
+        mask = np.zeros((n, self.K), dtype=bool)
         moves = self._moves()
         for v in range(n):
             scale = 1.0 + self.deg[v]
-            best = [None] * 4
+            best = [None] * len(KINDS_B)                       # best gain per move type
             for mv, d in moves[v]:
-                k = _kind(mv)
+                k = KIND_INDEX[mv[0]]
                 g = float(np.clip(-d / scale, -5.0, 5.0))
                 best[k] = g if best[k] is None else max(best[k], g)
             anyg = max([b for b in best if b is not None], default=0.0)
-            mask[v] = bool(moves[v])
-            x[v] = [
-                self.deg[v] / self.maxdeg,
-                len(st.mem[v]) / 4.0,
-                anyg,
-                best[0] or 0.0, best[1] or 0.0, best[2] or 0.0,
-                min(5.0, self.contribution(v) / scale),
-                min(1.0, (self.t - self.last_chosen[v]) / self.T),
-            ]
+            head = [self.deg[v] / self.maxdeg, len(st.mem[v]) / 4.0, anyg]
+            tail = [min(5.0, self.contribution(v) / scale),
+                    min(1.0, (self.t - self.last_chosen[v]) / self.T)]
+            if self.K == 1:                                    # Version A: 'new pair' counts as add
+                add = max([b for b in (best[0], best[4]) if b is not None], default=0.0)
+                x[v] = head + [add, best[1] or 0.0, best[2] or 0.0] + tail
+                mask[v, 0] = bool(moves[v])
+            else:
+                x[v] = head + [b or 0.0 for b in best] + tail
+                mask[v] = [b is not None for b in best]
         same = [(a, b) for S in st.cl.values() for a in S for b in S if a != b]
         same = np.array(same, dtype=np.int64).T if same else np.zeros((2, 0), np.int64)
         glob = np.array([(st.cost - self.best) / max(1, n), (self.T - self.t) / self.T,
                          self.best / max(1, self.initial)], dtype=np.float32)
-        return {"x": x, "edges": self.edges, "same": same, "mask": mask, "glob": glob}
+        return {"x": x, "edges": self.edges, "same": same, "mask": mask.reshape(-1), "glob": glob}
 
     # -- results --------------------------------------------------------------
     def result(self):

@@ -10,6 +10,8 @@ Li et al., TNNLS 2025). Dueling head (Wang et al. 2016):
 with V from [mean-pooled h, embedded global features] and A from
 [h_v, that graph summary]. Vertices without a move are masked out.
 Several graphs are processed together as one disjoint batch.
+Version B (n_kinds = 5, D46): the advantage head gives one value per
+(vertex, move type); Q has shape [N * 5], ordered v * 5 + type.
 """
 from __future__ import annotations
 
@@ -20,7 +22,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from src.rl.env import N_FEATURES
+from src.rl.env import MODES, N_FEATURES
 
 N_GLOBAL = 3
 MASKED = -1e9
@@ -33,12 +35,18 @@ class GraphBatch:
     same: torch.Tensor       # [2, S] same-cluster links (both directions)
     batch: torch.Tensor      # [N] graph index of each vertex
     glob: torch.Tensor       # [B, N_GLOBAL]
-    mask: torch.Tensor       # [N] bool, vertex has a move
+    mask: torch.Tensor       # [N * K] bool, action has a move
     ptr: list                # vertex offsets, len B + 1
+    k: int = 1               # actions per vertex (1 = Version A, 5 = Version B)
 
     @property
     def num_graphs(self):
         return len(self.ptr) - 1
+
+    @property
+    def aptr(self):
+        """Action offsets per graph."""
+        return [p * self.k for p in self.ptr]
 
 
 def collate(obs_list, device="cpu") -> GraphBatch:
@@ -62,6 +70,7 @@ def collate(obs_list, device="cpu") -> GraphBatch:
         glob=torch.as_tensor(np.stack(glob), dtype=torch.float32, device=device),
         mask=torch.as_tensor(np.concatenate(mask), dtype=torch.bool, device=device),
         ptr=ptr,
+        k=len(obs_list[0]["mask"]) // max(1, obs_list[0]["x"].shape[0]),
     )
 
 
@@ -84,32 +93,40 @@ def _graph_mean(values, batch, num_graphs, weight=None):
 
 
 class QNet(nn.Module):
-    def __init__(self, f_in=N_FEATURES, g_in=N_GLOBAL, hidden=64, rounds=2):
+    def __init__(self, f_in=N_FEATURES, g_in=N_GLOBAL, hidden=64, rounds=2, n_kinds=1):
         super().__init__()
+        self.n_kinds = n_kinds
         self.inp = nn.Linear(f_in, hidden)
         self.rounds = nn.ModuleList(
             nn.ModuleDict({"self": nn.Linear(hidden, hidden),
                            "orig": nn.Linear(hidden, hidden, bias=False),
                            "same": nn.Linear(hidden, hidden, bias=False)}) for _ in range(rounds))
         self.glob = nn.Linear(g_in, hidden)
-        self.adv = nn.Sequential(nn.Linear(3 * hidden, hidden), nn.ReLU(), nn.Linear(hidden, 1))
+        self.adv = nn.Sequential(nn.Linear(3 * hidden, hidden), nn.ReLU(), nn.Linear(hidden, n_kinds))
         self.val = nn.Sequential(nn.Linear(2 * hidden, hidden), nn.ReLU(), nn.Linear(hidden, 1))
 
     def forward(self, g: GraphBatch) -> torch.Tensor:
-        """Q-value per vertex, shape [N]; masked vertices get a very low value."""
+        """Q-value per action, shape [N * K]; masked actions get a very low value."""
         n, B = g.x.shape[0], g.num_graphs
         h = F.relu(self.inp(g.x))
         for L in self.rounds:
             h = F.relu(L["self"](h) + L["orig"](_mean_neighbours(h, g.orig, n))
                        + L["same"](_mean_neighbours(h, g.same, n)))
         summary = torch.cat([_graph_mean(h, g.batch, B), F.relu(self.glob(g.glob))], dim=1)   # [B, 2h]
-        adv = self.adv(torch.cat([h, summary[g.batch]], dim=1)).squeeze(-1)                     # [N]
+        adv = self.adv(torch.cat([h, summary[g.batch]], dim=1)).reshape(-1)                     # [N * K]
         val = self.val(summary).squeeze(-1)                                                       # [B]
-        adv_mean = _graph_mean(adv, g.batch, B, weight=g.mask)
-        q = val[g.batch] + adv - adv_mean[g.batch]
+        abatch = g.batch.repeat_interleave(self.n_kinds) if self.n_kinds > 1 else g.batch
+        adv_mean = _graph_mean(adv, abatch, B, weight=g.mask)
+        q = val[abatch] + adv - adv_mean[abatch]
         return q.masked_fill(~g.mask, MASKED)
 
     @staticmethod
     def argmax_per_graph(q, g: GraphBatch):
-        """Index (within each graph) of the best vertex, one per graph."""
-        return [int(torch.argmax(q[g.ptr[i]:g.ptr[i + 1]])) for i in range(g.num_graphs)]
+        """Index (within each graph) of the best action, one per graph."""
+        ap = g.aptr
+        return [int(torch.argmax(q[ap[i]:ap[i + 1]])) for i in range(g.num_graphs)]
+
+
+def make_qnet(mode="vertex", hidden=64, rounds=2):
+    f_in, k = MODES[mode]
+    return QNet(f_in=f_in, hidden=hidden, rounds=rounds, n_kinds=k)

@@ -125,6 +125,8 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   Step 1 done (D45): learned 10-snapshot team beats 10 DIFFERENT greedy
   players (0.32% vs 0.64%, p = 0.0009) -> the team gain is learning, not
   variety; one learned player still = greedy. Strongest on ER 50% / LFR.
+  Step 2 code ready (D46): Version B, agent picks vertex + move type
+  (configs/rl_m2b.json, compare_runs.py m2 m2b), not yet run.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

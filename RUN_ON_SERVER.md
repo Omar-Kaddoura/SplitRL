@@ -219,3 +219,23 @@ python3 -m experiments.eval_fair --summary-only         # table at any time
 ```
 
 Push `results/m2_fair.csv` and `results/m2_fair.log` only.
+
+# Phase 2, Step 2: Version B (agent picks vertex AND move type)
+
+About 3 h training + 1-1.5 h evaluation, resumable. Same graphs as M2.
+
+```bash
+git pull
+python3 -m tests.test_version_b && python3 -m tests.test_rl_agent && python3 -m tests.test_env && python3 -m tests.test_rl_m2
+# smoke test (about 10 min, separate name)
+python3 -u -m experiments.train_rl --config configs/rl_m2b.json --minutes 4 --eval-every 1 --name m2b_smoke --fresh
+python3 -u -m experiments.eval_m2 --config configs/rl_m2b.json --name m2b_smoke --limit 3
+# real run: training then evaluation, one log
+nohup bash -c "python3 -u -m experiments.train_rl --config configs/rl_m2b.json --fresh && python3 -u -m experiments.eval_m2 --config configs/rl_m2b.json" > results/m2b.log 2>&1 &
+tail -f results/m2b.log
+# when done: Version A vs B on the same graphs
+python3 -m experiments.compare_runs m2 m2b
+```
+
+If training stops early, resume without `--fresh`. Push `results/m2b_curve.csv`,
+`results/m2b_eval.csv`, `results/m2b.log` (use `git add -f` for the log). Never push `checkpoints/`.

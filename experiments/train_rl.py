@@ -86,7 +86,9 @@ def main():
     log(f"baseline: random is {imp_r:+.2f}% vs greedy (negative = worse)")
 
     agent = Agent(device=device, hidden=cfg["hidden"], rounds=cfg["rounds"], lr=cfg["lr"],
-                  gamma=cfg["gamma"], n_step=cfg["n_step"], target_every=cfg["target_every"], seed=cfg["seed"])
+                  gamma=cfg["gamma"], n_step=cfg["n_step"], target_every=cfg["target_every"], seed=cfg["seed"],
+                  mode=cfg.get("action_mode", "vertex"))
+    log(f"game version: {agent.mode} ({'agent picks vertex and move type' if agent.mode != 'vertex' else 'agent picks vertex'})")
     elapsed, env_steps, snap_id, best_val = 0.0, 0, 0, -1e9
     if ckpt.exists() and not a.fresh:
         d = torch.load(ckpt, map_location=device)
@@ -104,7 +106,7 @@ def main():
     def new_env(i):
         G = sample_graph(rng, cfg["train_graphs"])
         return SplitEnv(G, episode_factor=cfg["episode_factor"], start_clusters=start_of(G, cfg),
-                        seed=int(rng.integers(1 << 30)))
+                        seed=int(rng.integers(1 << 30)), mode=agent.mode)
 
     envs = [new_env(i) for i in range(cfg["envs"])]
     obs = [e.reset() for e in envs]

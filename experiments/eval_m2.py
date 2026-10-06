@@ -66,7 +66,7 @@ def test_instances(cfg):
 
 
 def load_agent(path, device, cfg):
-    ag = Agent(device=device, hidden=cfg["hidden"], rounds=cfg["rounds"])
+    ag = Agent(device=device, hidden=cfg["hidden"], rounds=cfg["rounds"], mode=cfg.get("action_mode", "vertex"))
     ag.online.load_state_dict(torch.load(path, map_location=device))
     ag.online.eval()
     return ag

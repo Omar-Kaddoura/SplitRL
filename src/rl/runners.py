@@ -37,8 +37,10 @@ def _finish(G, family):
 
 
 def play_steps(G, policy, start_clusters, episode_factor=2.0, seed=0):
-    """One game; returns (k of the cleaned best family, family, steps)."""
-    env = SplitEnv(G, episode_factor=episode_factor, start_clusters=start_clusters, seed=seed)
+    """One game; returns (k of the cleaned best family, family, steps).
+    The game version (A or B) follows the player's `mode`."""
+    env = SplitEnv(G, episode_factor=episode_factor, start_clusters=start_clusters, seed=seed,
+                   mode=getattr(policy, "mode", "vertex"))
     obs, done = env.reset(), False
     while not done:
         r = env.step(policy.act(obs))
@@ -56,9 +58,9 @@ def play_time(G, make_policy, start_clusters, seconds, episode_factor=2.0, seed=
     games = steps = 0
     rng = np.random.default_rng(seed)
     while time.perf_counter() < t_end:
-        env = SplitEnv(G, episode_factor=episode_factor, start_clusters=best_fam,
-                       seed=int(rng.integers(1 << 30)))
         policy = make_policy(games)
+        env = SplitEnv(G, episode_factor=episode_factor, start_clusters=best_fam,
+                       seed=int(rng.integers(1 << 30)), mode=getattr(policy, "mode", "vertex"))
         obs, done = env.reset(), False
         while not done and time.perf_counter() < t_end:
             r = env.step(policy.act(obs))

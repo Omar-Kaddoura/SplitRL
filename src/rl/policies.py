@@ -12,6 +12,8 @@ import numpy as np
 
 
 class RandomPolicy:
+    mode = "vertex"
+
     def __init__(self, seed=0):
         self.rng = np.random.default_rng(seed)
 
@@ -23,6 +25,7 @@ class RandomPolicy:
 class GreedyPolicy:
     """eps > 0: with probability eps pick a random vertex with a move instead
     (used to build a varied set of greedy players, D44)."""
+    mode = "vertex"
 
     def __init__(self, tabu=5, seed=0, eps=0.0):
         self.tabu, self.eps = tabu, eps

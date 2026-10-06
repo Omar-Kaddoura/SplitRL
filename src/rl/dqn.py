@@ -16,7 +16,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from src.rl.model import QNet, collate
+from src.rl.model import QNet, collate, make_qnet
 
 
 class NStepBuffer:
@@ -65,11 +65,11 @@ class Replay:
 
 class Agent:
     def __init__(self, device="cpu", hidden=64, rounds=2, lr=3e-4, gamma=0.95, n_step=3,
-                 target_every=1000, grad_clip=10.0, seed=0):
+                 target_every=1000, grad_clip=10.0, seed=0, mode="vertex"):
         torch.manual_seed(seed)
-        self.device = device
-        self.online = QNet(hidden=hidden, rounds=rounds).to(device)
-        self.target = QNet(hidden=hidden, rounds=rounds).to(device)
+        self.device, self.mode = device, mode
+        self.online = make_qnet(mode, hidden, rounds).to(device)
+        self.target = make_qnet(mode, hidden, rounds).to(device)
         self.target.load_state_dict(self.online.state_dict())
         self.target.eval()
         self.opt = torch.optim.AdamW(self.online.parameters(), lr=lr)
@@ -80,7 +80,7 @@ class Agent:
 
     @torch.no_grad()
     def act(self, obs_list, eps):
-        """One vertex per graph: random (prob eps) among vertices with a move, else argmax Q."""
+        """One action per graph: random (prob eps) among actions with a move, else argmax Q."""
         g = collate(obs_list, self.device)
         q = self.online(g)
         best = QNet.argmax_per_graph(q, g)
@@ -98,13 +98,13 @@ class Agent:
         obs, acts, R, nxt, done, gam = zip(*batch)
         g = collate(list(obs), self.device)
         q = self.online(g)
-        q_sa = q[torch.as_tensor([g.ptr[i] + a for i, a in enumerate(acts)], device=self.device)]
+        q_sa = q[torch.as_tensor([g.aptr[i] + a for i, a in enumerate(acts)], device=self.device)]
         with torch.no_grad():
             g2 = collate(list(nxt), self.device)
             a2 = QNet.argmax_per_graph(self.online(g2), g2)                      # online picks
-            q_next = self.target(g2)[torch.as_tensor([g2.ptr[i] + a for i, a in enumerate(a2)],
-                                                     device=self.device)]      # target scores
-            has_move = g2.mask[torch.as_tensor([g2.ptr[i] + a for i, a in enumerate(a2)], device=self.device)]
+            idx2 = torch.as_tensor([g2.aptr[i] + a for i, a in enumerate(a2)], device=self.device)
+            q_next = self.target(g2)[idx2]                                       # target scores
+            has_move = g2.mask[idx2]
             q_next = torch.where(has_move, q_next, torch.zeros_like(q_next))
             target = (torch.as_tensor(R, dtype=torch.float32, device=self.device)
                       + torch.as_tensor(gam, dtype=torch.float32, device=self.device)
@@ -136,6 +136,7 @@ class LearnedPolicy:
 
     def __init__(self, agent, eps=0.0):
         self.agent, self.eps = agent, eps
+        self.mode = agent.mode
 
     def act(self, obs):
         return self.agent.act([obs], self.eps)[0]

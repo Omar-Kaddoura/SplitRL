@@ -28,3 +28,7 @@ data/
 
 # Local Claude Code files (council notes, etc.)
 .claude/
+
+# graphify knowledge graph (local only)
+graphify-out/
+.graphify*

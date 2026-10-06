@@ -130,6 +130,8 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   player = greedy overall (p = 0.95) but beats it on ER 50% (20/6,
   p = 0.003); loses on PACE/LFR and at equal time (3.5x slower); training
   curve still rising at 3 h.
+  Overnight run ready (D48, scripts/overnight_m2b.sh): agents on bigger
+  ER graphs (60-100 nodes) + Version B trained 8 h (m2b_long). Not yet run.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

@@ -63,6 +63,9 @@ def main():
     p.add_argument("--fresh", action="store_true")
     p.add_argument("--eval-every", type=float, help="minutes between checks (default from config)")
     p.add_argument("--name", help="run name (default from config); use e.g. m2_smoke for a test run")
+    p.add_argument("--eps-decay-minutes", type=float,
+                   help="minutes over which exploration falls to eps_end (default eps_frac * minutes); "
+                        "set it when extending a finished run, so exploration does not jump back up")
     p.add_argument("--warmup", type=int, help="steps before learning starts (default from config; lower for smoke tests)")
     a = p.parse_args()
     cfg = json.loads((ROOT / a.config).read_text())
@@ -72,6 +75,8 @@ def main():
         cfg["eval_every_minutes"] = a.eval_every
     if a.name:
         cfg["name"] = a.name
+    if a.eps_decay_minutes:
+        cfg["eps_decay_minutes"] = a.eps_decay_minutes
     if a.warmup is not None:
         cfg["warmup"] = a.warmup
     name = cfg["name"]
@@ -115,13 +120,14 @@ def main():
     obs = [e.reset() for e in envs]
     bufs = [NStepBuffer(cfg["n_step"], cfg["gamma"]) for _ in envs]
     budget = cfg["minutes"] * 60
+    decay = cfg.get("eps_decay_minutes", cfg["eps_frac"] * cfg["minutes"]) * 60
     t_start = time.perf_counter() - elapsed
     next_eval = elapsed + cfg["eval_every_minutes"] * 60
     losses = []
     log(f"training for {cfg['minutes']:g} min, {cfg['envs']} games in parallel")
     while time.perf_counter() - t_start < budget:
         el = time.perf_counter() - t_start
-        eps = cfg["eps_start"] - (cfg["eps_start"] - cfg["eps_end"]) * min(1.0, el / (cfg["eps_frac"] * budget))
+        eps = cfg["eps_start"] - (cfg["eps_start"] - cfg["eps_end"]) * min(1.0, el / decay)
         acts = agent.act(obs, eps)
         for i, env in enumerate(envs):
             r = env.step(acts[i])

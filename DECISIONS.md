@@ -522,3 +522,16 @@ headroom) and loses where greedy is already near the best answer. Training
 curve: B started far worse (-9.6% vs greedy at 10 min, A -1.0%) and was still
 improving at the end (best check was the last one, +0.04%), so 3 h may be too
 short for 5x more actions. Step 2 does not pass its criterion overall.
+
+**D48. Overnight follow-up to D47** (`scripts/overnight_m2b.sh`, resumable).
+(1) Bigger graphs (`experiments/eval_large.py`, `configs/rl_large.json`): the
+trained agents m2 (A) and m2b (B), no new training, on ER 50% graphs with
+60/80/100 nodes and ER 30% with 60/100 (10 seeds, 200-209; training used
+20-40 nodes). Equal steps (one game of 2n steps from GHCEVS): greedy H = 1,
+greedy 10 seeds, diverse greedy team (D44), each agent H = 1 and H = 10.
+Question: does the learned player win more often as graphs grow and greedy
+gets weaker? (2) Version B trained 5 h longer (8 h total) on a copy
+(m2b_long), because its curve was still rising at 3 h; exploration stays at
+0.05 (`--eps-decay-minutes 90`, as in the first 3 h); the replay memory is
+not saved, so it refills (5,000 steps) after the restart. Then evaluated on
+the same 115 M2 test graphs and compared with m2b (3 h) and m2 (Version A).

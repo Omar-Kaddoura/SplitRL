@@ -241,3 +241,20 @@ python3 -m experiments.compare_runs m2 m2b
 
 If training stops early, resume without `--fresh`. Push `results/m2b_curve.csv`,
 `results/m2b_eval.csv`, `results/m2b.log` (use `git add -f` for the log). Never push `checkpoints/`.
+
+# Phase 2, after Version B: overnight run (bigger graphs + longer B training)
+
+About 8-11 hours in total; resumable (if it stops, start the same command again).
+
+```bash
+git pull
+python3 -m tests.test_version_b && python3 -m tests.test_rl_m2
+python3 -u -m experiments.eval_large --out large_smoke --limit 1     # smoke, a few minutes
+rm results/large_smoke_eval.csv
+nohup bash scripts/overnight_m2b.sh > results/overnight_m2b.log 2>&1 &
+tail -f results/overnight_m2b.log
+python3 -m experiments.eval_large --summary-only      # bigger-graph table at any time
+```
+
+Push `results/large_eval.csv`, `results/m2b_long_curve.csv`, `results/m2b_long_eval.csv`
+and `results/overnight_m2b.log` (`git add -f` for the log). Never push `checkpoints/`.

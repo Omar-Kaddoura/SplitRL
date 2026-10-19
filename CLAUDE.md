@@ -136,6 +136,9 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   there. B trained 8 h: single player beats greedy on 20-40 nodes too
   (p = 0.04); equal time on small graphs still loses. Equal time on big
   graphs not yet tested.
+  M3 code ready (D50, eval_m3.py): 151 bigger/unseen graphs (ER, LFR,
+  planted 60-100; PACE 41-100), equal steps + equal time (0.1n, 0.3n s)
+  vs greedy team, local search, best-of-N. Not yet run.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

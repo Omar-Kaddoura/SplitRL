@@ -555,3 +555,20 @@ p = 0.02; 5 s: 21/38, p = 0.08) but beats our local search at 5 s (p = 0.007).
 Versus Version A: single player and team no significant difference; A better
 at 5 s (p = 0.016). Validation curve (40 graphs) was flat and noisy from 3 h
 to 8 h (-1.9% to +0.3% vs greedy), so best.pt selection is noisy.
+
+**D50. M3 setup: generalisation at equal time** (`experiments/eval_m3.py`,
+`configs/rl_m3.json`). No new training. Agents: A = m2 (Version A, 3 h),
+B = m2b_long (Version B, 8 h); both trained on 20-40 nodes. Test graphs, all
+bigger than training or of unseen type, new seeds (300+): ER 50% and 30% at
+60/80/100 nodes (15 each), dense LFR at 60/100 (10 each), planted at 60/100
+(5 each), and all 31 PACE 2021 graphs with 41-100 nodes; 151 graphs,
+interleaved so a partial run covers every group. Equal steps: greedy, A and B
+single players (one game of 2n steps). Equal time: budgets scale with size,
+0.1 n and 0.3 n seconds (10 s and 30 s at 100 nodes) so that several games
+fit; repeated games from the best answer so far. Greedy = the 10 different
+greedy players taking turns (D44), A/B = their 10 snapshots taking turns
+(first 10 games plain, then 5% random vertices), plus our iterated local
+search and best-of-N GHCEVS, all from GHCEVS's clusters. Reference: best
+answer of any method. Statistics: wins/ties/losses and Wilcoxon per group
+and overall; games played per budget recorded. Pass: A or B beats greedy
+and local search at equal time on the 60-100-node graphs.

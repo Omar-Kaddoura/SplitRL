@@ -1,0 +1,15 @@
+{
+  "_comment": "Checkpoint M3 (generalisation, equal time). Trained agents (no new training): A = m2 (Version A, 3 h), B = m2b_long (Version B, 8 h), both trained on 20-40 nodes. Test on bigger and unseen graphs. experiments/eval_m3.py, DECISIONS.md D50.",
+  "name": "m3",
+  "agents": {"A": "configs/rl_m2.json:m2", "B": "configs/rl_m2b.json:m2b_long"},
+  "families": {
+    "er50":    {"gen": "er", "p": 0.5, "connected": true, "sizes": [60, 80, 100], "seeds": 15},
+    "er30":    {"gen": "er", "p": 0.3, "connected": true, "sizes": [60, 80, 100], "seeds": 15},
+    "lfr_dense": {"gen": "lfr", "k": 15, "maxk": 25, "mu": 0.2, "minc": 12, "maxc": 25, "on_frac": 0.2, "om": 2, "sizes": [60, 100], "seeds": 10},
+    "planted": {"gen": "planted", "smin": 5, "smax": 14, "overlap": 0.25, "om": 2, "p_del": 0.1, "p_add": 0.05, "sizes": [60, 100], "seeds": 5}
+  },
+  "first_seed": 300,
+  "pace": {"n_min": 41, "n_max": 100},
+  "episode_factor": 2,
+  "time_budget_per_node": [0.1, 0.3]
+}

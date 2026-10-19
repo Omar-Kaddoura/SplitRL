@@ -258,3 +258,19 @@ python3 -m experiments.eval_large --summary-only      # bigger-graph table at an
 
 Push `results/large_eval.csv`, `results/m2b_long_curve.csv`, `results/m2b_long_eval.csv`
 and `results/overnight_m2b.log` (`git add -f` for the log). Never push `checkpoints/`.
+
+# Phase 2, M3: bigger and unseen graphs at equal time
+
+Uses the trained agents `checkpoints/m2` and `checkpoints/m2b_long` (on the PC). About 7-8 h, resumable.
+
+```bash
+git pull
+python3 -m tests.test_m3 && python3 -m tests.test_version_b
+python3 -u -m experiments.eval_m3 --out m3_smoke --limit 2      # smoke, about 5 min
+rm results/m3_smoke_eval.csv
+nohup python3 -u -m experiments.eval_m3 > results/m3_eval.log 2>&1 &
+tail -f results/m3_eval.log
+python3 -m experiments.eval_m3 --summary-only                   # tables at any time
+```
+
+Push `results/m3_eval.csv` and `results/m3_eval.log` (`git add -f` for the log). Never push `checkpoints/`.

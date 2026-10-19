@@ -130,8 +130,12 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   player = greedy overall (p = 0.95) but beats it on ER 50% (20/6,
   p = 0.003); loses on PACE/LFR and at equal time (3.5x slower); training
   curve still rising at 3 h.
-  Overnight run ready (D48, scripts/overnight_m2b.sh): agents on bigger
-  ER graphs (60-100 nodes) + Version B trained 8 h (m2b_long). Not yet run.
+  Overnight run (D48/D49): on bigger ER graphs (60-100 nodes, unseen
+  sizes) single learned players beat greedy (A 38/9, p = 3e-5; B 32/18) and
+  teams win clearly (B 43/7, p = 7e-7); network overhead only 1.1-1.3x
+  there. B trained 8 h: single player beats greedy on 20-40 nodes too
+  (p = 0.04); equal time on small graphs still loses. Equal time on big
+  graphs not yet tested.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

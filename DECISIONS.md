@@ -535,3 +535,23 @@ gets weaker? (2) Version B trained 5 h longer (8 h total) on a copy
 0.05 (`--eps-decay-minutes 90`, as in the first 3 h); the replay memory is
 not saved, so it refills (5,000 steps) after the restart. Then evaluated on
 the same 115 M2 test graphs and compared with m2b (3 h) and m2 (Version A).
+
+**D49. Overnight results (D48).** (1) Bigger graphs (`results/large_eval.csv`,
+50 graphs: ER 50% n = 60/80/100, ER 30% n = 60/100, 10 each; agents trained
+on 20-40 nodes only; equal steps). Single player vs greedy: Version A 38/3/9
+(p = 3e-5), Version B 32/0/18 (p = 0.04); teams of 10 vs the diverse greedy
+team: A 39/1/10 (p = 1e-4), B 43/0/7 (p = 7e-7; B team 0.10-0.51% above best
+vs diverse greedy 0.67-2.05%). On 20-40 nodes the single players only tied
+greedy, so the RL advantage grows with graph size. Not monotonic: the
+single B player loses at n = 100 (3/7 on both densities); A still wins there
+on ER 50% (8/2). Time per game (2n steps): greedy 4.4 s, A 5.7 s, B 4.8 s,
+so at 60-100 nodes the network costs only 1.1-1.3x (3.5x at 20-40 nodes,
+where game moves are cheap). Equal-time comparison on these sizes not yet
+run. (2) Version B trained 8 h (`m2b_long`, 115 M2 test graphs): single
+player now beats greedy (30/61/24, p = 0.04; 3 h: p = 0.95); team beats the
+greedy team (32/68/15, p = 0.0004); better than B at 3 h on team and time
+budgets (p = 0.0002, 3e-6); at equal time still behind greedy (1 s: 17/41,
+p = 0.02; 5 s: 21/38, p = 0.08) but beats our local search at 5 s (p = 0.007).
+Versus Version A: single player and team no significant difference; A better
+at 5 s (p = 0.016). Validation curve (40 graphs) was flat and noisy from 3 h
+to 8 h (-1.9% to +0.3% vs greedy), so best.pt selection is noisy.

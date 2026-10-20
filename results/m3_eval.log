@@ -1,0 +1,189 @@
+[22:04:20] device cuda
+[22:04:21] agent m2: mode vertex, 10 snapshots
+[22:04:21] agent m2b_long: mode vertex_move, 10 snapshots
+[22:04:21] 0 graphs done, 151 to go (about 7.6 h)
+[22:06:29] 1/151 er50 n=60 seed=300: best 529 | equal steps: greedy 596 A 600 B 594 | t0.3n: greedy 539 A 529 B 542 ils 590 [127.8s; about 5.3 h left]
+[22:09:25] 2/151 er50 n=80 seed=300: best 1055 | equal steps: greedy 1160 A 1144 B 1156 | t0.3n: greedy 1130 A 1055 B 1119 ils 1155 [175.8s; about 6.3 h left]
+[22:13:16] 3/151 er50 n=100 seed=300: best 1761 | equal steps: greedy 1860 A 1858 B 1894 | t0.3n: greedy 1818 A 1761 B 1832 ils 1873 [230.7s; about 7.3 h left]
+[22:15:22] 4/151 er30 n=60 seed=300: best 382 | equal steps: greedy 420 A 418 B 417 | t0.3n: greedy 394 A 382 B 399 ils 402 [126.0s; about 6.7 h left]
+[22:18:16] 5/151 er30 n=80 seed=300: best 693 | equal steps: greedy 754 A 740 B 794 | t0.3n: greedy 714 A 693 B 735 ils 728 [174.3s; about 6.8 h left]
+[22:22:02] 6/151 er30 n=100 seed=300: best 1174 | equal steps: greedy 1244 A 1229 B 1274 | t0.3n: greedy 1205 A 1174 B 1187 ils 1203 [226.3s; about 7.1 h left]
+[22:24:09] 7/151 lfr_dense n=60 seed=300: best 250 | equal steps: greedy 253 A 254 B 259 | t0.3n: greedy 250 A 252 B 258 ils 254 [126.3s; about 6.8 h left]
+[22:27:44] 8/151 lfr_dense n=100 seed=300: best 491 | equal steps: greedy 498 A 502 B 499 | t0.3n: greedy 492 A 492 B 498 ils 491 [215.2s; about 7.0 h left]
+[22:29:49] 9/151 planted n=60 seed=300: best 130 | equal steps: greedy 130 A 130 B 130 | t0.3n: greedy 130 A 130 B 130 ils 130 [124.7s; about 6.7 h left]
+[22:33:25] 10/151 planted n=100 seed=300: best 348 | equal steps: greedy 348 A 348 B 348 | t0.3n: greedy 348 A 348 B 348 ils 348 [216.3s; about 6.8 h left]
+[22:35:09] 11/151 PACE n=41-70 seed=0: best 194 | equal steps: greedy 205 A 208 B 199 | t0.3n: greedy 196 A 194 B 198 ils 201 [103.8s; about 6.5 h left]
+[22:37:15] 12/151 er50 n=60 seed=301: best 583 | equal steps: greedy 661 A 645 B 670 | t0.3n: greedy 604 A 596 B 583 ils 630 [126.3s; about 6.3 h left]
+[22:40:10] 13/151 er50 n=80 seed=301: best 1072 | equal steps: greedy 1173 A 1156 B 1196 | t0.3n: greedy 1117 A 1072 B 1116 ils 1175 [175.5s; about 6.3 h left]
+[22:44:02] 14/151 er50 n=100 seed=301: best 1766 | equal steps: greedy 1887 A 1877 B 1900 | t0.3n: greedy 1842 A 1766 B 1852 ils 1880 [231.7s; about 6.5 h left]
+[22:46:08] 15/151 er30 n=60 seed=301: best 382 | equal steps: greedy 413 A 405 B 403 | t0.3n: greedy 387 A 382 B 385 ils 384 [126.3s; about 6.3 h left]
+[22:49:01] 16/151 er30 n=80 seed=301: best 709 | equal steps: greedy 759 A 756 B 781 | t0.3n: greedy 741 A 709 B 724 ils 734 [172.9s; about 6.3 h left]
+[22:52:45] 17/151 er30 n=100 seed=301: best 1154 | equal steps: greedy 1211 A 1209 B 1272 | t0.3n: greedy 1197 A 1154 B 1228 ils 1175 [224.1s; about 6.4 h left]
+[22:54:50] 18/151 lfr_dense n=60 seed=301: best 288 | equal steps: greedy 296 A 306 B 295 | t0.3n: greedy 288 A 288 B 293 ils 292 [124.7s; about 6.2 h left]
+[22:58:23] 19/151 lfr_dense n=100 seed=301: best 443 | equal steps: greedy 453 A 454 B 451 | t0.3n: greedy 443 A 443 B 449 ils 448 [213.3s; about 6.3 h left]
+[23:00:28] 20/151 planted n=60 seed=301: best 104 | equal steps: greedy 104 A 104 B 104 | t0.3n: greedy 104 A 104 B 104 ils 104 [124.5s; about 6.1 h left]
+[23:04:03] 21/151 planted n=100 seed=301: best 278 | equal steps: greedy 278 A 278 B 278 | t0.3n: greedy 278 A 278 B 278 ils 278 [214.8s; about 6.2 h left]
+[23:05:45] 22/151 PACE n=41-70 seed=0: best 111 | equal steps: greedy 111 A 111 B 111 | t0.3n: greedy 111 A 111 B 111 ils 111 [102.2s; about 6.0 h left]
+[23:07:51] 23/151 er50 n=60 seed=302: best 562 | equal steps: greedy 638 A 629 B 624 | t0.3n: greedy 570 A 562 B 589 ils 619 [126.2s; about 5.9 h left]
+[23:10:48] 24/151 er50 n=80 seed=302: best 1062 | equal steps: greedy 1159 A 1158 B 1144 | t0.3n: greedy 1081 A 1062 B 1125 ils 1155 [176.8s; about 5.9 h left]
+[23:14:41] 25/151 er50 n=100 seed=302: best 1765 | equal steps: greedy 1888 A 1857 B 1927 | t0.3n: greedy 1765 A 1788 B 1874 ils 1858 [232.8s; about 5.9 h left]
+[23:16:48] 26/151 er30 n=60 seed=302: best 387 | equal steps: greedy 413 A 418 B 429 | t0.3n: greedy 402 A 387 B 406 ils 397 [127.1s; about 5.8 h left]
+[23:19:42] 27/151 er30 n=80 seed=302: best 697 | equal steps: greedy 747 A 738 B 757 | t0.3n: greedy 728 A 697 B 750 ils 731 [174.4s; about 5.8 h left]
+[23:23:30] 28/151 er30 n=100 seed=302: best 1180 | equal steps: greedy 1215 A 1232 B 1277 | t0.3n: greedy 1212 A 1216 B 1236 ils 1180 [227.3s; about 5.8 h left]
+[23:25:35] 29/151 lfr_dense n=60 seed=302: best 247 | equal steps: greedy 251 A 250 B 250 | t0.3n: greedy 247 A 247 B 250 ils 250 [125.4s; about 5.7 h left]
+[23:29:08] 30/151 lfr_dense n=100 seed=302: best 453 | equal steps: greedy 456 A 463 B 461 | t0.3n: greedy 456 A 453 B 459 ils 458 [212.7s; about 5.7 h left]
+[23:31:12] 31/151 planted n=60 seed=302: best 123 | equal steps: greedy 123 A 123 B 123 | t0.3n: greedy 123 A 123 B 123 ils 123 [124.2s; about 5.6 h left]
+[23:34:46] 32/151 planted n=100 seed=302: best 337 | equal steps: greedy 337 A 338 B 337 | t0.3n: greedy 337 A 337 B 337 ils 337 [214.5s; about 5.6 h left]
+[23:36:30] 33/151 PACE n=41-70 seed=0: best 239 | equal steps: greedy 250 A 261 B 250 | t0.3n: greedy 241 A 239 B 247 ils 244 [103.8s; about 5.5 h left]
+[23:38:36] 34/151 er50 n=60 seed=303: best 558 | equal steps: greedy 638 A 632 B 632 | t0.3n: greedy 571 A 558 B 576 ils 589 [126.2s; about 5.4 h left]
+[23:41:31] 35/151 er50 n=80 seed=303: best 1038 | equal steps: greedy 1151 A 1140 B 1152 | t0.3n: greedy 1059 A 1038 B 1129 ils 1143 [174.5s; about 5.4 h left]
+[23:45:22] 36/151 er50 n=100 seed=303: best 1770 | equal steps: greedy 1886 A 1879 B 1884 | t0.3n: greedy 1770 A 1780 B 1906 ils 1879 [231.5s; about 5.4 h left]
+[23:47:29] 37/151 er30 n=60 seed=303: best 381 | equal steps: greedy 407 A 400 B 411 | t0.3n: greedy 396 A 381 B 393 ils 395 [126.7s; about 5.3 h left]
+[23:50:23] 38/151 er30 n=80 seed=303: best 708 | equal steps: greedy 748 A 741 B 787 | t0.3n: greedy 741 A 708 B 754 ils 742 [173.8s; about 5.3 h left]
+[23:54:05] 39/151 er30 n=100 seed=303: best 1174 | equal steps: greedy 1211 A 1209 B 1284 | t0.3n: greedy 1183 A 1174 B 1228 ils 1180 [222.3s; about 5.3 h left]
+[23:56:10] 40/151 lfr_dense n=60 seed=303: best 237 | equal steps: greedy 237 A 244 B 238 | t0.3n: greedy 237 A 240 B 237 ils 237 [124.5s; about 5.2 h left]
+[23:59:43] 41/151 lfr_dense n=100 seed=303: best 451 | equal steps: greedy 453 A 457 B 456 | t0.3n: greedy 460 A 452 B 453 ils 451 [213.3s; about 5.2 h left]
+[00:01:48] 42/151 planted n=60 seed=303: best 130 | equal steps: greedy 130 A 130 B 130 | t0.3n: greedy 130 A 130 B 130 ils 130 [124.4s; about 5.1 h left]
+[00:05:23] 43/151 planted n=100 seed=303: best 313 | equal steps: greedy 313 A 313 B 313 | t0.3n: greedy 313 A 313 B 313 ils 313 [215.6s; about 5.1 h left]
+[00:07:07] 44/151 PACE n=41-70 seed=0: best 88 | equal steps: greedy 88 A 93 B 88 | t0.3n: greedy 88 A 88 B 88 ils 88 [104.1s; about 5.0 h left]
+[00:09:14] 45/151 er50 n=60 seed=304: best 549 | equal steps: greedy 603 A 604 B 602 | t0.3n: greedy 557 A 549 B 564 ils 595 [126.4s; about 4.9 h left]
+[00:12:09] 46/151 er50 n=80 seed=304: best 1060 | equal steps: greedy 1151 A 1170 B 1179 | t0.3n: greedy 1079 A 1060 B 1085 ils 1127 [175.4s; about 4.9 h left]
+[00:15:57] 47/151 er50 n=100 seed=304: best 1792 | equal steps: greedy 1882 A 1863 B 1941 | t0.3n: greedy 1792 A 1792 B 1854 ils 1850 [227.9s; about 4.9 h left]
+[00:18:04] 48/151 er30 n=60 seed=304: best 350 | equal steps: greedy 373 A 378 B 372 | t0.3n: greedy 357 A 350 B 361 ils 370 [126.8s; about 4.8 h left]
+[00:20:57] 49/151 er30 n=80 seed=304: best 672 | equal steps: greedy 710 A 712 B 728 | t0.3n: greedy 672 A 683 B 710 ils 694 [173.5s; about 4.7 h left]
+[00:24:43] 50/151 er30 n=100 seed=304: best 1111 | equal steps: greedy 1172 A 1149 B 1229 | t0.3n: greedy 1144 A 1111 B 1215 ils 1124 [225.3s; about 4.7 h left]
+[00:26:48] 51/151 lfr_dense n=60 seed=304: best 260 | equal steps: greedy 262 A 267 B 263 | t0.3n: greedy 260 A 261 B 265 ils 261 [125.0s; about 4.7 h left]
+[00:30:20] 52/151 lfr_dense n=100 seed=304: best 409 | equal steps: greedy 412 A 417 B 413 | t0.3n: greedy 409 A 409 B 412 ils 409 [212.5s; about 4.6 h left]
+[00:32:24] 53/151 planted n=60 seed=304: best 135 | equal steps: greedy 135 A 135 B 135 | t0.3n: greedy 135 A 135 B 135 ils 135 [123.9s; about 4.6 h left]
+[00:35:57] 54/151 planted n=100 seed=304: best 308 | equal steps: greedy 308 A 308 B 308 | t0.3n: greedy 308 A 308 B 308 ils 308 [213.5s; about 4.5 h left]
+[00:37:41] 55/151 PACE n=41-70 seed=0: best 294 | equal steps: greedy 302 A 307 B 317 | t0.3n: greedy 302 A 307 B 303 ils 294 [103.3s; about 4.5 h left]
+[00:39:48] 56/151 er50 n=60 seed=305: best 563 | equal steps: greedy 651 A 624 B 627 | t0.3n: greedy 563 A 567 B 566 ils 643 [127.0s; about 4.4 h left]
+[00:42:42] 57/151 er50 n=80 seed=305: best 1072 | equal steps: greedy 1165 A 1173 B 1201 | t0.3n: greedy 1115 A 1072 B 1139 ils 1166 [174.8s; about 4.4 h left]
+[00:46:34] 58/151 er50 n=100 seed=305: best 1804 | equal steps: greedy 1914 A 1891 B 1956 | t0.3n: greedy 1832 A 1804 B 1943 ils 1907 [231.8s; about 4.3 h left]
+[00:48:41] 59/151 er30 n=60 seed=305: best 383 | equal steps: greedy 405 A 398 B 404 | t0.3n: greedy 391 A 383 B 389 ils 390 [126.6s; about 4.3 h left]
+[00:51:34] 60/151 er30 n=80 seed=305: best 722 | equal steps: greedy 772 A 773 B 802 | t0.3n: greedy 744 A 722 B 742 ils 755 [173.3s; about 4.2 h left]
+[00:55:19] 61/151 er30 n=100 seed=305: best 1150 | equal steps: greedy 1222 A 1218 B 1286 | t0.3n: greedy 1204 A 1150 B 1231 ils 1196 [224.7s; about 4.2 h left]
+[00:57:23] 62/151 lfr_dense n=60 seed=305: best 259 | equal steps: greedy 269 A 269 B 277 | t0.3n: greedy 260 A 259 B 265 ils 263 [124.2s; about 4.1 h left]
+[01:00:58] 63/151 lfr_dense n=100 seed=305: best 461 | equal steps: greedy 479 A 474 B 473 | t0.3n: greedy 475 A 461 B 461 ils 473 [214.7s; about 4.1 h left]
+[01:03:03] 64/151 PACE n=41-70 seed=0: best 282 | equal steps: greedy 299 A 301 B 304 | t0.3n: greedy 282 A 286 B 298 ils 294 [125.5s; about 4.0 h left]
+[01:05:09] 65/151 er50 n=60 seed=306: best 553 | equal steps: greedy 631 A 620 B 636 | t0.3n: greedy 578 A 553 B 578 ils 612 [126.0s; about 4.0 h left]
+[01:08:04] 66/151 er50 n=80 seed=306: best 1062 | equal steps: greedy 1199 A 1176 B 1209 | t0.3n: greedy 1092 A 1062 B 1117 ils 1152 [175.0s; about 3.9 h left]
+[01:11:57] 67/151 er50 n=100 seed=306: best 1769 | equal steps: greedy 1860 A 1883 B 1919 | t0.3n: greedy 1814 A 1769 B 1856 ils 1820 [232.9s; about 3.9 h left]
+[01:14:04] 68/151 er30 n=60 seed=306: best 363 | equal steps: greedy 382 A 376 B 385 | t0.3n: greedy 364 A 363 B 373 ils 371 [126.8s; about 3.9 h left]
+[01:16:56] 69/151 er30 n=80 seed=306: best 685 | equal steps: greedy 749 A 743 B 769 | t0.3n: greedy 726 A 685 B 732 ils 717 [172.4s; about 3.8 h left]
+[01:20:40] 70/151 er30 n=100 seed=306: best 1172 | equal steps: greedy 1236 A 1224 B 1284 | t0.3n: greedy 1207 A 1179 B 1201 ils 1172 [223.5s; about 3.8 h left]
+[01:22:45] 71/151 lfr_dense n=60 seed=306: best 243 | equal steps: greedy 253 A 247 B 253 | t0.3n: greedy 247 A 243 B 244 ils 247 [124.6s; about 3.7 h left]
+[01:26:17] 72/151 lfr_dense n=100 seed=306: best 410 | equal steps: greedy 414 A 424 B 417 | t0.3n: greedy 410 A 410 B 412 ils 412 [212.7s; about 3.7 h left]
+[01:28:22] 73/151 PACE n=41-70 seed=0: best 251 | equal steps: greedy 251 A 252 B 254 | t0.3n: greedy 251 A 252 B 252 ils 252 [124.4s; about 3.6 h left]
+[01:30:29] 74/151 er50 n=60 seed=307: best 570 | equal steps: greedy 659 A 653 B 676 | t0.3n: greedy 592 A 570 B 588 ils 672 [126.9s; about 3.6 h left]
+[01:33:23] 75/151 er50 n=80 seed=307: best 1058 | equal steps: greedy 1214 A 1185 B 1212 | t0.3n: greedy 1122 A 1058 B 1117 ils 1189 [174.2s; about 3.5 h left]
+[01:37:13] 76/151 er50 n=100 seed=307: best 1858 | equal steps: greedy 1972 A 1915 B 2005 | t0.3n: greedy 1858 A 1861 B 1903 ils 1953 [230.6s; about 3.5 h left]
+[01:39:20] 77/151 er30 n=60 seed=307: best 394 | equal steps: greedy 424 A 423 B 427 | t0.3n: greedy 404 A 394 B 405 ils 419 [126.6s; about 3.4 h left]
+[01:42:14] 78/151 er30 n=80 seed=307: best 721 | equal steps: greedy 773 A 762 B 803 | t0.3n: greedy 741 A 721 B 758 ils 751 [173.9s; about 3.4 h left]
+[01:45:57] 79/151 er30 n=100 seed=307: best 1171 | equal steps: greedy 1234 A 1240 B 1292 | t0.3n: greedy 1215 A 1176 B 1171 ils 1203 [222.9s; about 3.4 h left]
+[01:48:01] 80/151 lfr_dense n=60 seed=307: best 234 | equal steps: greedy 238 A 239 B 251 | t0.3n: greedy 238 A 234 B 237 ils 236 [124.6s; about 3.3 h left]
+[01:51:35] 81/151 lfr_dense n=100 seed=307: best 443 | equal steps: greedy 458 A 479 B 474 | t0.3n: greedy 457 A 443 B 460 ils 452 [213.8s; about 3.3 h left]
+[01:53:40] 82/151 PACE n=41-70 seed=0: best 298 | equal steps: greedy 303 A 305 B 314 | t0.3n: greedy 298 A 298 B 306 ils 301 [125.1s; about 3.2 h left]
+[01:55:47] 83/151 er50 n=60 seed=308: best 556 | equal steps: greedy 617 A 618 B 643 | t0.3n: greedy 569 A 556 B 575 ils 616 [126.6s; about 3.2 h left]
+[01:58:42] 84/151 er50 n=80 seed=308: best 1079 | equal steps: greedy 1186 A 1178 B 1180 | t0.3n: greedy 1079 A 1083 B 1147 ils 1194 [175.3s; about 3.1 h left]
+[02:02:35] 85/151 er50 n=100 seed=308: best 1818 | equal steps: greedy 1917 A 1866 B 1911 | t0.3n: greedy 1818 A 1860 B 1842 ils 1867 [232.7s; about 3.1 h left]
+[02:04:41] 86/151 er30 n=60 seed=308: best 354 | equal steps: greedy 372 A 379 B 382 | t0.3n: greedy 357 A 354 B 368 ils 370 [125.8s; about 3.0 h left]
+[02:07:34] 87/151 er30 n=80 seed=308: best 672 | equal steps: greedy 714 A 719 B 740 | t0.3n: greedy 695 A 672 B 706 ils 700 [173.2s; about 3.0 h left]
+[02:11:17] 88/151 er30 n=100 seed=308: best 1145 | equal steps: greedy 1168 A 1175 B 1212 | t0.3n: greedy 1145 A 1175 B 1184 ils 1147 [223.4s; about 2.9 h left]
+[02:13:23] 89/151 lfr_dense n=60 seed=308: best 288 | equal steps: greedy 302 A 312 B 307 | t0.3n: greedy 294 A 288 B 297 ils 297 [125.4s; about 2.9 h left]
+[02:16:57] 90/151 lfr_dense n=100 seed=308: best 455 | equal steps: greedy 469 A 470 B 482 | t0.3n: greedy 455 A 455 B 466 ils 465 [214.2s; about 2.9 h left]
+[02:19:02] 91/151 PACE n=41-70 seed=0: best 354 | equal steps: greedy 386 A 387 B 387 | t0.3n: greedy 354 A 386 B 364 ils 386 [125.0s; about 2.8 h left]
+[02:21:09] 92/151 er50 n=60 seed=309: best 555 | equal steps: greedy 618 A 607 B 627 | t0.3n: greedy 567 A 555 B 560 ils 617 [126.8s; about 2.7 h left]
+[02:24:04] 93/151 er50 n=80 seed=309: best 1072 | equal steps: greedy 1168 A 1160 B 1158 | t0.3n: greedy 1101 A 1072 B 1113 ils 1180 [175.6s; about 2.7 h left]
+[02:27:55] 94/151 er50 n=100 seed=309: best 1750 | equal steps: greedy 1898 A 1833 B 1916 | t0.3n: greedy 1841 A 1750 B 1870 ils 1874 [230.6s; about 2.7 h left]
+[02:30:01] 95/151 er30 n=60 seed=309: best 367 | equal steps: greedy 392 A 388 B 395 | t0.3n: greedy 379 A 367 B 382 ils 375 [126.2s; about 2.6 h left]
+[02:32:54] 96/151 er30 n=80 seed=309: best 683 | equal steps: greedy 720 A 720 B 756 | t0.3n: greedy 693 A 683 B 735 ils 710 [172.6s; about 2.6 h left]
+[02:36:38] 97/151 er30 n=100 seed=309: best 1150 | equal steps: greedy 1199 A 1197 B 1267 | t0.3n: greedy 1172 A 1150 B 1205 ils 1169 [224.1s; about 2.5 h left]
+[02:38:42] 98/151 lfr_dense n=60 seed=309: best 255 | equal steps: greedy 268 A 264 B 268 | t0.3n: greedy 255 A 255 B 262 ils 261 [124.7s; about 2.5 h left]
+[02:42:15] 99/151 lfr_dense n=100 seed=309: best 430 | equal steps: greedy 449 A 452 B 449 | t0.3n: greedy 432 A 430 B 439 ils 434 [212.4s; about 2.4 h left]
+[02:44:19] 100/151 PACE n=41-70 seed=0: best 249 | equal steps: greedy 249 A 249 B 249 | t0.3n: greedy 249 A 249 B 249 ils 249 [124.1s; about 2.4 h left]
+[02:46:25] 101/151 er50 n=60 seed=310: best 538 | equal steps: greedy 612 A 597 B 614 | t0.3n: greedy 562 A 538 B 572 ils 611 [126.4s; about 2.3 h left]
+[02:49:21] 102/151 er50 n=80 seed=310: best 1058 | equal steps: greedy 1176 A 1180 B 1154 | t0.3n: greedy 1121 A 1058 B 1107 ils 1159 [175.6s; about 2.3 h left]
+[02:53:11] 103/151 er50 n=100 seed=310: best 1783 | equal steps: greedy 1920 A 1909 B 1946 | t0.3n: greedy 1813 A 1783 B 1841 ils 1907 [230.4s; about 2.2 h left]
+[02:55:18] 104/151 er30 n=60 seed=310: best 376 | equal steps: greedy 392 A 392 B 393 | t0.3n: greedy 376 A 379 B 385 ils 380 [127.0s; about 2.2 h left]
+[02:58:11] 105/151 er30 n=80 seed=310: best 704 | equal steps: greedy 750 A 747 B 785 | t0.3n: greedy 717 A 704 B 739 ils 734 [172.4s; about 2.1 h left]
+[03:01:56] 106/151 er30 n=100 seed=310: best 1177 | equal steps: greedy 1228 A 1219 B 1274 | t0.3n: greedy 1181 A 1177 B 1232 ils 1199 [225.4s; about 2.1 h left]
+[03:04:24] 107/151 PACE n=41-70 seed=0: best 377 | equal steps: greedy 384 A 382 B 389 | t0.3n: greedy 377 A 379 B 382 ils 385 [147.6s; about 2.1 h left]
+[03:06:30] 108/151 er50 n=60 seed=311: best 555 | equal steps: greedy 616 A 612 B 635 | t0.3n: greedy 566 A 555 B 572 ils 588 [126.5s; about 2.0 h left]
+[03:09:25] 109/151 er50 n=80 seed=311: best 1076 | equal steps: greedy 1164 A 1187 B 1186 | t0.3n: greedy 1147 A 1076 B 1138 ils 1142 [174.9s; about 2.0 h left]
+[03:13:18] 110/151 er50 n=100 seed=311: best 1817 | equal steps: greedy 1914 A 1872 B 1914 | t0.3n: greedy 1853 A 1817 B 1897 ils 1908 [233.0s; about 1.9 h left]
+[03:15:25] 111/151 er30 n=60 seed=311: best 374 | equal steps: greedy 399 A 403 B 400 | t0.3n: greedy 378 A 380 B 374 ils 388 [126.4s; about 1.9 h left]
+[03:18:17] 112/151 er30 n=80 seed=311: best 716 | equal steps: greedy 759 A 761 B 778 | t0.3n: greedy 742 A 716 B 726 ils 752 [172.0s; about 1.8 h left]
+[03:22:01] 113/151 er30 n=100 seed=311: best 1180 | equal steps: greedy 1239 A 1228 B 1265 | t0.3n: greedy 1212 A 1182 B 1180 ils 1180 [224.1s; about 1.8 h left]
+[03:24:28] 114/151 PACE n=41-70 seed=0: best 393 | equal steps: greedy 404 A 406 B 413 | t0.3n: greedy 393 A 400 B 409 ils 400 [147.7s; about 1.7 h left]
+[03:26:35] 115/151 er50 n=60 seed=312: best 551 | equal steps: greedy 619 A 629 B 621 | t0.3n: greedy 558 A 551 B 565 ils 590 [126.7s; about 1.7 h left]
+[03:29:31] 116/151 er50 n=80 seed=312: best 1071 | equal steps: greedy 1191 A 1176 B 1168 | t0.3n: greedy 1104 A 1071 B 1116 ils 1160 [176.1s; about 1.6 h left]
+[03:33:23] 117/151 er50 n=100 seed=312: best 1792 | equal steps: greedy 1914 A 1919 B 1929 | t0.3n: greedy 1861 A 1792 B 1926 ils 1902 [231.6s; about 1.6 h left]
+[03:35:29] 118/151 er30 n=60 seed=312: best 380 | equal steps: greedy 412 A 406 B 399 | t0.3n: greedy 380 A 382 B 386 ils 399 [126.6s; about 1.5 h left]
+[03:38:21] 119/151 er30 n=80 seed=312: best 735 | equal steps: greedy 788 A 776 B 832 | t0.3n: greedy 741 A 735 B 769 ils 770 [171.9s; about 1.5 h left]
+[03:42:04] 120/151 er30 n=100 seed=312: best 1212 | equal steps: greedy 1264 A 1270 B 1312 | t0.3n: greedy 1230 A 1212 B 1297 ils 1242 [223.1s; about 1.5 h left]
+[03:44:31] 121/151 PACE n=41-70 seed=0: best 433 | equal steps: greedy 456 A 458 B 477 | t0.3n: greedy 433 A 441 B 467 ils 443 [146.6s; about 1.4 h left]
+[03:46:37] 122/151 er50 n=60 seed=313: best 566 | equal steps: greedy 651 A 621 B 630 | t0.3n: greedy 572 A 566 B 579 ils 609 [126.1s; about 1.4 h left]
+[03:49:32] 123/151 er50 n=80 seed=313: best 1091 | equal steps: greedy 1201 A 1182 B 1189 | t0.3n: greedy 1106 A 1094 B 1091 ils 1185 [174.6s; about 1.3 h left]
+[03:53:22] 124/151 er50 n=100 seed=313: best 1840 | equal steps: greedy 1921 A 1896 B 1971 | t0.3n: greedy 1910 A 1840 B 1888 ils 1891 [230.1s; about 1.3 h left]
+[03:55:28] 125/151 er30 n=60 seed=313: best 385 | equal steps: greedy 417 A 409 B 412 | t0.3n: greedy 386 A 385 B 388 ils 401 [126.5s; about 1.2 h left]
+[03:58:21] 126/151 er30 n=80 seed=313: best 712 | equal steps: greedy 775 A 775 B 792 | t0.3n: greedy 724 A 712 B 737 ils 742 [172.7s; about 1.2 h left]
+[04:02:07] 127/151 er30 n=100 seed=313: best 1183 | equal steps: greedy 1236 A 1242 B 1289 | t0.3n: greedy 1221 A 1183 B 1216 ils 1189 [225.8s; about 1.1 h left]
+[04:04:34] 128/151 PACE n=41-70 seed=0: best 275 | equal steps: greedy 276 A 291 B 277 | t0.3n: greedy 275 A 279 B 277 ils 275 [147.4s; about 1.1 h left]
+[04:06:40] 129/151 er50 n=60 seed=314: best 548 | equal steps: greedy 612 A 607 B 603 | t0.3n: greedy 554 A 548 B 565 ils 586 [126.5s; about 1.0 h left]
+[04:09:36] 130/151 er50 n=80 seed=314: best 1068 | equal steps: greedy 1187 A 1163 B 1186 | t0.3n: greedy 1117 A 1068 B 1112 ils 1155 [175.2s; about 1.0 h left]
+[04:13:27] 131/151 er50 n=100 seed=314: best 1747 | equal steps: greedy 1895 A 1839 B 1928 | t0.3n: greedy 1872 A 1747 B 1902 ils 1879 [231.0s; about 0.9 h left]
+[04:15:34] 132/151 er30 n=60 seed=314: best 357 | equal steps: greedy 382 A 381 B 383 | t0.3n: greedy 362 A 357 B 376 ils 372 [127.1s; about 0.9 h left]
+[04:18:27] 133/151 er30 n=80 seed=314: best 691 | equal steps: greedy 738 A 734 B 766 | t0.3n: greedy 705 A 691 B 733 ils 717 [173.0s; about 0.8 h left]
+[04:22:11] 134/151 er30 n=100 seed=314: best 1178 | equal steps: greedy 1220 A 1221 B 1299 | t0.3n: greedy 1213 A 1178 B 1256 ils 1188 [224.5s; about 0.8 h left]
+[04:24:46] 135/151 PACE n=41-70 seed=0: best 261 | equal steps: greedy 261 A 265 B 273 | t0.3n: greedy 261 A 261 B 261 ils 261 [154.3s; about 0.8 h left]
+[04:27:36] 136/151 PACE n=71-100 seed=0: best 434 | equal steps: greedy 444 A 440 B 449 | t0.3n: greedy 434 A 437 B 445 ils 444 [170.2s; about 0.7 h left]
+[04:30:27] 137/151 PACE n=71-100 seed=0: best 620 | equal steps: greedy 630 A 640 B 633 | t0.3n: greedy 620 A 634 B 638 ils 633 [170.8s; about 0.7 h left]
+[04:33:20] 138/151 PACE n=71-100 seed=0: best 685 | equal steps: greedy 725 A 718 B 693 | t0.3n: greedy 685 A 696 B 708 ils 704 [173.5s; about 0.6 h left]
+[04:36:13] 139/151 PACE n=71-100 seed=0: best 354 | equal steps: greedy 354 A 370 B 357 | t0.3n: greedy 354 A 368 B 356 ils 356 [173.0s; about 0.6 h left]
+[04:39:10] 140/151 PACE n=71-100 seed=0: best 494 | equal steps: greedy 494 A 496 B 499 | t0.3n: greedy 494 A 494 B 494 ils 494 [177.1s; about 0.5 h left]
+[04:42:23] 141/151 PACE n=71-100 seed=0: best 599 | equal steps: greedy 615 A 616 B 624 | t0.3n: greedy 599 A 609 B 618 ils 602 [193.1s; about 0.5 h left]
+[04:45:41] 142/151 PACE n=71-100 seed=0: best 711 | equal steps: greedy 737 A 760 B 756 | t0.3n: greedy 711 A 734 B 744 ils 721 [197.6s; about 0.4 h left]
+[04:48:54] 143/151 PACE n=71-100 seed=0: best 561 | equal steps: greedy 572 A 579 B 583 | t0.3n: greedy 561 A 579 B 578 ils 579 [193.6s; about 0.4 h left]
+[04:52:08] 144/151 PACE n=71-100 seed=0: best 418 | equal steps: greedy 504 A 421 B 420 | t0.3n: greedy 418 A 421 B 420 ils 419 [193.3s; about 0.3 h left]
+[04:55:35] 145/151 PACE n=71-100 seed=0: best 184 | equal steps: greedy 184 A 184 B 184 | t0.3n: greedy 184 A 184 B 184 ils 184 [207.4s; about 0.3 h left]
+[04:59:17] 146/151 PACE n=71-100 seed=0: best 911 | equal steps: greedy 955 A 955 B 956 | t0.3n: greedy 935 A 911 B 961 ils 946 [222.1s; about 0.2 h left]
+[05:02:57] 147/151 PACE n=71-100 seed=0: best 834 | equal steps: greedy 851 A 851 B 863 | t0.3n: greedy 834 A 835 B 858 ils 842 [219.7s; about 0.2 h left]
+[05:06:35] 148/151 PACE n=71-100 seed=0: best 783 | equal steps: greedy 793 A 799 B 800 | t0.3n: greedy 783 A 799 B 794 ils 793 [218.5s; about 0.1 h left]
+[05:10:20] 149/151 PACE n=71-100 seed=0: best 926 | equal steps: greedy 962 A 981 B 980 | t0.3n: greedy 938 A 926 B 959 ils 979 [224.3s; about 0.1 h left]
+[05:14:05] 150/151 PACE n=71-100 seed=0: best 701 | equal steps: greedy 726 A 722 B 730 | t0.3n: greedy 701 A 722 B 727 ils 727 [225.1s; about 0.0 h left]
+[05:17:51] 151/151 PACE n=71-100 seed=0: best 591 | equal steps: greedy 591 A 601 B 593 | t0.3n: greedy 591 A 597 B 591 ils 591 [226.0s; about 0.0 h left]
+
+% above the best answer on that graph (mean; lower is better)
+graphs               #      ghcevs   greedy_h1        A_h1        B_h1 greedy_t0.1n     A_t0.1n     B_t0.1n   ils_t0.1n bestofn_t0.1n greedy_t0.3n     A_t0.3n     B_t0.3n   ils_t0.3n bestofn_t0.3n
+PACE n=41-70        15      211.64        2.67        4.21        4.16        1.36        2.10        3.44        1.91      193.99        0.31        1.39        2.27        1.77      192.73
+PACE n=71-100       16      263.23        3.39        2.97        2.77        2.79        2.50        2.70        1.80      248.96        0.25        1.47        2.36        1.79      247.79
+er30 n=100          15       27.66        4.50        4.28        9.17        3.78        4.10        6.41        2.32       21.71        2.46        0.46        4.34        1.35       21.33
+er30 n=60           15       39.94        6.89        6.39        7.06        4.51        3.40        5.55        4.18       28.46        1.73        0.20        2.78        3.53       27.72
+er30 n=80           15       35.62        6.99        6.44       10.92        5.91        4.44        7.99        5.24       27.30        2.89        0.11        5.06        4.34       26.90
+er50 n=100          15       38.90        6.33        4.96        7.87        5.77        4.86        6.93        5.69       35.06        2.35        0.29        5.07        5.29       34.85
+er50 n=60           15       59.57       13.01       11.54       13.16        8.26        5.93        8.31       11.15       51.39        2.23        0.20        2.87        9.97       50.67
+er50 n=80           15       48.90       10.33        9.60       10.48        7.87        7.47       10.12        9.54       43.27        3.61        0.04        4.87        9.03       42.88
+lfr_dense n=100     10       70.68        2.13        3.30        2.89        1.75        1.04        1.85        1.50       42.72        0.95        0.04        1.41        1.05       41.43
+lfr_dense n=60      10       72.81        2.60        3.42        3.88        0.81        0.53        2.49        1.84       44.34        0.58        0.25        1.80        1.41       42.55
+planted n=100        5      155.42        0.00        0.06        0.00        0.00        0.00        0.14        0.00      123.97        0.00        0.00        0.00        0.00      117.62
+planted n=60         5      225.76        0.00        0.00        0.00        0.00        0.00        0.15        0.00      152.78        0.00        0.00        0.00        0.00      138.84
+ALL                151       95.93        5.71        5.47        6.98        4.19        3.58        5.43        4.39       81.16        1.68        0.44        3.17        3.86       79.75
+
+Head-to-head: wins/ties/losses for the first, Wilcoxon p   (t0.1n = 0.1 s per node, e.g. 10 s at 100 nodes)
+graphs                        A_h1 vs greedy_h1            B_h1 vs greedy_h1      A_t0.1n vs greedy_t0.1n         A_t0.1n vs ils_t0.1n      B_t0.1n vs greedy_t0.1n         B_t0.1n vs ils_t0.1n      A_t0.3n vs greedy_t0.3n         A_t0.3n vs ils_t0.3n      B_t0.3n vs greedy_t0.3n         B_t0.3n vs ils_t0.3n
+PACE n=41-70                 1/  2/ 12 p=0.0044            1/  4/ 10 p=0.016              3/  4/  8 p=0.4             6/  5/  4 p=0.92           1/  2/ 12 p=0.0021           1/  4/ 10 p=0.0075            2/  5/  8 p=0.028             6/  7/  2 p=0.33           0/  4/ 11 p=0.0033              3/  5/  7 p=0.2
+PACE n=71-100                  4/  3/  9 p=0.18            2/  1/ 13 p=0.078             6/  1/  9 p=0.21             4/  2/ 10 p=0.15            1/  4/ 11 p=0.034            2/  6/  8 p=0.025            2/  2/ 12 p=0.048              6/  3/  7 p=0.7           0/  3/ 13 p=0.0015            2/  5/  9 p=0.067
+er30 n=100                     9/  0/  6 p=0.39          0/  0/ 15 p=0.00065             5/  1/  9 p=0.25          0/  0/ 15 p=0.00065           3/  0/ 12 p=0.0064          1/  0/ 14 p=0.00098          13/  0/  2 p=0.0038           11/  0/  4 p=0.088            5/  0/ 10 p=0.041           2/  1/ 12 p=0.0029
+er30 n=60                     10/  1/  4 p=0.13             6/  0/  9 p=0.61           10/  0/  5 p=0.023           11/  1/  3 p=0.073            2/  1/ 12 p=0.032             4/  0/ 11 p=0.05          12/  0/  3 p=0.0069         15/  0/  0 p=0.00065            4/  0/ 11 p=0.021             9/  0/  6 p=0.26
+er30 n=80                     9/  2/  4 p=0.023          0/  0/ 15 p=0.00065          12/  0/  3 p=0.0028           11/  0/  4 p=0.023            4/  0/ 11 p=0.025           4/  0/ 11 p=0.0045         14/  0/  1 p=0.00031         15/  0/  0 p=0.00065           3/  0/ 12 p=0.0097             5/  0/ 10 p=0.15
+er50 n=100                  13/  0/  2 p=0.0041           2/  1/ 12 p=0.0019           11/  0/  4 p=0.027           11/  0/  4 p=0.036           2/  0/ 13 p=0.0018           3/  1/ 11 p=0.0035           10/  1/  4 p=0.013         15/  0/  0 p=0.00065          1/  0/ 14 p=0.00031             8/  0/  7 p=0.67
+er50 n=60                    11/  0/  4 p=0.011             7/  0/  8 p=0.78          13/  0/  2 p=0.0034         13/  0/  2 p=0.00043                8/  0/  7 p=1           13/  0/  2 p=0.027         14/  0/  1 p=0.00079         15/  0/  0 p=6.1e-05            3/  1/ 11 p=0.089         15/  0/  0 p=0.00065
+er50 n=80                    11/  0/  4 p=0.078                9/  0/  6 p=1             9/  1/  5 p=0.41          14/  0/  1 p=0.0029          1/  0/ 14 p=0.00012             7/  0/  8 p=0.15          14/  0/  1 p=0.0008         15/  0/  0 p=6.1e-05             7/  0/  8 p=0.17         15/  0/  0 p=6.1e-05
+lfr_dense n=100               1/  0/  9 p=0.031             2/  1/  7 p=0.14             7/  1/  2 p=0.16             6/  0/  4 p=0.28             3/  0/  7 p=0.57             2/  1/  7 p=0.15            5/  5/  0 p=0.062             7/  1/  2 p=0.02             2/  0/  8 p=0.34             1/  1/  8 p=0.13
+lfr_dense n=60                 3/  1/  6 p=0.23            2/  2/  6 p=0.094             4/  2/  4 p=0.36             9/  0/  1 p=0.02           1/  1/  8 p=0.0078             2/  1/  7 p=0.14             4/  3/  3 p=0.44            8/  1/  1 p=0.023            2/  1/  7 p=0.031             1/  3/  6 p=0.14
+planted n=100                     0/  4/  1 p=1                0/  5/  0 p=1                0/  5/  0 p=1                0/  5/  0 p=1              0/  3/  2 p=0.5              0/  3/  2 p=0.5                0/  5/  0 p=1                0/  5/  0 p=1                0/  5/  0 p=1                0/  5/  0 p=1
+planted n=60                      0/  5/  0 p=1                0/  5/  0 p=1                0/  5/  0 p=1                0/  5/  0 p=1                0/  4/  1 p=1                0/  4/  1 p=1                0/  5/  0 p=1                0/  5/  0 p=1                0/  5/  0 p=1                0/  5/  0 p=1
+ALL                         72/ 18/ 61 p=0.0093         31/ 19/101 p=9.1e-11         80/ 20/ 51 p=0.00024         85/ 18/ 48 p=0.00075         26/ 15/110 p=1.1e-11         39/ 20/ 92 p=9.4e-08         90/ 26/ 35 p=6.5e-10        113/ 22/ 16 p=2.4e-18         27/ 19/105 p=7.1e-12             61/ 25/ 65 p=0.2
+
+Games played in the time budget (mean): greedy_t0.1n 3.2, A_t0.1n 2.3, B_t0.1n 2.9, greedy_t0.3n 7.6, A_t0.3n 4.9, B_t0.3n 6.1

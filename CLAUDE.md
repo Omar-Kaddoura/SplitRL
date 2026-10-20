@@ -138,7 +138,11 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   graphs not yet tested.
   M3 code ready (D50, eval_m3.py): 151 bigger/unseen graphs (ER, LFR,
   planted 60-100; PACE 41-100), equal steps + equal time (0.1n, 0.3n s)
-  vs greedy team, local search, best-of-N. Not yet run.
+  vs greedy team, local search, best-of-N. Result (D51): Version A PASSES
+  at equal time (0.3n s: A 0.44% above best vs greedy 1.68%, local search
+  3.86%, GHCEVS 96%; A beats greedy 90/35, local search 113/16); on ER
+  graphs 77/12 vs greedy. Weak: real PACE graphs (greedy better) and
+  Version B (does not generalise to 60-100 nodes).
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

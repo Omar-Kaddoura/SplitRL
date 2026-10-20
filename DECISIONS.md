@@ -572,3 +572,19 @@ search and best-of-N GHCEVS, all from GHCEVS's clusters. Reference: best
 answer of any method. Statistics: wins/ties/losses and Wilcoxon per group
 and overall; games played per budget recorded. Pass: A or B beats greedy
 and local search at equal time on the 60-100-node graphs.
+
+**D51. M3 result** (`results/m3_eval.csv`, 151 graphs, 0 errors). Equal time,
+0.3 n seconds (30 s at 100 nodes), mean % above the best answer: Version A
+team 0.44, greedy team 1.68, our local search 3.86, best-of-N GHCEVS 79.75,
+GHCEVS 95.93. A vs greedy 90/26/35 (p = 7e-10), A vs local search 113/22/16
+(p = 2e-18); at 0.1 n: A vs greedy 80/20/51 (p = 2e-4), vs local search
+85/18/48 (p = 8e-4). On the 90 ER graphs at 0.3 n: A beats greedy 77/12 and
+local search 86/4 (A 0.04-0.46% vs greedy 1.7-3.6%). Equal steps, single
+player A vs greedy 72/18/61 (p = 0.009). Where A does not win: the real PACE
+graphs (at 0.3 n vs greedy 4/7/20; A 1.4-1.5% vs greedy 0.3%; vs local
+search no significant difference), single player on LFR; planted graphs are
+all ties. Version B (m2b_long) does not generalise to these sizes: it loses
+to greedy at equal steps (31/19/101) and equal time (27/19/105 at 0.3 n).
+Reading: M3 passes for Version A on synthetic dense graphs (the agent picks
+where to act, trained on 20-40 nodes, wins on 60-100 at equal time against
+every baseline); open weaknesses: real PACE graphs and Version B.

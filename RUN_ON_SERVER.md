@@ -274,3 +274,66 @@ python3 -m experiments.eval_m3 --summary-only                   # tables at any 
 ```
 
 Push `results/m3_eval.csv` and `results/m3_eval.log` (`git add -f` for the log). Never push `checkpoints/`.
+
+# PACE follow-up: original vs wider training mix (D52)
+
+Question: does training on a wider mix (BA, WS, LFR and 12 PACE training graphs)
+fix Version A's weakness on the real PACE graphs? Branch `codex/pace-wider-training`.
+The 31 PACE test graphs (exact017-047) are never used for training or validation.
+
+**Prerequisites (on the PC, once):** PyTorch with CUDA (Phase 2 M1 section),
+the LFR build (`bash scripts/build_lfr.sh`), the PACE data
+(`bash scripts/get_pace2021.sh`), and the M2 agent in `checkpoints/m2/`
+(reference only; without it add `--no-ref` to the `eval_pace` lines in
+`scripts/pace_mix.sh`). No other checkpoints are needed: both arms are trained
+from scratch.
+
+```bash
+cd ~/rl-vertex-splitting
+git fetch && git switch codex/pace-wider-training && git pull
+bash scripts/get_pace2021.sh
+```
+
+**1. Smoke test** (about 15-20 min; tests, split/leakage check, tiny training
+and evaluation; deletes its own files). The last line must be `SMOKE PASSED`,
+and the preflight must print `PREFLIGHT PASSED`.
+
+```bash
+bash scripts/pace_mix.sh smoke 2>&1 | tee /tmp/pace_smoke.txt
+```
+
+**2. Stage 1 = seed 0, EXPLORATORY** (estimate: 3-4 h training with both arms
+side by side, then about 3 h evaluation; the evaluation must run alone, so do
+not use the PC for other heavy work).
+
+```bash
+nohup bash scripts/pace_mix.sh stage1 > results/pace_mix_stage1.log 2>&1 &
+tail -f results/pace_mix_stage1.log                  # overview (Ctrl-C stops watching only)
+tail -f results/pace_wide_s0_train.log               # one training run in detail
+python3 -m experiments.eval_pace --out pace_mix_s0 --summary-only   # table at any time
+```
+
+**3. Stage 2 = seeds 1 and 2, main result** (estimate: 7-8 h training, then
+about 5 h evaluation of all six agents; run it after stage 1, e.g. overnight).
+
+```bash
+nohup bash scripts/pace_mix.sh stage2 > results/pace_mix_stage2.log 2>&1 &
+python3 -m experiments.eval_pace --out pace_mix --summary-only
+```
+
+Stop: `pkill -f scripts/pace_mix.sh; pkill -f experiments.train_rl; pkill -f experiments.eval_pace`.
+Resume: run the same stage command again (finished runs and graphs are skipped).
+`PARALLEL=1 bash scripts/pace_mix.sh stage1` trains one run at a time (slower,
+equally fair: every run gets the same number of game steps).
+
+**4. Push the results** (CSV only; no logs, no checkpoints, no data):
+
+```bash
+git add results/pace_orig_s0_curve.csv results/pace_wide_s0_curve.csv \
+        results/pace_mix_s0_eval.csv results/pace_mix_s0_summary.csv          # after stage 1
+git add results/pace_orig_s1_curve.csv results/pace_wide_s1_curve.csv \
+        results/pace_orig_s2_curve.csv results/pace_wide_s2_curve.csv \
+        results/pace_mix_eval.csv results/pace_mix_summary.csv                 # after stage 2
+git diff --cached --stat
+git commit -m "PACE follow-up results (stage N)" && git push
+```

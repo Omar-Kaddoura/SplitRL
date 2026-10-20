@@ -1,0 +1,13 @@
+{
+  "_comment": "Fixed split of the PACE 2021 exact-track graphs for the PACE follow-up (DECISIONS.md D52). exact002-047 all come from one source (data/weighted/action_seq, unweighted here), n = 20-100. train/val/test are disjoint; 'test' is exactly the PACE group of M3 (n 41-100, results/m3_eval.csv). Test graphs are used ONLY by experiments/eval_pace.py, never in training, validation or tuning. 'reserve' is a sealed second test (never evaluated so far): use it only if the protocol has to change after the test set was looked at. exact001 (n = 10) is below the training sizes and not used.",
+  "train": ["exact002", "exact003", "exact004", "exact005", "exact006", "exact007",
+            "exact008", "exact009", "exact010", "exact011", "exact012", "exact013"],
+  "val": ["exact014", "exact015", "exact016"],
+  "test": ["exact017", "exact018", "exact019", "exact020", "exact021", "exact022",
+           "exact023", "exact024", "exact025", "exact026", "exact027", "exact028",
+           "exact029", "exact030", "exact031", "exact032", "exact033", "exact034",
+           "exact035", "exact036", "exact037", "exact038", "exact039", "exact040",
+           "exact041", "exact042", "exact043", "exact044", "exact045", "exact046",
+           "exact047"],
+  "reserve": ["exact051", "exact052", "exact053", "exact054", "exact055", "exact056"]
+}

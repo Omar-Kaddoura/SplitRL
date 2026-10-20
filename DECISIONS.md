@@ -588,3 +588,84 @@ to greedy at equal steps (31/19/101) and equal time (27/19/105 at 0.3 n).
 Reading: M3 passes for Version A on synthetic dense graphs (the agent picks
 where to act, trained on 20-40 nodes, wins on 60-100 at equal time against
 every baseline); open weaknesses: real PACE graphs and Version B.
+
+## PACE follow-up: wider training mix — `experiments/eval_pace.py`, `configs/rl_pace_*.json`
+
+**D52. Setup (decided 2026-10-20, before any run; no results yet).**
+Question: does the M3 PACE weakness (D51) come from the training mix (ER +
+planted only)? Test: retrain Version A with the original mix ('orig') and
+with a wider mix ('wide'), all else equal, and compare on held-out PACE graphs.
+
+*What M3 already shows (existing data, not a new result).* On the 31 PACE
+graphs at 0.3 n s, A's team played fewer games than the greedy team (6.9 vs
+11.9; synthetic 4.4 vs 6.5), and on some graphs it stayed near its one-game
+value (exact025: A 386, greedy team 354). So part of the weakness may be the
+search (speed, too little variety), not the training data. This experiment
+tests only the training-data explanation.
+
+*Split* (`configs/pace_split.json`, checked by `experiments/pace_preflight.py`
+and `tests/test_pace_mix.py`). The proposed split was checked against the
+data and the M3 results and kept: train exact002-013 (12 graphs, n 20-40),
+validation exact014-016 (3 graphs, n = 40), test exact017-047 (31 graphs,
+n 50-100). Why it fits: the test part is exactly M3's PACE group (n 41-100), so
+the result speaks directly to the M3 weakness; train/val have the training
+sizes (20-40); exact001 (n = 10) is too small and left out. Caveats: (1) all
+46 graphs come from one PACE source (`action_seq`), so the test measures
+transfer to bigger graphs of a seen source, not to an unseen graph type;
+(2) the 3 validation graphs are too few to select snapshots on their own (see
+below); (3) M2 used exact002-016 as its "unseen PACE" test, so M2's PACE
+numbers are not "unseen" for the wide arm; (4) the test graphs were looked at
+once (M3, which raised this question). From now on they are used only by
+`eval_pace.py`, with the setup frozen here. If the setup has to change after
+the test results are seen, the sealed reserve exact051-056 (same source,
+n = 120, never evaluated) becomes the test.
+
+*Arms* (`configs/rl_pace_orig.json`, `configs/rl_pace_wide.json`; identical
+except name and train_graphs, checked by a test). orig = the M2 mix. wide =
+ER, planted, BA (m 4-10), WS (k 6-16, p 0.1-0.3), dense LFR (the M3
+lfr_dense settings at n = 40, known to generate), and the 12 PACE training
+graphs with randomly permuted vertex ids; one sixth of the games each. BA/WS
+ranges give densities similar to the PACE graphs (about 0.3-0.7). Hyper-
+parameters as M2 (D41/D42), Version A.
+
+*Equal budget.* M2's budget was 3 h wall-clock (1.26 M game steps). Wall-clock
+is unfair here (LFR is slower to generate; two runs may share the GPU), so
+both arms get a fixed 1.2 M game steps (`env_steps`), a check every 80,000
+steps (15 checks; the last 10 snapshots are the team) and exploration
+0.3 -> 0.05 over the first 600,000 steps. One learning step per 16 game steps,
+so equal steps also means equal learning steps. M2 configs keep the old
+wall-clock behaviour, and the M2 mix draws exactly the same graphs as before
+(test).
+
+*Validation* (same for every run: `val_seed` 52000): 40 synthetic graphs
+drawn from all five synthetic kinds (no PACE training graphs), plus the 3
+PACE validation graphs, logged separately in the curve. best.pt = best mean
+over all 43 graphs. It affects only the single player (h1); the team (the
+primary measure) uses the last 10 snapshots, with no selection.
+
+*Seeds.* Training seeds 0, 1, 2 for both arms (same seed = same network
+start). Stage 1 = seed 0 only and is labelled EXPLORATORY; stage 2 adds seeds
+1 and 2 and re-evaluates all six agents in one run (main result). GPU
+training is not bit-for-bit repeatable even with fixed seeds, and a resumed
+run refills its replay memory; both are reported if they happen.
+
+*Evaluation* (`experiments/eval_pace.py`, `configs/rl_pace_eval.json`). The
+31 PACE test graphs first, then a non-regression check on 30 synthetic M3
+graphs (ER 50/30% n 60/80/100, dense LFR and planted n 60/100, seeds
+300-302). Per graph the M3 routine (D50): equal steps (single players) and
+equal time 0.3 n s (greedy team of 10 different players, each agent's
+10-snapshot team, our local search, best-of-N GHCEVS), all from GHCEVS; m2
+(the M3 agent) as a reference only (trained with the old wall-clock budget
+and validation). Runs alone on the PC (time budgets are wall-clock).
+Reference: best answer of any method in that run, so gaps are not comparable
+with M3's numbers; only comparisons inside one run are. Only agents that
+finished their full budget are evaluated.
+
+*Primary endpoint* (fixed now): PACE test, equal time, mean over seeds of
+% above best per graph, wide vs orig, Wilcoxon signed-rank over the 31
+graphs. Secondary: each arm vs the greedy team and vs local search on PACE;
+single players (equal steps); per-seed wide vs orig (is the direction the
+same for every seed?); synthetic non-regression (descriptive; 30 graphs).
+Claim "the wider mix fixes the PACE weakness" only if wide beats orig on the
+primary endpoint with all three seeds pointing the same way, and wide is
+not clearly worse than the greedy team on PACE.

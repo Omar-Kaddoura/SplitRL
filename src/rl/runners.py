@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import time
 
+import networkx as nx
 import numpy as np
 
 from src.exact.ilp import _clean, cevs_cost
@@ -21,14 +22,41 @@ from src.rl.env import SplitEnv
 
 def sample_graph(rng, specs):
     """specs: list of dicts like {"gen": "er", "n": [20, 40], "p": [0.3, 0.5]};
-    a two-number list means 'uniform in this range' (integer range for n)."""
+    a two-number list means 'uniform in this range' (an integer range for n and
+    when both ends are integers, e.g. BA's m). Extra kinds [D52]:
+      {"gen": "lfr", "n": [40, 40], "on_frac": 0.2, ...}   LFR with N = n, on = on_frac * n
+      {"gen": "pace", "split": "train"}                    a PACE graph of the training
+        split (configs/pace_split.json) with randomly permuted vertex ids."""
     spec = dict(specs[int(rng.integers(len(specs)))])
     gen = spec.pop("gen")
+    if gen == "pace":
+        return _pace_train_graph(rng, spec)
     lo, hi = spec.pop("n")
     params = {"n": int(rng.integers(lo, hi + 1))}
     for k, v in spec.items():
-        params[k] = float(rng.uniform(v[0], v[1])) if isinstance(v, list) else v
+        if not isinstance(v, list):
+            params[k] = v
+        elif all(isinstance(x, int) for x in v):
+            params[k] = int(rng.integers(v[0], v[1] + 1))
+        else:
+            params[k] = float(rng.uniform(v[0], v[1]))
+    if gen == "lfr":
+        params["N"] = params.pop("n")
+        params["on"] = round(params.pop("on_frac") * params["N"])
     return make(gen, int(rng.integers(1 << 30)), **params).graph
+
+
+def _pace_train_graph(rng, spec):
+    """Only the 'train' part may be drawn, so validation/test graphs never reach training."""
+    from src.generators.pace import load_split, pace_graph
+    if spec.get("split", "train") != "train":
+        raise ValueError("training may only draw PACE graphs from the 'train' split")
+    names = load_split()["train"]
+    G = pace_graph(names[int(rng.integers(len(names)))])
+    perm = rng.permutation(G.number_of_nodes()).tolist()
+    H = nx.empty_graph(G.number_of_nodes())
+    H.add_edges_from((perm[u], perm[v]) for u, v in G.edges())
+    return H
 
 
 def _finish(G, family):

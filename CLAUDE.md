@@ -143,6 +143,10 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   3.86%, GHCEVS 96%; A beats greedy 90/35, local search 113/16); on ER
   graphs 77/12 vs greedy. Weak: real PACE graphs (greedy better) and
   Version B (does not generalise to 60-100 nodes).
+  PACE follow-up code ready (D52, branch codex/pace-wider-training): Version A
+  retrained with the M2 mix vs a wider mix (+ BA, WS, LFR, 12 PACE training
+  graphs), equal 1.2 M game steps, seeds 0-2; PACE split train 002-013 / val
+  014-016 / test 017-047 (= M3's PACE group); scripts/pace_mix.sh. Not run yet.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

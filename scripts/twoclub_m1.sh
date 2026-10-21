@@ -26,8 +26,8 @@ $PY -m experiments.env_speed twoclub > results/twoclub_m1_env_speed.txt 2>&1 || 
 cat results/twoclub_m1_env_speed.txt
 
 echo "== [$(stamp)] smoke run =="
-$PY -u -m experiments.train_rl --config configs/rl_2club.json --name twoclub_smoke --minutes 5 \
-  --eval-every 1 --warmup 500 --fresh || fail "smoke training"
+$PY -u -m experiments.train_rl --config configs/rl_2club.json --name twoclub_smoke --minutes 8 \
+  --eval-every 0.5 --warmup 500 --fresh || fail "smoke training"
 $PY -u -m experiments.eval_2club --name twoclub_smoke --out twoclub_smoke --limit 2 || fail "smoke evaluation"
 rm -rf checkpoints/twoclub_smoke results/twoclub_smoke_curve.csv results/twoclub_smoke_eval.csv results/twoclub_smoke_summary.csv
 echo "SMOKE PASSED"

@@ -1,0 +1,31 @@
+[20:32:46] agent pace_wide_s0: mode vertex, 10 snapshots
+[20:32:47] agent pace_wide_s1: mode vertex, 10 snapshots
+[20:32:47] agent pace_wide_s2: mode vertex, 10 snapshots
+[20:32:47] agent pace_wide_s0: mode vertex, 10 snapshots
+[20:32:47] torch threads 1; agents: wcpu_s0, wcpu_s1, wcpu_s2, wgpu_s0
+[20:32:47] 0 graphs done, 15 to go
+[20:33:17] 1/15 pace:exact002 n=20: greedy 247g wcpu_s0 147g wcpu_s1 122g wcpu_s2 155g wgpu_s0 45g [30.0s; about 7 min left]
+[20:33:47] 2/15 pace:exact003 n=20: greedy 114g wcpu_s0 80g wcpu_s1 62g wcpu_s2 75g wgpu_s0 32g [30.0s; about 7 min left]
+[20:34:17] 3/15 pace:exact004 n=20: greedy 125g wcpu_s0 106g wcpu_s1 101g wcpu_s2 74g wgpu_s0 39g [30.0s; about 6 min left]
+[20:34:47] 4/15 pace:exact005 n=20: greedy 130g wcpu_s0 85g wcpu_s1 76g wcpu_s2 74g wgpu_s0 33g [30.0s; about 6 min left]
+[20:35:17] 5/15 pace:exact006 n=20: greedy 199g wcpu_s0 124g wcpu_s1 121g wcpu_s2 123g wgpu_s0 53g [30.0s; about 5 min left]
+[20:36:02] 6/15 pace:exact007 n=30: greedy 39g wcpu_s0 31g wcpu_s1 28g wcpu_s2 28g wgpu_s0 19g [45.0s; about 5 min left]
+[20:36:47] 7/15 pace:exact008 n=30: greedy 57g wcpu_s0 31g wcpu_s1 37g wcpu_s2 36g wgpu_s0 20g [45.0s; about 5 min left]
+[20:37:32] 8/15 pace:exact009 n=30: greedy 43g wcpu_s0 32g wcpu_s1 34g wcpu_s2 30g wgpu_s0 20g [45.0s; about 4 min left]
+[20:38:17] 9/15 pace:exact010 n=30: greedy 125g wcpu_s0 81g wcpu_s1 71g wcpu_s2 90g wgpu_s0 36g [45.0s; about 4 min left]
+[20:39:02] 10/15 pace:exact011 n=30: greedy 74g wcpu_s0 44g wcpu_s1 33g wcpu_s2 46g wgpu_s0 26g [45.0s; about 3 min left]
+[20:40:02] 11/15 pace:exact012 n=40: greedy 38g wcpu_s0 25g wcpu_s1 26g wcpu_s2 20g wgpu_s0 16g [60.0s; about 3 min left]
+[20:41:02] 12/15 pace:exact013 n=40: greedy 17g wcpu_s0 13g wcpu_s1 14g wcpu_s2 12g wgpu_s0 11g [60.1s; about 2 min left]
+[20:42:03] 13/15 pace:exact014 n=40: greedy 47g wcpu_s0 33g wcpu_s1 29g wcpu_s2 35g wgpu_s0 20g [60.0s; about 1 min left]
+[20:43:03] 14/15 pace:exact015 n=40: greedy 29g wcpu_s0 22g wcpu_s1 18g wcpu_s2 18g wgpu_s0 15g [60.1s; about 1 min left]
+[20:44:03] 15/15 pace:exact016 n=40: greedy 51g wcpu_s0 39g wcpu_s1 22g wcpu_s2 32g wgpu_s0 22g [60.1s; about 0 min left]
+
+Speed check, 15 graphs, 0.3 n s. Steps played relative to the greedy team (1.0 = as fast):
+  greedy     games   89.0  steps     4474  ratio 1.00
+  wcpu_s0    games   59.5  steps     3002  ratio 0.69
+  wcpu_s1    games   52.9  steps     2652  ratio 0.62
+  wcpu_s2    games   56.5  steps     2857  ratio 0.64
+  wgpu_s0    games   27.1  steps     1442  ratio 0.37
+CPU teams: mean ratio 0.65 (gate 0.8): FAIL
+summary written to results/speed_speed_summary.csv
+CHAIN EXIT = 3

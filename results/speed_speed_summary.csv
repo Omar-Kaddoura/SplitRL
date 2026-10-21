@@ -1,0 +1,7 @@
+kind,a,ratio_vs_greedy,result
+speed,greedy,1.0,
+speed,wcpu_s0,0.691,
+speed,wcpu_s1,0.622,
+speed,wcpu_s2,0.643,
+speed,wgpu_s0,0.372,
+gate,wcpu (mean),0.652,FAIL

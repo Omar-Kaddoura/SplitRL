@@ -669,3 +669,51 @@ same for every seed?); synthetic non-regression (descriptive; 30 graphs).
 Claim "the wider mix fixes the PACE weakness" only if wide beats orig on the
 primary endpoint with all three seeds pointing the same way, and wide is
 not clearly worse than the greedy team on PACE.
+
+**D53. PACE follow-up result** (`results/pace_mix_eval.csv`, `results/pace_mix_summary.csv`;
+stage 2, seeds 0-2, 61 graphs, 0 errors; run 2026-10-20/21). Equal time
+0.3 n s, mean over seeds of % above best. PACE test (31 graphs): greedy team
+0.70, wide 0.93, orig 1.21, local search 2.21, m2 1.85. Primary endpoint wide
+vs orig 17/4/10, p = 0.14 (not significant). Per seed: s0 18/8/5 (p = 0.002)
+and s2 14/11/6 (p = 0.006) favour wide, s1 6/7/18 favours orig, so the
+directions differ. Wide vs greedy team 10/6/15 (p = 0.25, not clearly worse);
+orig vs greedy team 5/6/20 (p = 0.002). Both arms beat local search on PACE
+(wide 20/5/6, p = 0.001). Single players (equal steps), PACE: wide 2.53 vs
+orig 3.68 (21/2/8, p = 0.0004); wide ties greedy (15/2/14), orig loses
+(5/2/24, p = 0.015). Synthetic (30 graphs), equal time: wide 1.11, orig 1.58,
+greedy team 2.41 (wide vs orig 19/6/5, p = 0.003; wide vs greedy 17/8/5,
+p = 0.0008); m2 0.78 (one seed, old budget), so seed-to-seed spread is about
+as large as the effect of the mix. Games in the budget: greedy team 11.8 per
+PACE graph vs 6.3 for a learned team (synthetic 7.8 vs 5.0).
+Reading: by the D52 rule the claim "the wider mix fixes the PACE weakness"
+is NOT supported (primary endpoint not significant, seeds disagree). The
+wider mix is still kept as the default training mix from now on: better
+single players everywhere, better synthetic results, no cost. The main
+remaining gap is speed (about 1.9x fewer games than greedy on PACE), which
+is Step 3. The 31 PACE test graphs have now been looked at twice (M3, D53);
+the next PACE claim uses the sealed reserve exact051-056 (D52).
+
+## Step 3: speed — `experiments/step_profile.py`
+
+**D54. Setup (decided 2026-10-21, before any run).** Goal: the learned team
+should play about as many games as the greedy team in the same wall-clock
+time, with no loss of quality per game. Measure first, then fix the
+biggest part.
+*Profile* (`experiments/step_profile.py`, `results/step_profile.csv`): one
+game of 2n steps from GHCEVS on fresh synthetic graphs (ER 30%/50%, BA, WS;
+n = 50 and 100; seeds 900+; no PACE test or reserve graphs), agent
+pace_wide_s0 (best.pt). Per step it records the game's time (all vertex
+moves, features, the rest) and the player's time (Version A network:
+building the batch, forward pass, argmax). Players: greedy; learned on the
+GPU (current setting); learned on the CPU with 1 and 4 threads; learned with
+`reuse` = 2, 4, 8 (one network call ranks the vertices, the next reuse - 1
+steps take the next-ranked vertices that still have a move). Reported:
+ms per step, steps per second relative to greedy, and k after the game
+(equal steps, one game, so quality is only a rough check).
+*Options* (`LearnedPolicy(reuse=...)`, `Agent.rank`; default reuse = 1 is
+exactly the old player, checked by a test). Batching the 10 team players into
+one GPU call is left out for now: the team plays its games one after another
+from the best answer so far (D50), and the profile first has to show that
+the network, not the game, is the slow part.
+*Next* (after the profile): pick the setting(s), check quality at equal steps
+and equal time on synthetic graphs, then the PACE reserve test.

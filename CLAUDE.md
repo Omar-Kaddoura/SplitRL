@@ -110,7 +110,7 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   local search is within ~0.4% on structured and real dense graphs, but
   1-3% off after 60 s and 4-6% off after 1 s on dense random graphs. RL's
   target: better/faster choices of where to act, on dense graphs.
-- Proposal: docs/Research_Proposal_RL_Vertex_Splitting.docx (local only),
+- Proposal: docs/proposal/Research_Proposal.docx (local only; build scripts in docs/build),
   literature map with 4 themes / 40 papers.
 - Phase 2: M0 passed (game correct; 3-10 ms per step at 40 nodes). M1 passed
   (tiny graphs, 30 min on the RTX A4500): learned 0.65% gap / 90% optimal /
@@ -146,7 +146,14 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   PACE follow-up code ready (D52, branch codex/pace-wider-training): Version A
   retrained with the M2 mix vs a wider mix (+ BA, WS, LFR, 12 PACE training
   graphs), equal 1.2 M game steps, seeds 0-2; PACE split train 002-013 / val
-  014-016 / test 017-047 (= M3's PACE group); scripts/pace_mix.sh. Not run yet.
+  014-016 / test 017-047 (= M3's PACE group); scripts/pace_mix.sh.
+  Result (D53): wide helps but does NOT fix PACE by the D52 rule (PACE equal
+  time: wide 0.93% vs orig 1.21%, p = 0.14, seed 1 reversed; greedy team
+  0.70%). Wide is better on synthetic (1.11 vs 1.58, beats greedy 2.41) and
+  as single player; kept as default mix. Main gap = speed: greedy team plays
+  11.8 games vs 6.3 per PACE graph. Next: Step 3 speed (D54): profile first
+  (experiments/step_profile.py), option reuse = k (one network call per k
+  steps); then quality check, then the sealed PACE reserve exact051-056.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

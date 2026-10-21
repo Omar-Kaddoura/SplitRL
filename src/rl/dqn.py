@@ -16,7 +16,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from src.rl.model import QNet, collate, make_qnet
+from src.rl.model import MASKED, QNet, collate, make_qnet
 
 
 class NStepBuffer:
@@ -93,6 +93,14 @@ class Agent:
                 acts.append(b)
         return acts
 
+    @torch.no_grad()
+    def rank(self, obs, k):
+        """Up to k actions of one graph with a move, best Q first (for reuse > 1, D54)."""
+        g = collate([obs], self.device)
+        q = self.online(g)
+        top = torch.topk(q, min(k, q.shape[0]))
+        return [int(a) for a, v in zip(top.indices.tolist(), top.values.tolist()) if v > MASKED / 2]
+
     def learn(self, replay: Replay, batch_size):
         batch = replay.sample(batch_size)
         obs, acts, R, nxt, done, gam = zip(*batch)
@@ -132,11 +140,28 @@ class Agent:
 
 
 class LearnedPolicy:
-    """Greedy (eps = 0) player using a trained agent, for evaluation with run_episode."""
+    """Greedy (eps = 0) player using a trained agent, for evaluation with run_episode.
+    reuse = k > 1 (D54): one network call ranks the actions; the next k - 1 steps
+    take the next-ranked actions that still have a move, without a new call.
+    reuse = 1 is the original player."""
 
-    def __init__(self, agent, eps=0.0):
-        self.agent, self.eps = agent, eps
+    def __init__(self, agent, eps=0.0, reuse=1):
+        self.agent, self.eps, self.reuse = agent, eps, reuse
         self.mode = agent.mode
+        self.queue = []
 
     def act(self, obs):
-        return self.agent.act([obs], self.eps)[0]
+        if self.reuse <= 1:
+            return self.agent.act([obs], self.eps)[0]
+        if self.eps > 0 and self.agent.rng.random() < self.eps:
+            idx = np.flatnonzero(obs["mask"])
+            return int(self.agent.rng.choice(idx)) if len(idx) else 0
+        while self.queue:
+            a = self.queue.pop(0)
+            if obs["mask"][a]:
+                return a
+        ranked = self.agent.rank(obs, self.reuse)
+        if not ranked:
+            return 0
+        self.queue = ranked[1:]
+        return ranked[0]

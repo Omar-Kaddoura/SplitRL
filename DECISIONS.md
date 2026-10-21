@@ -753,3 +753,60 @@ agents pace_wide_s0-2, since wide is the default mix, D53; 'wcpu' = CPU,
 Decision: pass on 2 (and 3 not clearly worse) -> CEVS Phase 2 done, go to
 Phase 3. Fail -> rethink (next lever would be a faster game for every
 player: incremental moves and features).
+
+**D56. CEVS (Phase 2) closed for now; method frozen (decided 2026-10-21).**
+The speed gate of D55 failed (`results/speed_speed.csv`, 15 PACE train/val
+graphs, 0.3 n s: CPU teams played 0.65 of the greedy team's steps, GPU 0.37;
+gate 0.8), so the PACE reserve stays sealed. The extra time per step grew with
+n (n = 20: +2 ms, n = 40: +7 ms over greedy's 3 / 16 ms), more than the
+profile's network time; the cause (network vs. costlier game states) is not
+diagnosed. Decision with the user: the research claim is ACCURACY (better
+decisions than greedy; best answers where the exact solver fails), not speed
+parity, so the speed work stops here. Frozen CEVS method: Version A, wide
+training mix (D53), CPU inference with 1 thread for evaluation (D55).
+Evidence so far: equal steps RL > greedy on synthetic and bigger graphs
+(D45, D49, D53), tie on PACE; equal time RL > greedy, local search, GHCEVS on
+dense graphs beyond the exact solver (D51). To do in Phase 4 (final
+evaluation, one clean run after Phase 3, since Phase 3 touches the shared
+core): (1) distance from optimal on dense graphs (long local search and/or
+the ILP's bound under a time limit); (2) honest PACE reporting (tie at equal
+steps, greedy better at equal time; the reserve exact051-056 still unused);
+(3) fixed protocol, several seeds, H = 1 and H = 10, equal steps and equal
+time incl. longer budgets.
+
+## Phase 3: 2-club with splitting — `src/rl/twoclub.py`
+
+**D57. The 2-club plug-in (P3-M0 setup, decided 2026-10-21).** Problem as in
+D29-D34 (disjoint 2-clubs, edge deletions + vertex splits, no additions).
+*Solution = clusters + edge owners.* After the splits there is one copy of v
+per cluster containing v; an edge uv can stay on only one pair of copies, so
+every kept edge has an owner cluster containing both ends. A cluster is
+valid iff it is a 2-club on the edges it owns (so a pair shared by two
+clusters is fine as long as each cluster is a 2-club without the other's
+edges). Cost k = sum_v (max(m_v, 1) - 1) + #edges without an owner = length of
+the certificate (delete unowned edges, then m_v - 1 splits per vertex, each
+copy taking the edges owned by its cluster); checked by replay in the tests.
+*Invariant.* An edge whose ends share a cluster always has an owner (claiming
+an edge only shortens distances, so it never breaks a cluster). When v leaves
+a cluster, its freed edges go to another shared cluster (smallest id) if any.
+*Moves.* The CEVS move set (add/split, remove, move, merge, new pair), so the
+same network and features (Version A) apply; only moves after which every
+cluster is still a 2-club are offered. Validity checks: add = the new vertex
+reaches every member within 2 steps on owned edges (old distances only
+shrink); remove/merge = full diameter check of the changed cluster.
+*Start* = 2CCEDVS's final graph: one cluster per component with >= 2
+vertices, owning that component's edges. Isolated copies (wasted splits) are
+dropped, so the start cost is <= 2CCEDVS's k (equal when no copy is wasted).
+*Core change.* The game asks the plug-in for moves, cost contribution and
+the cleaned final cost (`moves`, `contribution`, `finish`); runners take a
+`problem` argument (default "cevs"). The CEVS game is unchanged (tested).
+*P3-M0 pass:* incremental cost = full recount after every move; every
+offered move keeps all clusters valid and its cost change is exact; the
+certificate is legal, uses only deletions/splits, has exactly k ops and ends
+in disjoint 2-clubs; greedy never ends worse than the start
+(`tests/test_twoclub_env.py`).
+*Note for P3-M1.* 2-club is only hard on sparse graphs (dense ER graphs are
+already 2-clubs, cost 0), so training/test graphs must be sparse: the
+paper's LFR overlapping benchmark and Network Repository bio graphs, plus
+sparse ER/BA/WS. The baseline is 2CCEDVS (D29-D34); the in-game greedy is
+the unguided-search ablation.

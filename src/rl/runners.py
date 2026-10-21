@@ -15,9 +15,8 @@ import time
 import networkx as nx
 import numpy as np
 
-from src.exact.ilp import _clean, cevs_cost
 from src.generators import make
-from src.rl.env import SplitEnv
+from src.rl.env import SplitEnv, get_problem
 
 
 def sample_graph(rng, specs):
@@ -59,35 +58,32 @@ def _pace_train_graph(rng, spec):
     return H
 
 
-def _finish(G, family):
-    fam = _clean(family)
-    return cevs_cost(G, fam), fam
-
-
-def play_steps(G, policy, start_clusters, episode_factor=2.0, seed=0):
+def play_steps(G, policy, start_clusters, episode_factor=2.0, seed=0, problem="cevs"):
     """One game; returns (k of the cleaned best family, family, steps).
     The game version (A or B) follows the player's `mode`."""
-    env = SplitEnv(G, episode_factor=episode_factor, start_clusters=start_clusters, seed=seed,
-                   mode=getattr(policy, "mode", "vertex"))
+    problem = get_problem(problem)
+    env = SplitEnv(G, problem=problem, episode_factor=episode_factor, start_clusters=start_clusters,
+                   seed=seed, mode=getattr(policy, "mode", "vertex"))
     obs, done = env.reset(), False
     while not done:
         r = env.step(policy.act(obs))
         obs, done = r.obs, r.done
-    k, fam = _finish(G, env.best_family)
+    k, fam = problem.finish(G, env.best_family)
     return k, fam, env.t
 
 
-def play_time(G, make_policy, start_clusters, seconds, episode_factor=2.0, seed=0):
+def play_time(G, make_policy, start_clusters, seconds, episode_factor=2.0, seed=0, problem="cevs"):
     """Repeated games until `seconds` have passed (checked every step).
     make_policy(i) returns the player for game i. Returns (k, family, games, steps)."""
+    problem = get_problem(problem)
     t_end = time.perf_counter() + seconds
     best_fam = list(start_clusters)
-    best_k = cevs_cost(G, best_fam)
+    best_k = problem.full_cost(G, best_fam)
     games = steps = 0
     rng = np.random.default_rng(seed)
     while time.perf_counter() < t_end:
         policy = make_policy(games)
-        env = SplitEnv(G, episode_factor=episode_factor, start_clusters=best_fam,
+        env = SplitEnv(G, problem=problem, episode_factor=episode_factor, start_clusters=best_fam,
                        seed=int(rng.integers(1 << 30)), mode=getattr(policy, "mode", "vertex"))
         obs, done = env.reset(), False
         while not done and time.perf_counter() < t_end:
@@ -95,7 +91,7 @@ def play_time(G, make_policy, start_clusters, seconds, episode_factor=2.0, seed=
             obs, done = r.obs, r.done
             steps += 1
         games += 1
-        k, fam = _finish(G, env.best_family)
+        k, fam = problem.finish(G, env.best_family)
         if k < best_k:
             best_k, best_fam = k, fam
     return best_k, best_fam, games, steps

@@ -158,7 +158,14 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   with identical choices; PACE steps are cheap (~4 ms), hence the 2x gap.
   reuse dropped. Test code ready (experiments/eval_speed.py): speed gate on
   PACE train/val -> PRIMARY sealed reserve exact051-056 -> secondary 31 test
-  graphs, wide agents on CPU vs GPU vs greedy team. Not run yet.
+  graphs, wide agents on CPU vs GPU vs greedy team. Speed gate FAILED
+  (CPU teams 0.65 of greedy's steps, gate 0.8), reserve still sealed.
+  D56: CEVS closed for now, claim = accuracy, not speed; method frozen
+  (Version A, wide mix, CPU inference); Phase 4 to-do: distance to optimum
+  on dense graphs, honest PACE reporting, final clean run.
+- Phase 3 started (D57): 2-club plug-in src/rl/twoclub.py (clusters + edge
+  owners, start = 2CCEDVS, same moves/network); game core now takes a
+  problem plug-in. P3-M0 tests in tests/test_twoclub_env.py; not run yet.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

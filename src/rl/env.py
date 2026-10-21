@@ -14,7 +14,8 @@ move of that type for that vertex. Action index = v * 5 + type.
 The game knows only vertices, clusters and moves. The cost of a move comes
 from a problem plug-in; CEVS is the first plug-in (`CEVSProblem`), built on
 the incremental cost bookkeeping of src/heuristics/local_search.ClusterState
-(checked against a full recount in tests/test_baselines.py).
+(checked against a full recount in tests/test_baselines.py). The 2-club
+plug-in (`problem="twoclub"`, D57) lives in src/rl/twoclub.py.
 """
 from __future__ import annotations
 
@@ -52,6 +53,32 @@ class CEVSProblem:
     def certificate(self, G, family):
         """Legal operation list that produces this family (for checking/reporting)."""
         return certificate(G, family)
+
+    def moves(self, st, v):
+        return vertex_moves(st, v)
+
+    def contribution(self, st, v):
+        """Part of the cost that involves v: its extra copies + its wrong pairs."""
+        c = max(len(st.mem[v]), 1) - 1
+        for u in range(st.n):
+            if u != v:
+                c += abs(st.C[v][u] - (u in st.adj[v]))
+        return c
+
+    def finish(self, G, family):
+        """(k, family) of a cleaned family [D40]."""
+        fam = _clean(family)
+        return cevs_cost(G, fam), fam
+
+
+def get_problem(problem):
+    """A plug-in instance from its name ('cevs', 'twoclub') or the instance itself."""
+    if not isinstance(problem, str):
+        return problem
+    if problem == "twoclub":
+        from src.rl.twoclub import TwoClubProblem   # D57
+        return TwoClubProblem()
+    return PROBLEMS[problem]()
 
 
 PROBLEMS = {"cevs": CEVSProblem}
@@ -122,7 +149,7 @@ class SplitEnv:
         self.n_features, self.K = MODES[mode]
         self.n = G.number_of_nodes()
         assert sorted(G.nodes()) == list(range(self.n))
-        self.problem = PROBLEMS[problem]() if isinstance(problem, str) else problem
+        self.problem = get_problem(problem)
         self.T = max(1, int(round(episode_factor * self.n)))
         self.start_clusters = start_clusters
         self.deg = np.array([G.degree(v) for v in range(self.n)], dtype=np.float32)
@@ -170,17 +197,12 @@ class SplitEnv:
     # -- helpers ------------------------------------------------------------
     def _moves(self):
         if self._moves_cache is None:
-            self._moves_cache = [vertex_moves(self.st, v) for v in range(self.n)]
+            self._moves_cache = [self.problem.moves(self.st, v) for v in range(self.n)]
         return self._moves_cache
 
     def contribution(self, v):
-        """Part of the cost that involves v: its extra copies + its wrong pairs."""
-        st = self.st
-        c = max(len(st.mem[v]), 1) - 1
-        for u in range(self.n):
-            if u != v:
-                c += abs(st.C[v][u] - (u in st.adj[v]))
-        return c
+        """Part of the cost that involves v (from the plug-in)."""
+        return self.problem.contribution(self.st, v)
 
     def _obs(self):
         n, st = self.n, self.st
@@ -217,8 +239,7 @@ class SplitEnv:
         redundant single-vertex clusters are removed (this can only lower the
         cost), then scored with the full formula and turned into a legal op list.
         k <= k_episode (the best cost seen during the episode)."""
-        fam = _clean(self.best_family)
-        k = self.problem.full_cost(self.G, fam)
+        k, fam = self.problem.finish(self.G, self.best_family)
         ops = self.problem.certificate(self.G, fam)
         return {"k": k, "k_episode": self.best, "clusters": fam, "ops": ops,
                 "initial": self.initial, "steps": self.t}

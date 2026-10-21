@@ -34,7 +34,7 @@ from experiments.common import ROOT, append_row
 from src.generators.pace import load_split, pace_graph
 from src.heuristics.ghcevs import ghcevs
 from src.rl.dqn import Agent, LearnedPolicy, NStepBuffer, Replay
-from src.rl.env import SplitEnv
+from src.rl.env import SplitEnv, get_problem
 from src.rl.policies import GreedyPolicy, RandomPolicy
 from src.rl.runners import play_steps, sample_graph
 
@@ -44,7 +44,13 @@ def log(msg):
 
 
 def start_of(G, cfg):
-    return ghcevs(G).clusters if cfg["start"] == "ghcevs" else [frozenset([v]) for v in G]
+    """'ghcevs' (CEVS), 'problem' (the plug-in's own start, e.g. 2CCEDVS for twoclub, D58)
+    or 'singletons'."""
+    if cfg["start"] == "ghcevs":
+        return ghcevs(G).clusters
+    if cfg["start"] == "problem":
+        return get_problem(cfg.get("problem", "cevs")).start(G)
+    return [frozenset([v]) for v in G]
 
 
 def check_no_leak(cfg):
@@ -72,7 +78,7 @@ def validation(cfg):
 
 
 def score(policy_fn, graphs, starts, cfg):
-    return [play_steps(G, policy_fn(i), s, cfg["episode_factor"], seed=i)[0]
+    return [play_steps(G, policy_fn(i), s, cfg["episode_factor"], seed=i, problem=cfg.get("problem", "cevs"))[0]
             for i, (G, s) in enumerate(zip(graphs, starts))]
 
 
@@ -119,7 +125,7 @@ def main():
     check_no_leak(cfg)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     log(f"device: {device}" + (f" ({torch.cuda.get_device_name(0)})" if device == "cuda" else ""))
-    log(f"run {name}, seed {cfg['seed']}, config {a.config}")
+    log(f"run {name}, seed {cfg['seed']}, config {a.config}, problem {cfg.get('problem', 'cevs')}")
     ckdir = ROOT / "checkpoints" / name
     ckdir.mkdir(parents=True, exist_ok=True)
     ckpt, curve = ckdir / "ckpt.pt", ROOT / f"results/{name}_curve.csv"
@@ -165,7 +171,8 @@ def main():
 
     def new_env(i):
         G = draw()
-        return SplitEnv(G, episode_factor=cfg["episode_factor"], start_clusters=start_of(G, cfg),
+        return SplitEnv(G, problem=cfg.get("problem", "cevs"), episode_factor=cfg["episode_factor"],
+                        start_clusters=start_of(G, cfg),
                         seed=int(rng.integers(1 << 30)), mode=agent.mode)
 
     envs = [new_env(i) for i in range(cfg["envs"])]

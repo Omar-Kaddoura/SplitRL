@@ -168,6 +168,8 @@ class SplitEnv:
         self.best_family = self.st.family()
         self.last_chosen = np.full(self.n, -self.T, dtype=np.int64)
         self._moves_cache = None
+        if hasattr(self.problem, "affected"):
+            self.problem.affected(self.st)                  # start with a clean change list
         return self._obs()
 
     def step(self, a):
@@ -184,7 +186,11 @@ class SplitEnv:
             info.update(kind=move[0], move=move, delta=delta)
         self.last_chosen[v] = self.t
         self.t += 1
-        self._moves_cache = None
+        if hasattr(self.problem, "affected") and self._moves_cache is not None:
+            for w in self.problem.affected(self.st):       # only moves that may have changed [D58]
+                self._moves_cache[w] = self.problem.moves(self.st, w)
+        else:
+            self._moves_cache = None
         reward = 0.0
         if self.st.cost < self.best:
             reward = (self.best - self.st.cost) / max(1, self.n)

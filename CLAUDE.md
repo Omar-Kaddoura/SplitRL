@@ -165,7 +165,11 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   on dense graphs, honest PACE reporting, final clean run.
 - Phase 3 started (D57): 2-club plug-in src/rl/twoclub.py (clusters + edge
   owners, start = 2CCEDVS, same moves/network); game core now takes a
-  problem plug-in. P3-M0 tests in tests/test_twoclub_env.py; not run yet.
+  problem plug-in. P3-M0 passed (tests ok on the PC; one greedy game
+  improves 2CCEDVS by 30-45%; steps were slow, 17-750 ms).
+  D58: incremental move lists for 2-club; first training twoclub_m1
+  (sparse 20-40 nodes, 6 h) + evaluation vs greedy and 2CCEDVS on 100
+  graphs (n 20-100); scripts/twoclub_m1.sh runs it all unattended.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

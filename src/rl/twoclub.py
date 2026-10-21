@@ -59,6 +59,7 @@ class TwoClubState:
         self.own = {}                                  # id -> {vertex: owned neighbours in that cluster}
         self.owner = {}                                # edge (a < b) -> cluster id
         self.next_id = 0
+        self.dirty = set()                             # vertices of clusters changed since the last affected()
         for S, E in family:
             if len(S) < 2:
                 continue
@@ -75,6 +76,7 @@ class TwoClubState:
         for cid, S in self.cl.items():
             assert _reach_all(S, lambda x, cid=cid: self.own[cid][x]), f"cluster {sorted(S)} is not a 2-club"
         self.cost = TwoClubProblem().full_cost(G, self.family())
+        self.dirty = set()
 
     # -- bookkeeping --------------------------------------------------------
     def family(self):
@@ -96,8 +98,10 @@ class TwoClubState:
         self.cl[cid].add(v)
         self.mem[v].add(cid)
         self.own[cid].setdefault(v, set())
+        self.dirty |= self.cl[cid]
 
     def _claim(self, a, b, cid):
+        self.dirty |= self.cl[cid]
         self.owner[_key(a, b)] = cid
         self.own[cid][a].add(b)
         self.own[cid][b].add(a)
@@ -109,6 +113,7 @@ class TwoClubState:
                 self._claim(u, v, cid)
 
     def _leave(self, v, cid):
+        self.dirty |= self.cl[cid]
         freed = list(self.own[cid][v])
         for u in freed:
             del self.owner[_key(u, v)]
@@ -225,6 +230,7 @@ class TwoClubState:
         elif kind == "merge":
             _, A, B = move
             self.cost += self.d_merge(A, B)
+            self.dirty |= self.cl[A] | self.cl[B]
             SB, ownB = self.cl.pop(B), self.own.pop(B)
             for x in SB:                               # detach B
                 self.mem[x].discard(B)
@@ -307,6 +313,24 @@ class TwoClubProblem:
 
     def moves(self, st, v):
         return twoclub_moves(st, v)
+
+    def affected(self, st):
+        """Vertices whose move list may have changed since the last call [D58]:
+        the changed clusters' vertices Z, their neighbours, and every vertex in or
+        next to a cluster that meets Z (a move of w only looks at w's clusters,
+        its neighbours' clusters and pair counts inside them)."""
+        Z, st.dirty = st.dirty, set()
+        if not Z:
+            return set()
+        out = set(Z)
+        for z in Z:
+            out |= st.adj[z]
+        for S in st.cl.values():
+            if not S.isdisjoint(Z):
+                for x in S:
+                    out.add(x)
+                    out |= st.adj[x]
+        return out
 
     def contribution(self, st, v):
         """Part of the cost that involves v: its extra copies + its deleted edges."""

@@ -109,6 +109,20 @@ def test_game_costs_match_full_recount():
         check_solution(G, res["clusters"], res["k"])
 
 
+def test_incremental_move_lists_equal_full_recompute():
+    """D58: after every step the cached move lists equal a full recompute."""
+    canon = lambda ms: sorted((str(m), d) for m, d in ms)
+    for g, G in enumerate(graphs(15, seed=5)):
+        env = SplitEnv(G, problem="twoclub", seed=g)
+        obs = env.reset()
+        pol = RandomPolicy(seed=g) if g % 2 else GreedyPolicy(seed=g)
+        for _ in range(env.T):
+            obs = env.step(pol.act(obs)).obs
+            cached = env._moves()
+            for v in range(env.n):
+                assert canon(cached[v]) == canon(twoclub_moves(env.st, v)), (g, v)
+
+
 def test_greedy_never_worse_than_start_and_runners_work():
     for g, G in enumerate(graphs(12, seed=4)):
         start = P.start(G)

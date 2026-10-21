@@ -810,3 +810,35 @@ already 2-clubs, cost 0), so training/test graphs must be sparse: the
 paper's LFR overlapping benchmark and Network Repository bio graphs, plus
 sparse ER/BA/WS. The baseline is 2CCEDVS (D29-D34); the in-game greedy is
 the unguided-search ablation.
+
+**D58. P3-M1 setup: first 2-club training (decided 2026-10-21, before any run).**
+*P3-M0 result.* The 2-club game tests passed on the PC without fixes
+(`results/twoclub_env_speed.txt`). One greedy game already improves on
+2CCEDVS by 30-45% (dense ER 30% n 40-100: 92 -> 58, 86 -> 58, 33 -> 18;
+planted n = 100: 512 -> 356), but a step took 17-750 ms (all move lists
+with their 2-club checks recomputed every step).
+*Speed-up.* After a move only the move lists that may have changed are
+recomputed (`TwoClubProblem.affected`): Z = vertices of every cluster changed
+by the move (joined, left, merged, dissolved, or given an edge), then every
+vertex in Z, next to Z, or in/next to a cluster that meets Z. Why this is
+enough: a vertex's moves only look at its own clusters, its neighbours'
+clusters, and pair counts and owned edges inside them, which change only
+inside changed clusters. Checked by a test: after every step the cached lists
+equal a full recompute. The CEVS game still recomputes everything (unchanged).
+*Training* (`configs/rl_2club.json`, run twoclub_m1): Version A, same network
+and DQN settings as M2, start = 2CCEDVS, sparse graphs with 20-40 nodes (ER
+p 0.1-0.2, BA m 2-4, WS k 4-6, sparse planted, sparse LFR; the presets of
+configs/generators.json), 40 fixed validation graphs (val_seed 58000),
+wall-clock 6 h (the step speed after the speed-up is not known, so a step
+budget could not be fixed), checks every 20 min, last 10 snapshots = team.
+*Evaluation* (`experiments/eval_2club.py`): fresh graphs, seeds 300-304, the
+five families at n = 20, 40 (training sizes) and 60, 100 (bigger), 100
+graphs. Methods: 2CCEDVS, the game's start, equal steps (greedy vs learned
+best.pt, one game of 2n steps), equal time 0.3 n s (greedy team of 10
+different players vs the 10-snapshot team, CPU inference). Reference = best
+answer of any method on that graph (no exact 2-club solver yet).
+*Pass (P3-M1):* the learned player beats greedy at equal steps (more wins
+than losses, Wilcoxon p < 0.05 over all graphs) and both beat 2CCEDVS. Equal
+time is reported but not required, as for CEVS (D56: the claim is accuracy).
+Runs unattended: `scripts/twoclub_m1.sh` (tests, speed, smoke, training,
+evaluation, push).

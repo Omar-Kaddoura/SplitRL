@@ -1,0 +1,45 @@
+{
+  "_comment": "Phase 3, P3-M1 (DECISIONS.md D58): first 2-club training. Version A on the 2-club game (src/rl/twoclub.py), start = 2CCEDVS. Sparse graphs with 20-40 nodes (generator presets of configs/generators.json, Li et al.'s ranges), since 2-club is trivial on dense graphs. Wall-clock budget (step speed of the 2-club game is not known yet). Training: experiments/train_rl.py; evaluation: experiments/eval_2club.py; all: scripts/twoclub_m1.sh.",
+  "name": "twoclub_m1",
+  "problem": "twoclub",
+  "start": "problem",
+  "train_graphs": [
+    {"gen": "er", "n": [20, 40], "p": [0.1, 0.2], "connected": true},
+    {"gen": "ba", "n": [20, 40], "m": [2, 4]},
+    {"gen": "ws", "n": [20, 40], "k": [4, 6], "p": [0.1, 0.3]},
+    {"gen": "planted", "n": [20, 40], "smin": 4, "smax": 8, "overlap": 0.15, "om": 2, "p_del": 0.05, "p_add": 0.02},
+    {"gen": "lfr", "n": [40, 40], "k": 5, "maxk": 8, "mu": 0.1, "minc": 5, "maxc": 9, "on_frac": 0.15, "om": 2}
+  ],
+  "val_seed": 58000,
+  "val_graphs": 40,
+  "episode_factor": 2,
+  "envs": 16,
+  "batch_size": 64,
+  "replay": 100000,
+  "warmup": 5000,
+  "lr": 0.0003,
+  "gamma": 0.95,
+  "n_step": 3,
+  "target_every": 1000,
+  "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5,
+  "hidden": 64, "rounds": 2,
+  "eval_every_minutes": 20,
+  "snapshots": 10,
+  "minutes": 360,
+  "seed": 0,
+
+  "test": {
+    "first_seed": 300,
+    "seeds": 5,
+    "sizes": [20, 40, 60, 100],
+    "families": {
+      "er":      {"gen": "er", "p": {"20": 0.175, "40": 0.15, "60": 0.125, "100": 0.08}, "connected": true},
+      "ba":      {"gen": "ba", "m": 3},
+      "ws":      {"gen": "ws", "k": 6, "p": 0.2},
+      "planted": {"gen": "planted", "smin": 4, "smax": 8, "overlap": 0.15, "om": 2, "p_del": 0.05, "p_add": 0.02},
+      "lfr":     {"gen": "lfr", "k": 5, "maxk": 8, "mu": 0.1, "minc": 5, "maxc": 9, "on_frac": 0.15, "om": 2}
+    },
+    "time_budget_per_node": [0.3],
+    "ensemble": 10
+  }
+}

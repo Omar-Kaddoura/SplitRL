@@ -154,6 +154,11 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   11.8 games vs 6.3 per PACE graph. Next: Step 3 speed (D54): profile first
   (experiments/step_profile.py), option reuse = k (one network call per k
   steps); then quality check, then the sealed PACE reserve exact051-056.
+  Profile (D55): GPU network call = fixed ~4 ms/step, CPU 1 thread 0.6-1.5 ms
+  with identical choices; PACE steps are cheap (~4 ms), hence the 2x gap.
+  reuse dropped. Test code ready (experiments/eval_speed.py): speed gate on
+  PACE train/val -> PRIMARY sealed reserve exact051-056 -> secondary 31 test
+  graphs, wide agents on CPU vs GPU vs greedy team. Not run yet.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

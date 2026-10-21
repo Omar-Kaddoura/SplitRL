@@ -717,3 +717,39 @@ from the best answer so far (D50), and the profile first has to show that
 the network, not the game, is the slow part.
 *Next* (after the profile): pick the setting(s), check quality at equal steps
 and equal time on synthetic graphs, then the PACE reserve test.
+
+**D55. Profile result and the CPU-inference test** (`results/step_profile.csv`,
+16 synthetic graphs, n 50/100; setup decided 2026-10-21 before the runs below).
+*Profile.* A game step costs 5-45 ms (all vertex moves and the features, about
+half each; the same for every player). The learned player's network adds a
+nearly fixed ~4 ms per step on the GPU (start-up cost of each call: building
+the batch ~1.5 ms, forward ~2.3 ms) but only 0.6-1.5 ms on the CPU with one
+thread, with identical choices (same k on all 16 graphs). Four CPU threads are
+slower than one. reuse = 2/4/8 cuts network time but changes the choices and
+quality is mixed (e.g. ER 50% n = 50: 423 vs 412), so it is dropped. Timing
+noise between identical runs is about 10-20%. Why PACE suffers most: PACE game
+steps are cheap (about 4 ms at n = 50, from the D53 game counts), so the GPU's
+4 ms doubles the step time; D53 games ratio greedy/learned was 1.2-2.7 per
+PACE graph. Team batching is not needed once the network is ~5-15% of a step.
+*Change.* Evaluation runs the learned player on the CPU with one thread
+(training stays on the GPU). Same networks, same choices, only faster.
+*Test* (`experiments/eval_speed.py`, `configs/rl_speed_eval.json`; wide-arm
+agents pace_wide_s0-2, since wide is the default mix, D53; 'wcpu' = CPU,
+'wgpu' = GPU, the old setting):
+1. Speed gate (games only; PACE train + val graphs exact002-016, n 20-40;
+   0.3 n s): steps played by each CPU team / steps of the greedy team, mean
+   over graphs and seeds, must be >= 0.8. If not, stop; the reserve is not opened.
+2. PRIMARY: the sealed PACE reserve exact051-056 (6 graphs, never evaluated),
+   the M3 routine at 0.1 n and 0.3 n s, wcpu and wgpu teams for seeds 0-2,
+   greedy team, local search, best-of-N. Endpoint: 0.3 n s, seed-mean % above
+   best, wcpu vs greedy team. Claim "RL ties greedy on real graphs" if the
+   wcpu mean gap <= the greedy team's and wins >= losses; "beats" only if also
+   Wilcoxon p < 0.05 (with 6 graphs this needs 6/0, so a tie is the realistic
+   pass). Secondary: wcpu vs wgpu (effect of speed alone), vs local search,
+   per seed, 0.1 n.
+3. SECONDARY: the 31 PACE test graphs again with CPU agents (0.3 n s), labelled
+   as seen twice before (M3, D53); more graphs, so a better estimate, but not
+   a clean test.
+Decision: pass on 2 (and 3 not clearly worse) -> CEVS Phase 2 done, go to
+Phase 3. Fail -> rethink (next lever would be a faster game for every
+player: incremental moves and features).

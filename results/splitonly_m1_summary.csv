@@ -1,0 +1,291 @@
+kind,group,graphs,a,mean_gap,b,wins,ties,losses,p
+gap,ALL,100,cover,1.207,,,,,
+gap,ALL,100,greedy_h1,0.396,,,,,
+gap,ALL,100,learned_h1,0.235,,,,,
+gap,ALL,100,greedy_t0.3n,0.176,,,,,
+gap,ALL,100,learned_t0.3n,0.1,,,,,
+gap,ALL,100,bestofn_t0.3n,0.205,,,,,
+gap,n=20-40 (training sizes),50,cover,1.168,,,,,
+gap,n=20-40 (training sizes),50,greedy_h1,0.359,,,,,
+gap,n=20-40 (training sizes),50,learned_h1,0.296,,,,,
+gap,n=20-40 (training sizes),50,greedy_t0.3n,0.149,,,,,
+gap,n=20-40 (training sizes),50,learned_t0.3n,0.127,,,,,
+gap,n=20-40 (training sizes),50,bestofn_t0.3n,0.103,,,,,
+gap,n=60-100 (bigger),50,cover,1.246,,,,,
+gap,n=60-100 (bigger),50,greedy_h1,0.432,,,,,
+gap,n=60-100 (bigger),50,learned_h1,0.175,,,,,
+gap,n=60-100 (bigger),50,greedy_t0.3n,0.203,,,,,
+gap,n=60-100 (bigger),50,learned_t0.3n,0.074,,,,,
+gap,n=60-100 (bigger),50,bestofn_t0.3n,0.306,,,,,
+gap,optimum known,50,cover,1.168,,,,,
+gap,optimum known,50,greedy_h1,0.359,,,,,
+gap,optimum known,50,learned_h1,0.296,,,,,
+gap,optimum known,50,greedy_t0.3n,0.149,,,,,
+gap,optimum known,50,learned_t0.3n,0.127,,,,,
+gap,optimum known,50,bestofn_t0.3n,0.103,,,,,
+gap,er,20,cover,2.013,,,,,
+gap,er,20,greedy_h1,0.57,,,,,
+gap,er,20,learned_h1,0.379,,,,,
+gap,er,20,greedy_t0.3n,0.399,,,,,
+gap,er,20,learned_t0.3n,0.211,,,,,
+gap,er,20,bestofn_t0.3n,0.641,,,,,
+gap,ba,20,cover,1.205,,,,,
+gap,ba,20,greedy_h1,0.041,,,,,
+gap,ba,20,learned_h1,0.081,,,,,
+gap,ba,20,greedy_t0.3n,0.026,,,,,
+gap,ba,20,learned_t0.3n,0.04,,,,,
+gap,ba,20,bestofn_t0.3n,0.014,,,,,
+gap,ws,20,cover,1.338,,,,,
+gap,ws,20,greedy_h1,0.239,,,,,
+gap,ws,20,learned_h1,0.053,,,,,
+gap,ws,20,greedy_t0.3n,0.0,,,,,
+gap,ws,20,learned_t0.3n,0.0,,,,,
+gap,ws,20,bestofn_t0.3n,0.0,,,,,
+gap,planted,20,cover,1.079,,,,,
+gap,planted,20,greedy_h1,0.837,,,,,
+gap,planted,20,learned_h1,0.538,,,,,
+gap,planted,20,greedy_t0.3n,0.331,,,,,
+gap,planted,20,learned_t0.3n,0.126,,,,,
+gap,planted,20,bestofn_t0.3n,0.368,,,,,
+gap,lfr,20,cover,0.4,,,,,
+gap,lfr,20,greedy_h1,0.29,,,,,
+gap,lfr,20,learned_h1,0.125,,,,,
+gap,lfr,20,greedy_t0.3n,0.125,,,,,
+gap,lfr,20,learned_t0.3n,0.125,,,,,
+gap,lfr,20,bestofn_t0.3n,0.0,,,,,
+gap,er n=20,5,cover,1.779,,,,,
+gap,er n=20,5,greedy_h1,0.0,,,,,
+gap,er n=20,5,learned_h1,0.0,,,,,
+gap,er n=20,5,greedy_t0.3n,0.0,,,,,
+gap,er n=20,5,learned_t0.3n,0.0,,,,,
+gap,er n=20,5,bestofn_t0.3n,0.0,,,,,
+gap,er n=40,5,cover,2.549,,,,,
+gap,er n=40,5,greedy_h1,1.317,,,,,
+gap,er n=40,5,learned_h1,1.321,,,,,
+gap,er n=40,5,greedy_t0.3n,0.992,,,,,
+gap,er n=40,5,learned_t0.3n,0.768,,,,,
+gap,er n=40,5,bestofn_t0.3n,0.649,,,,,
+gap,er n=60,5,cover,1.938,,,,,
+gap,er n=60,5,greedy_h1,0.886,,,,,
+gap,er n=60,5,learned_h1,0.17,,,,,
+gap,er n=60,5,greedy_t0.3n,0.553,,,,,
+gap,er n=60,5,learned_t0.3n,0.0,,,,,
+gap,er n=60,5,bestofn_t0.3n,0.83,,,,,
+gap,er n=100,5,cover,1.785,,,,,
+gap,er n=100,5,greedy_h1,0.075,,,,,
+gap,er n=100,5,learned_h1,0.025,,,,,
+gap,er n=100,5,greedy_t0.3n,0.05,,,,,
+gap,er n=100,5,learned_t0.3n,0.075,,,,,
+gap,er n=100,5,bestofn_t0.3n,1.083,,,,,
+gap,ba n=20,5,cover,0.861,,,,,
+gap,ba n=20,5,greedy_h1,0.0,,,,,
+gap,ba n=20,5,learned_h1,0.0,,,,,
+gap,ba n=20,5,greedy_t0.3n,0.0,,,,,
+gap,ba n=20,5,learned_t0.3n,0.0,,,,,
+gap,ba n=20,5,bestofn_t0.3n,0.0,,,,,
+gap,ba n=40,5,cover,1.36,,,,,
+gap,ba n=40,5,greedy_h1,0.0,,,,,
+gap,ba n=40,5,learned_h1,0.163,,,,,
+gap,ba n=40,5,greedy_t0.3n,0.0,,,,,
+gap,ba n=40,5,learned_t0.3n,0.0,,,,,
+gap,ba n=40,5,bestofn_t0.3n,0.0,,,,,
+gap,ba n=60,5,cover,1.466,,,,,
+gap,ba n=60,5,greedy_h1,0.106,,,,,
+gap,ba n=60,5,learned_h1,0.106,,,,,
+gap,ba n=60,5,greedy_t0.3n,0.106,,,,,
+gap,ba n=60,5,learned_t0.3n,0.106,,,,,
+gap,ba n=60,5,bestofn_t0.3n,0.0,,,,,
+gap,ba n=100,5,cover,1.135,,,,,
+gap,ba n=100,5,greedy_h1,0.059,,,,,
+gap,ba n=100,5,learned_h1,0.056,,,,,
+gap,ba n=100,5,greedy_t0.3n,0.0,,,,,
+gap,ba n=100,5,learned_t0.3n,0.056,,,,,
+gap,ba n=100,5,bestofn_t0.3n,0.055,,,,,
+gap,ws n=20,5,cover,1.682,,,,,
+gap,ws n=20,5,greedy_h1,0.0,,,,,
+gap,ws n=20,5,learned_h1,0.0,,,,,
+gap,ws n=20,5,greedy_t0.3n,0.0,,,,,
+gap,ws n=20,5,learned_t0.3n,0.0,,,,,
+gap,ws n=20,5,bestofn_t0.3n,0.0,,,,,
+gap,ws n=40,5,cover,0.75,,,,,
+gap,ws n=40,5,greedy_h1,0.182,,,,,
+gap,ws n=40,5,learned_h1,0.0,,,,,
+gap,ws n=40,5,greedy_t0.3n,0.0,,,,,
+gap,ws n=40,5,learned_t0.3n,0.0,,,,,
+gap,ws n=40,5,bestofn_t0.3n,0.0,,,,,
+gap,ws n=60,5,cover,1.369,,,,,
+gap,ws n=60,5,greedy_h1,0.345,,,,,
+gap,ws n=60,5,learned_h1,0.0,,,,,
+gap,ws n=60,5,greedy_t0.3n,0.0,,,,,
+gap,ws n=60,5,learned_t0.3n,0.0,,,,,
+gap,ws n=60,5,bestofn_t0.3n,0.0,,,,,
+gap,ws n=100,5,cover,1.553,,,,,
+gap,ws n=100,5,greedy_h1,0.43,,,,,
+gap,ws n=100,5,learned_h1,0.21,,,,,
+gap,ws n=100,5,greedy_t0.3n,0.0,,,,,
+gap,ws n=100,5,learned_t0.3n,0.0,,,,,
+gap,ws n=100,5,bestofn_t0.3n,0.0,,,,,
+gap,planted n=20,5,cover,0.0,,,,,
+gap,planted n=20,5,greedy_h1,0.0,,,,,
+gap,planted n=20,5,learned_h1,0.0,,,,,
+gap,planted n=20,5,greedy_t0.3n,0.0,,,,,
+gap,planted n=20,5,learned_t0.3n,0.0,,,,,
+gap,planted n=20,5,bestofn_t0.3n,0.0,,,,,
+gap,planted n=40,5,cover,2.204,,,,,
+gap,planted n=40,5,greedy_h1,1.588,,,,,
+gap,planted n=40,5,learned_h1,0.973,,,,,
+gap,planted n=40,5,greedy_t0.3n,0.0,,,,,
+gap,planted n=40,5,learned_t0.3n,0.0,,,,,
+gap,planted n=40,5,bestofn_t0.3n,0.385,,,,,
+gap,planted n=60,5,cover,1.076,,,,,
+gap,planted n=60,5,greedy_h1,1.076,,,,,
+gap,planted n=60,5,learned_h1,0.727,,,,,
+gap,planted n=60,5,greedy_t0.3n,0.869,,,,,
+gap,planted n=60,5,learned_t0.3n,0.202,,,,,
+gap,planted n=60,5,bestofn_t0.3n,0.804,,,,,
+gap,planted n=100,5,cover,1.038,,,,,
+gap,planted n=100,5,greedy_h1,0.685,,,,,
+gap,planted n=100,5,learned_h1,0.453,,,,,
+gap,planted n=100,5,greedy_t0.3n,0.453,,,,,
+gap,planted n=100,5,learned_t0.3n,0.301,,,,,
+gap,planted n=100,5,bestofn_t0.3n,0.285,,,,,
+gap,lfr n=20,5,cover,0.5,,,,,
+gap,lfr n=20,5,greedy_h1,0.5,,,,,
+gap,lfr n=20,5,learned_h1,0.5,,,,,
+gap,lfr n=20,5,greedy_t0.3n,0.5,,,,,
+gap,lfr n=20,5,learned_t0.3n,0.5,,,,,
+gap,lfr n=20,5,bestofn_t0.3n,0.0,,,,,
+gap,lfr n=40,5,cover,0.0,,,,,
+gap,lfr n=40,5,greedy_h1,0.0,,,,,
+gap,lfr n=40,5,learned_h1,0.0,,,,,
+gap,lfr n=40,5,greedy_t0.3n,0.0,,,,,
+gap,lfr n=40,5,learned_t0.3n,0.0,,,,,
+gap,lfr n=40,5,bestofn_t0.3n,0.0,,,,,
+gap,lfr n=60,5,cover,0.759,,,,,
+gap,lfr n=60,5,greedy_h1,0.557,,,,,
+gap,lfr n=60,5,learned_h1,0.0,,,,,
+gap,lfr n=60,5,greedy_t0.3n,0.0,,,,,
+gap,lfr n=60,5,learned_t0.3n,0.0,,,,,
+gap,lfr n=60,5,bestofn_t0.3n,0.0,,,,,
+gap,lfr n=100,5,cover,0.341,,,,,
+gap,lfr n=100,5,greedy_h1,0.104,,,,,
+gap,lfr n=100,5,learned_h1,0.0,,,,,
+gap,lfr n=100,5,greedy_t0.3n,0.0,,,,,
+gap,lfr n=100,5,learned_t0.3n,0.0,,,,,
+gap,lfr n=100,5,bestofn_t0.3n,0.0,,,,,
+pair,ALL,100,learned_h1,,greedy_h1,21,74,5,0.00125
+pair,ALL,100,learned_h1,,cover,59,41,0,1.82e-11
+pair,ALL,100,learned_t0.3n,,greedy_t0.3n,12,85,3,0.0124
+pair,ALL,100,learned_t0.3n,,bestofn_t0.3n,16,75,9,0.00915
+pair,n=20-40 (training sizes),50,learned_h1,,greedy_h1,4,44,2,0.589
+pair,n=20-40 (training sizes),50,learned_h1,,cover,19,31,0,9.89e-05
+pair,n=20-40 (training sizes),50,learned_t0.3n,,greedy_t0.3n,2,48,0,0.157
+pair,n=20-40 (training sizes),50,learned_t0.3n,,bestofn_t0.3n,2,45,3,0.655
+pair,n=60-100 (bigger),50,learned_h1,,greedy_h1,17,30,3,0.000872
+pair,n=60-100 (bigger),50,learned_h1,,cover,40,10,0,3.24e-08
+pair,n=60-100 (bigger),50,learned_t0.3n,,greedy_t0.3n,10,37,3,0.0266
+pair,n=60-100 (bigger),50,learned_t0.3n,,bestofn_t0.3n,14,30,6,0.0048
+pair,optimum known,50,learned_h1,,greedy_h1,4,44,2,0.589
+pair,optimum known,50,learned_h1,,cover,19,31,0,9.89e-05
+pair,optimum known,50,learned_t0.3n,,greedy_t0.3n,2,48,0,0.157
+pair,optimum known,50,learned_t0.3n,,bestofn_t0.3n,2,45,3,0.655
+pair,er,20,learned_h1,,greedy_h1,7,11,2,0.0931
+pair,er,20,learned_h1,,cover,16,4,0,0.000433
+pair,er,20,learned_t0.3n,,greedy_t0.3n,7,11,2,0.0578
+pair,er,20,learned_t0.3n,,bestofn_t0.3n,10,8,2,0.0059
+pair,ba,20,learned_h1,,greedy_h1,1,17,2,0.564
+pair,ba,20,learned_h1,,cover,16,4,0,0.000398
+pair,ba,20,learned_t0.3n,,greedy_t0.3n,0,19,1,0.317
+pair,ba,20,learned_t0.3n,,bestofn_t0.3n,1,17,2,0.564
+pair,ws,20,learned_h1,,greedy_h1,5,14,1,0.0684
+pair,ws,20,learned_h1,,cover,14,6,0,0.000831
+pair,ws,20,learned_t0.3n,,greedy_t0.3n,0,20,0,1
+pair,ws,20,learned_t0.3n,,bestofn_t0.3n,0,20,0,1
+pair,planted,20,learned_h1,,greedy_h1,5,15,0,0.0384
+pair,planted,20,learned_h1,,cover,7,13,0,0.0169
+pair,planted,20,learned_t0.3n,,greedy_t0.3n,5,15,0,0.0339
+pair,planted,20,learned_t0.3n,,bestofn_t0.3n,5,11,4,0.431
+pair,lfr,20,learned_h1,,greedy_h1,3,17,0,0.102
+pair,lfr,20,learned_h1,,cover,6,14,0,0.0196
+pair,lfr,20,learned_t0.3n,,greedy_t0.3n,0,20,0,1
+pair,lfr,20,learned_t0.3n,,bestofn_t0.3n,0,19,1,0.317
+pair,er n=20,5,learned_h1,,greedy_h1,0,5,0,1
+pair,er n=20,5,learned_h1,,cover,2,3,0,0.5
+pair,er n=20,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,er n=20,5,learned_t0.3n,,bestofn_t0.3n,0,5,0,1
+pair,er n=40,5,learned_h1,,greedy_h1,2,2,1,1
+pair,er n=40,5,learned_h1,,cover,4,1,0,0.125
+pair,er n=40,5,learned_t0.3n,,greedy_t0.3n,2,3,0,0.5
+pair,er n=40,5,learned_t0.3n,,bestofn_t0.3n,1,2,2,1
+pair,er n=60,5,learned_h1,,greedy_h1,3,2,0,0.25
+pair,er n=60,5,learned_h1,,cover,5,0,0,0.0625
+pair,er n=60,5,learned_t0.3n,,greedy_t0.3n,4,1,0,0.125
+pair,er n=60,5,learned_t0.3n,,bestofn_t0.3n,4,1,0,0.125
+pair,er n=100,5,learned_h1,,greedy_h1,2,2,1,0.75
+pair,er n=100,5,learned_h1,,cover,5,0,0,0.0625
+pair,er n=100,5,learned_t0.3n,,greedy_t0.3n,1,2,2,1
+pair,er n=100,5,learned_t0.3n,,bestofn_t0.3n,5,0,0,0.0625
+pair,ba n=20,5,learned_h1,,greedy_h1,0,5,0,1
+pair,ba n=20,5,learned_h1,,cover,2,3,0,0.5
+pair,ba n=20,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,ba n=20,5,learned_t0.3n,,bestofn_t0.3n,0,5,0,1
+pair,ba n=40,5,learned_h1,,greedy_h1,0,4,1,1
+pair,ba n=40,5,learned_h1,,cover,4,1,0,0.125
+pair,ba n=40,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,ba n=40,5,learned_t0.3n,,bestofn_t0.3n,0,5,0,1
+pair,ba n=60,5,learned_h1,,greedy_h1,0,5,0,1
+pair,ba n=60,5,learned_h1,,cover,5,0,0,0.0625
+pair,ba n=60,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,ba n=60,5,learned_t0.3n,,bestofn_t0.3n,0,4,1,1
+pair,ba n=100,5,learned_h1,,greedy_h1,1,3,1,1
+pair,ba n=100,5,learned_h1,,cover,5,0,0,0.0625
+pair,ba n=100,5,learned_t0.3n,,greedy_t0.3n,0,4,1,1
+pair,ba n=100,5,learned_t0.3n,,bestofn_t0.3n,1,3,1,1
+pair,ws n=20,5,learned_h1,,greedy_h1,0,5,0,1
+pair,ws n=20,5,learned_h1,,cover,2,3,0,0.5
+pair,ws n=20,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,ws n=20,5,learned_t0.3n,,bestofn_t0.3n,0,5,0,1
+pair,ws n=40,5,learned_h1,,greedy_h1,1,4,0,1
+pair,ws n=40,5,learned_h1,,cover,4,1,0,0.125
+pair,ws n=40,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,ws n=40,5,learned_t0.3n,,bestofn_t0.3n,0,5,0,1
+pair,ws n=60,5,learned_h1,,greedy_h1,2,3,0,0.5
+pair,ws n=60,5,learned_h1,,cover,4,1,0,0.125
+pair,ws n=60,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,ws n=60,5,learned_t0.3n,,bestofn_t0.3n,0,5,0,1
+pair,ws n=100,5,learned_h1,,greedy_h1,2,2,1,0.5
+pair,ws n=100,5,learned_h1,,cover,4,1,0,0.125
+pair,ws n=100,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,ws n=100,5,learned_t0.3n,,bestofn_t0.3n,0,5,0,1
+pair,planted n=20,5,learned_h1,,greedy_h1,0,5,0,1
+pair,planted n=20,5,learned_h1,,cover,0,5,0,1
+pair,planted n=20,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,planted n=20,5,learned_t0.3n,,bestofn_t0.3n,0,5,0,1
+pair,planted n=40,5,learned_h1,,greedy_h1,1,4,0,1
+pair,planted n=40,5,learned_h1,,cover,1,4,0,1
+pair,planted n=40,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,planted n=40,5,learned_t0.3n,,bestofn_t0.3n,1,4,0,1
+pair,planted n=60,5,learned_h1,,greedy_h1,2,3,0,0.5
+pair,planted n=60,5,learned_h1,,cover,2,3,0,0.5
+pair,planted n=60,5,learned_t0.3n,,greedy_t0.3n,3,2,0,0.25
+pair,planted n=60,5,learned_t0.3n,,bestofn_t0.3n,3,1,1,0.375
+pair,planted n=100,5,learned_h1,,greedy_h1,2,3,0,0.5
+pair,planted n=100,5,learned_h1,,cover,4,1,0,0.125
+pair,planted n=100,5,learned_t0.3n,,greedy_t0.3n,2,3,0,0.5
+pair,planted n=100,5,learned_t0.3n,,bestofn_t0.3n,1,1,3,0.75
+pair,lfr n=20,5,learned_h1,,greedy_h1,0,5,0,1
+pair,lfr n=20,5,learned_h1,,cover,0,5,0,1
+pair,lfr n=20,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,lfr n=20,5,learned_t0.3n,,bestofn_t0.3n,0,4,1,1
+pair,lfr n=40,5,learned_h1,,greedy_h1,0,5,0,1
+pair,lfr n=40,5,learned_h1,,cover,0,5,0,1
+pair,lfr n=40,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,lfr n=40,5,learned_t0.3n,,bestofn_t0.3n,0,5,0,1
+pair,lfr n=60,5,learned_h1,,greedy_h1,2,3,0,0.5
+pair,lfr n=60,5,learned_h1,,cover,3,2,0,0.25
+pair,lfr n=60,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,lfr n=60,5,learned_t0.3n,,bestofn_t0.3n,0,5,0,1
+pair,lfr n=100,5,learned_h1,,greedy_h1,1,4,0,1
+pair,lfr n=100,5,learned_h1,,cover,3,2,0,0.25
+pair,lfr n=100,5,learned_t0.3n,,greedy_t0.3n,0,5,0,1
+pair,lfr n=100,5,learned_t0.3n,,bestofn_t0.3n,0,5,0,1

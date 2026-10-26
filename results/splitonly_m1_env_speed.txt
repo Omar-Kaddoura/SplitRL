@@ -1,0 +1,8 @@
+problem splitonly
+graph                 n  steps  ms/step random  ms/step greedy  start k  best k (greedy)
+er30                 40     80            19.0            17.8      196              192
+er30                 60    120            71.8            61.1      430              414
+er30                100    200           346.0           327.4     1132             1095
+planted_dense        40     80             8.2             7.4      136              133
+planted_dense        60    120            29.3            27.9      291              288
+planted_dense       100    200            79.9            74.9      556              543

@@ -72,12 +72,15 @@ class CEVSProblem:
 
 
 def get_problem(problem):
-    """A plug-in instance from its name ('cevs', 'twoclub') or the instance itself."""
+    """A plug-in instance from its name ('cevs', 'twoclub', 'splitonly') or the instance itself."""
     if not isinstance(problem, str):
         return problem
     if problem == "twoclub":
         from src.rl.twoclub import TwoClubProblem   # D57
         return TwoClubProblem()
+    if problem == "splitonly":
+        from src.rl.splitonly import SplitOnlyProblem   # D60
+        return SplitOnlyProblem()
     return PROBLEMS[problem]()
 
 

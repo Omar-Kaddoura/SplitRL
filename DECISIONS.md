@@ -842,3 +842,56 @@ than losses, Wilcoxon p < 0.05 over all graphs) and both beat 2CCEDVS. Equal
 time is reported but not required, as for CEVS (D56: the claim is accuracy).
 Runs unattended: `scripts/twoclub_m1.sh` (tests, speed, smoke, training,
 evaluation, push).
+
+**D59. P3-M1 result: 2-club** (`results/twoclub_m1_eval.csv`, `_summary.csv`,
+`_curve.csv`; 100 graphs, 0 errors; run 2026-10-21/22). Mean % above the
+best answer: 2CCEDVS 35.4, greedy one game 7.1, learned one game 5.4, greedy
+team 0.3 n s 1.0, learned team 2.3. Equal steps learned vs greedy 39/47/14
+(p = 0.011); n 20-40: 15/32/3 (p = 0.001), n 60-100: 24/15/11 (p = 0.29).
+Learned vs 2CCEDVS 88/12/0 (greedy also 88/12/0). Equal time learned team
+vs greedy team 26/53/21 (p = 0.40); the learned team's worse mean comes from
+BA graphs (8.2 vs 1.3; losses 4/5 at n = 40 and n = 100). Games in 0.3 n s:
+greedy 51.5, learned 38.5. Training curve: vs greedy -2 .. -0.4% while
+exploring, best +0.98% at 263 min, -0.6% at the end (6 h), so the last-10
+team includes weaker late snapshots; best.pt (single player) is the peak.
+Reading: P3-M1 PASSES by the D58 rule (learned beats greedy at equal steps,
+both beat 2CCEDVS): the same agent design improves decisions on a second
+splitting problem. Weak spots, left for the Phase 4 final runs: BA graphs,
+bigger graphs not significant, equal time a tie, one seed only.
+
+**D60. Problem 3: split-only clustering (P3s-M0/M1 setup, decided 2026-10-26,
+before any run).**
+*Split rule (checked, as the plan required).* Firbas, Dobler, Holzer,
+Schafellner, Sorge, Villedieu, Wissmann, "The Complexity of Cluster Vertex
+Splitting and Company" (SOFSEM 2024; DAM 365, 2025; arXiv 2309.00504):
+splitting v removes it, adds two copies, and makes every former neighbour
+adjacent to AT LEAST ONE copy, i.e. INCLUSIVE splits (CEVS and 2-club use
+exclusive splits). They show the covering view (cliques covering the edges)
+is equivalent. Our problem: turn G into a cluster graph with the fewest
+splits; k = number of splits = sum_v (#cliques containing v - 1) over an edge
+clique cover. (The paper also studies "at most k split vertices"; we count
+splits, the usual objective and the one in our headroom test.)
+*Plug-in* (`src/rl/splitonly.py`): state = a feasible clique cover (every
+cluster a clique of G, every edge covered), kept feasible by every move;
+the CEVS move set restricted to feasible moves (add = split; remove only if
+every pair it leaves stays covered; move; merge if the union is a clique;
+'new pair' never applies). Same features and network (Version A), same
+incremental move lists as 2-club (D58). Certificate: inclusive splits
+("isplit", v, v1, v2, N1, N2 with N1 | N2 = N(v)), checked by an
+inclusive replay that must end in a cluster graph with exactly k splits.
+*Baselines.* No published heuristic exists (Firbas et al. give complexity
+results only). Start and baseline: greedy clique cover (most new edges
+first, redundant memberships pruned; `src/heuristics/clique_cover.py`, from
+the planning code), best-of-N randomised greedy covers at equal time, and
+the EXACT optimum by the clique ILP (src/cluster_vertex_splitting.exact) on
+graphs with n <= 40 (120 s limit), so this problem gives true optimality gaps.
+*Training/evaluation* (`configs/rl_splitonly.json`, run splitonly_m1): as
+D58 but graphs with overlapping cliques (ER p 0.2-0.4, BA, WS k 4-8,
+planted overlap 0.3, sparse LFR; 20-40 nodes), 6 h; test 100 fresh graphs
+(n 20/40/60/100, seeds 300-304); equal steps (greedy vs learned best.pt),
+equal time 0.3 n s (greedy team, learned team, best-of-N).
+*Pass (P3s-M1):* learned beats greedy at equal steps (more wins than losses,
+p < 0.05) and both beat the greedy cover; also reported: % above the
+optimum and how often each player reaches it. Runs unattended:
+`scripts/splitonly_m1.sh` (tests incl. 2-club/CEVS, speed, smoke, training,
+evaluation, push; logs force-added since results/*.log is git-ignored).

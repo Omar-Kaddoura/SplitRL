@@ -170,6 +170,13 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   D58: incremental move lists for 2-club; first training twoclub_m1
   (sparse 20-40 nodes, 6 h) + evaluation vs greedy and 2CCEDVS on 100
   graphs (n 20-100); scripts/twoclub_m1.sh runs it all unattended.
+  Result (D59): P3-M1 PASSES: learned beats greedy at equal steps (39/14,
+  p = 0.01; 2CCEDVS 35% above best -> learned 5.4%, greedy 7.1%); equal
+  time a tie (26/21); weak on BA graphs; refine in Phase 4.
+- Problem 3 split-only (D60): Firbas et al. use INCLUSIVE splits; k = #splits
+  over an edge clique cover. Plug-in src/rl/splitonly.py, baselines greedy
+  clique cover + best-of-N + exact ILP (n <= 40); scripts/splitonly_m1.sh
+  (tests, 6 h training, evaluation on 100 graphs). Not run yet.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

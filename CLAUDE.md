@@ -1,10 +1,13 @@
 # RL for Vertex Splitting
 
 ## Goal
-Show that reinforcement learning (RL) improves vertex-splitting decisions,
-for vertex splitting in general: one agent, several splitting problems
-(first CEVS, then 2-club with splitting, split-only clustering, and
-planarization by splitting if feasible). Target: a Q1 journal paper whose
+Show that reinforcement learning (RL) improves vertex-splitting decisions
+in OVERLAPPING CLUSTERING (scope fixed by D62, 2026-10-27): one agent, three
+clustering problems with splitting (CEVS, 2-club with splitting, split-only
+clustering). Planarization by splitting is OUT of this paper (future work):
+never claim "vertex splitting in general". Paper title: "Learning Where to
+Split: Reinforcement-Learning-Guided Local Search for Overlapping Clustering
+by Vertex Splitting". Target: a Q1 journal paper whose
 contribution is the RL method only; exact solvers, lower bounds and plain
 local search appear as evaluation tools and as the ablation, not as
 contributions. Keep explanations to me short and simple; I am a visual
@@ -182,6 +185,12 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   equal time (12/3, p = 0.012); gain only on 60-100 nodes, little room
   overall. Loss ~1e7 was a logging artefact (masked actions, no gradient);
   fixed in Agent.learn, no retraining.
+- D62: scope = overlapping clustering only; planarization dropped (no
+  published heuristic or code, needs a new state, planarity test per move).
+  Paper (docs/paper/main.tex), chapter and slides updated; the submitted
+  proposal (docs/build/build.js) is left as the historical record.
+Next: Phase 4 (dense-graph lower bound D35-37 -> distance to optimum; final
+multi-seed run; sealed PACE reserve; 2-club BA check).
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 
@@ -215,8 +224,8 @@ Phase 2 - RL-guided local search for CEVS (decided 2026-10-04):
 - Training time per run: quick checks <= 30 min, main experiments 2-4 h,
   final runs overnight (<= 12 h); save checkpoints so runs can resume.
 Phase 3 - more problems as plug-ins: 2-club (vs 2CCEDVS), split-only
-(check the split rule used by Firbas et al. 2024 first), planarization
-(feasibility check first: code, baselines, test graphs).
+(check the split rule used by Firbas et al. 2024 first). DONE. Planarization
+checked and dropped (D62): future work, not in this paper.
 Phase 4 - full evaluation and paper.
 
 ## Rules

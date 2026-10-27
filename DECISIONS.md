@@ -918,3 +918,27 @@ gradients unchanged, so no retraining.
 graphs (20-40 nodes) random play is only 0.57% worse than greedy and 30-35
 games tie, so the curve cannot move; the effect shows on larger graphs.
 Kept as is; refine in Phase 4 (e.g. train on 40-60 nodes).
+
+**D62. Paper scope: overlapping clustering only; planarization dropped
+(2026-10-27).**
+*Feasibility check (Phase 3 rule: code, baselines, test graphs).*
+Baselines: no published heuristic with code or checkable results for the
+planar splitting number of general graphs (Eades & Mendonca 1993 heuristic
+not available; 2023-2025 work is complexity/FPT theory or splits drawings
+to cut crossings, a different objective). Fit: the state would be an
+assignment of each vertex's edges to its copies, not a cluster family, so
+it needs a new state, moves and features rather than a plug-in. Speed: every
+candidate move needs a planarity test (O(n), Python), i.e. seconds per step
+at n = 100. Positives: Euler lower bound splits >= ceil((m+6)/3) - n, known
+optima for K_n and some K_{m,n}, Rome/North test graphs.
+*Decision (user, option 1 of 3):* the paper claims RL for vertex splitting
+in OVERLAPPING CLUSTERING (CEVS, 2-club with splitting, split-only), not
+for vertex splitting in general. Planarization is named as future work (no
+computational study of planar splitting heuristics exists yet). A time-boxed
+pilot (K_n, K_{m,n}, ~2 weeks) stays possible after the Phase 4 runs.
+*Updated:* CLAUDE.md goal/plan/status; paper title, aim, contributions
+(incl. split-only finding, D61), comparison table and gap
+(docs/paper/main.tex); chapter build (docs/build/chapter.js,
+litmap_chapter.py); slides (docs/presentation/claude_design_package/
+SLIDES.md). Left as the historical record: the submitted proposal
+(docs/build/build.js, figs.py, litmap.py, litmap_wide.py).

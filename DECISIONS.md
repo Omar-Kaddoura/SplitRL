@@ -1021,3 +1021,29 @@ ILP-solved graphs, ILP outcome per size, games played.
 over all graphs at p < 0.05, and on the 1,000-node groups it is not worse than
 greedy. Workers: 4 (WORKERS=2 if RAM < 32 GB); all methods of one graph run in
 the same worker, so every method sees the same CPU load.
+
+**D65. Leave-one-type-out generalisation (2026-10-27).** Question: does the
+agent learn something general about splitting, or only the graph types it
+trained on? Design B of two options (A = train on one type, test on all):
+for each of the six types of the wide mix (ER, planted, BA, WS, dense LFR,
+PACE) one model trained on the other five, removed from training AND
+validation (otherwise best.pt would be chosen on the held-out type);
+`configs/rl_loo_<type>.json`, everything else identical to
+`rl_pace_wide.json` (1.2 M game steps; `tests/test_loo.py`). The wide models
+pace_wide_s0-2 (all six types) are the reference, so no retraining of them.
+Seeds 0-2 -> 18 new training runs (about 2.4 h each, 2 in parallel).
+*Evaluation* (`experiments/eval_loo.py`, `configs/rl_loo_eval.json`): full
+grid, every model on every graph: per synthetic type 5 new seeds (500-504)
+at 40 (training size) and 100 nodes (ER p 0.4, planted as M3, BA m 6, WS k 10
+p 0.2, dense LFR as M3; all inside the training ranges) plus the 31 PACE test
+graphs. Equal steps (best.pt, one game) and equal time 0.3 n s (10-snapshot
+teams, greedy team D44, local search), CPU 1 thread, one graph per worker.
+*Primary endpoint (stated before the run):* on each type, the model that
+never saw it (loo_<type>, team, equal time, mean over seeds) vs the greedy
+team. Secondary: vs wide (what not seeing the type costs) and the grid.
+Reading: loo beats greedy on a type = generalises to that unseen type;
+loo = wide = the type adds nothing to training.
+*Run* (`scripts/loo.sh`): smoke -> stage1 (seed 0, ~7 h training + ~1 h
+evaluation, EXPLORATORY) -> stage2 (seeds 1-2, ~15 h + ~3 h, main result).
+Starts only after the D64 scale test (wall-clock budgets must not share the
+machine with training); the script refuses while eval_scale runs.

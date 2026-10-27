@@ -193,9 +193,14 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   heuristic finds nothing; the old loop never converged); experiments/
   dense_bound.py measures % above the PROVEN bound on all 151 M3 graphs;
   scripts/phase4_bound.sh (tests -> 20-min gate on 3 dense graphs -> ~10 h
-  run). Not run yet.
-Next: Phase 4 (distance to optimum D63 -> final multi-seed run; sealed PACE
-reserve; 2-club BA check).
+  run). Gate FAILED (bound 0/18/0 vs best 86/88/79 after 15 min).
+- D64: dense bound dropped. Claim = learned beats the heuristics at equal
+  time where exact solving fails; distance to the optimum only where the ILP
+  proves it. Scale test: experiments/eval_scale.py, scripts/phase4_scale.sh
+  (ER 30%, planted, dense LFR; 200/500/1,000 nodes; 3 training seeds; ILP
+  last). Not run yet.
+Next: Phase 4 (scale test D64 -> sealed PACE reserve; 2-club BA check;
+more training seeds for 2-club/split-only).
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

@@ -977,3 +977,47 @@ OverflowError on every graph (tests pass no progress callback). It now
 reports 0 until a bound exists. Also: dense_headroom/dense_bound rerun
 graphs whose row has an error (before, they counted as done), and
 phase4_bound.sh commits with a fallback git identity (WSL git had none).
+*Result (PC, 2026-10-27; results/phase4_bound_gate.log): GATE FAILED.*
+After 900 s the proven bound was 0 / 18 / 0 against best known 86 / 88 /
+79; the LP value already equalled the best known (86.0 / 87.6 / 79.0), but
+column generation never converged, so nothing is proven. The ~10 h run did
+not start (as designed).
+
+**D64. Dense bound dropped; claim = better than the heuristics where exact
+solving fails; scale test on 200-1,000 nodes (2026-10-27).**
+*Decision:* no further work on a proven dense bound (a faster exact pricing
+would be a solver project, not the paper's contribution). The paper reports
+(1) the distance to the OPTIMUM where the exact solver proves it (sparse CEVS
+graphs, split-only n <= 40, the ILP rows of the scale test) and (2) on dense
+graphs the distance to the best answer any method found, stating that no
+optimality proof exists there. The near-equal LP values of D63 are mentioned
+only as an unproven indication. The central claim is comparative: at the same
+time budget, the learned teams beat greedy, local search, best-of-N and
+GHCEVS on graphs the exact solver cannot solve.
+*Why a scale test:* M3 stopped at 100 nodes; D26 showed the ILP solves SPARSE
+graphs up to 2,000 nodes, so "big" alone is not hard; big AND dense is.
+*Setup* (`experiments/eval_scale.py`, `configs/rl_scale.json`,
+`scripts/phase4_scale.sh`): ER 30%, planted overlapping clusters (sizes
+10-40, 25% overlap, 10% deleted, 5% random added edges) and dense LFR (k 30,
+maxk 60, mu 0.3, communities 30-80, 20% overlap); n = 200, 500, 1,000; seeds
+400-404 (45 graphs, never used before). Agents: the frozen method (D56),
+pace_wide_s0-2 as three 10-snapshot teams on the CPU with 1 thread (no new
+training; trained on 20-40 nodes). Methods per graph, all from GHCEVS, same
+wall-clock budget b: greedy team (D44), the 3 learned teams, iterated local
+search, best-of-N GHCEVS (which always finishes one run, so it may exceed b on
+the biggest graphs; its time is recorded). Then the cover ILP (300 s,
+at most 200,000 candidate clusters): optimum, best found, or why it failed.
+No equal-steps column here (equal time is the headline at scale).
+*Budget rule:* b = 0.3 n s; if the slowest player could not finish 2 full
+games (2n steps each) in b, b is raised to that time, capped at 900 s. Step
+times come from a probe on the first seed of each (family, n). A group is
+dropped (and listed) if GHCEVS takes > 900 s, the probe fails or times out
+(40 min), or one game needs more than 900 s.
+*Report:* % above the best known per group and per size (does the learned
+advantage grow with n?), learned (mean over the 3 seeds) vs each baseline
+(wins/ties/losses, Wilcoxon), each seed vs greedy, % above the optimum on the
+ILP-solved graphs, ILP outcome per size, games played.
+*Pass rule (stated before the run):* learned beats greedy and local search
+over all graphs at p < 0.05, and on the 1,000-node groups it is not worse than
+greedy. Workers: 4 (WORKERS=2 if RAM < 32 GB); all methods of one graph run in
+the same worker, so every method sees the same CPU load.

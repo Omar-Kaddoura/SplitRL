@@ -168,7 +168,7 @@ def run_probe(cfg, workers):
         b, why = budget_of(rows[s], cfg)
         rows[s].update(budget=b if b else "", dropped=why)
         append_row(PROBE, {c: rows[s].get(c, "") for c in PROBE_COLS})
-    print_plan(cfg)
+    print_plan(cfg, workers)
 
 
 def plan(cfg):
@@ -185,7 +185,7 @@ def plan(cfg):
     return keep, drop
 
 
-def print_plan(cfg):
+def print_plan(cfg, workers):
     keep, drop = plan(cfg)
     methods = 4 + len(cfg["seeds"])
     total = sum(len(cfg["graph_seeds"]) * (methods * b + cfg["ilp_time_limit"] + 60) for b in keep.values())
@@ -194,7 +194,7 @@ def print_plan(cfg):
         print(f"  {f:14s} n={n:5d}  {b:5d} s" + ("" if b == round(cfg['time_budget_per_node'] * n) else "  (raised, D64)"))
     for (f, n), why in sorted(drop.items(), key=lambda x: (x[0][1], x[0][0])):
         print(f"  {f:14s} n={n:5d}  DROPPED: {why}")
-    print(f"About {total / 3600 / cfg['workers']:.1f} h with {cfg['workers']} workers.", flush=True)
+    print(f"About {total / 3600 / workers:.1f} h with {workers} workers.", flush=True)
 
 
 # -- main run -------------------------------------------------------------------

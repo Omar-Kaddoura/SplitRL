@@ -201,11 +201,18 @@ def _price_exact(n, edges, mu, pi, time_limit):
 
 
 def cevs_lower_bound(G, init_clusters=(), ub=None, time_limit=300, smoothing=0.7,
-                     pricing_time=60, max_iters=10_000, progress=None) -> LowerBound:
+                     pricing_time=None, heuristic_share=0.7, max_iters=100_000,
+                     progress=None) -> LowerBound:
     """Column-generation lower bound on the optimal CEVS k.
     init_clusters: clusters of a good solution (e.g. local search) as starting
     columns. ub: value of any known solution (needed for the bound before
     convergence; defaults to |E|, the cost of deleting every edge).
+    pricing_time: limit per exact pricing call (None = all remaining time).
+    heuristic_share: heuristic pricing is used alone while it finds columns,
+    for at most this share of time_limit; the exact MILP runs only when it
+    finds none, or after that [D63]. On dense graphs one MILP call takes up to
+    minutes, and calling it every iteration (D35-D37) left the LP far from
+    converged, so the proven bound stayed near 0.
     progress: optional callback(iteration, proven_lb, lp_value, seconds), called
     once per iteration (k scale), for live progress output."""
     t0 = time.perf_counter()
@@ -221,47 +228,52 @@ def cevs_lower_bound(G, init_clusters=(), ub=None, time_limit=300, smoothing=0.7
     value = lambda C, mu_, pi_: (sum(mu_[v] for v in C) - _w(C)
                                  + sum(pi_[M.eidx[a, b]] for a, b in itertools.combinations(sorted(C), 2)
                                        if (a, b) in M.eidx))
+    report = lambda: progress is not None and progress(
+        it, max(0, math.ceil(best_lag + const - 1e-6)), lp + const, time.perf_counter() - t0)
     while it < max_iters:
         it += 1
         lp, mu, pi = M.solve()
         if best_lag >= lp - 1e-6:                 # bound meets the LP: done
             converged = True
             break
-        # Wentges smoothing [D35]: price at a point between the best-bound duals
-        # and the current ones; this damps the oscillation of degenerate LPs.
+        elapsed = time.perf_counter() - t0
+        if elapsed > time_limit:
+            break
+        # 1) cheap heuristic pricing at the true duals, as long as it finds columns [D63]
+        if elapsed < heuristic_share * time_limit:
+            added = sum(M.add(C) for C in _price_heuristic(G, adj, mu, pi, M.eidx, starts=M.cols[-200:])
+                        if value(C, mu, pi) > 1e-7)
+            if added:
+                report()
+                continue
+        # 2) exact pricing. Wentges smoothing [D35]: price at a point between the
+        # best-bound duals and the current ones; this damps the oscillation of
+        # degenerate LPs.
         if center is None or alpha == 0:
             smu, spi = mu, pi
         else:
             smu, spi = alpha * center[0] + (1 - alpha) * mu, alpha * center[1] + (1 - alpha) * pi
-        added = 0
-        for C in _price_heuristic(G, adj, smu, spi, M.eidx, starts=M.cols[-200:]):
-            if value(C, mu, pi) > 1e-7:
-                added += M.add(C)
         remaining = time_limit - (time.perf_counter() - t0)
         if remaining <= 0:
             break
-        C, _, delta_ub = _price_exact(n, M.edges, smu, spi, min(pricing_time, remaining))
+        C, _, delta_ub = _price_exact(n, M.edges, smu, spi,
+                                      remaining if pricing_time is None else min(pricing_time, remaining))
         d = max(delta_ub, 0.0)
         total = smu.sum() + spi.sum()
         lag = max(total - d * (n + ub),           # Lagrangian bound
                   total / (1.0 + d))               # Farley bound: scaled duals are feasible
         if lag > best_lag:
             best_lag, center = lag, (smu.copy(), spi.copy())
-        if C is not None and value(C, mu, pi) > 1e-7:
-            added += M.add(C)
-        if progress is not None:
-            progress(it, max(0, math.ceil(best_lag + const - 1e-6)), lp + const, time.perf_counter() - t0)
+        added = M.add(C) if C is not None and value(C, mu, pi) > 1e-7 else 0
+        report()
         if added == 0:
             if alpha > 0:                          # mis-pricing: next round uses the true duals
                 alpha = 0.0
                 continue
             if delta_ub <= 1e-7:                   # true duals, no improving column: LP optimal
                 converged = True
-                break
             break
         alpha = smoothing
-        if time.perf_counter() - t0 > time_limit:
-            break
     if best_lag >= lp - 1e-6:                     # bound met the LP before time ran out
         converged = True
     if converged:

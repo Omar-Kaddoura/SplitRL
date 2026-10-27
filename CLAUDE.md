@@ -189,8 +189,13 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   published heuristic or code, needs a new state, planarity test per move).
   Paper (docs/paper/main.tex), chapter and slides updated; the submitted
   proposal (docs/build/build.js) is left as the historical record.
-Next: Phase 4 (dense-graph lower bound D35-37 -> distance to optimum; final
-multi-seed run; sealed PACE reserve; 2-club BA check).
+- Phase 4 started. D63: dense bound fixed (exact pricing only when the
+  heuristic finds nothing; the old loop never converged); experiments/
+  dense_bound.py measures % above the PROVEN bound on all 151 M3 graphs;
+  scripts/phase4_bound.sh (tests -> 20-min gate on 3 dense graphs -> ~10 h
+  run). Not run yet.
+Next: Phase 4 (distance to optimum D63 -> final multi-seed run; sealed PACE
+reserve; 2-club BA check).
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

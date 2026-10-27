@@ -942,3 +942,32 @@ pilot (K_n, K_{m,n}, ~2 weeks) stays possible after the Phase 4 runs.
 litmap_chapter.py); slides (docs/presentation/claude_design_package/
 SLIDES.md). Left as the historical record: the submitted proposal
 (docs/build/build.js, figs.py, litmap.py, litmap_wide.py).
+
+## Phase 4: final evaluation
+
+**D63. Dense lower bound, take 3: exact pricing only when the heuristic
+fails (2026-10-27).** The D37 check (results/archive/dense_check.csv,
+planted n = 40) still gave a proven bound of 0, although the LP value
+already equalled the best known k (86/86, 88/88, 79/79). Cause: the exact
+pricing MILP ran in EVERY iteration (up to 120 s each in dense_headroom), so
+900 s allowed only 13-16 iterations; before convergence the bound needs a
+tiny pricing gap delta (Farley: (LP)/(1 + delta) - n - |E| > 0 needs
+delta < ~0.2 here, because the k scale subtracts n + |E| = 426 from an LP of
+512), and the MILP's delta on dense graphs stays far above that.
+*Fix* (`cevs_lower_bound`): standard column generation. Heuristic pricing at
+the true duals alone while it finds columns (cheap iterations; at most
+`heuristic_share` = 70% of the time), the exact MILP only when it finds none
+(or after that), with the remaining time as its limit (pricing_time = None).
+At convergence the MILP only has to prove "no improving cluster", and then
+the bound equals the LP value. Bound formulas, smoothing and validity
+unchanged.
+*Measurement* (`experiments/dense_bound.py`): proven bound on all 151 M3
+graphs (60-100 nodes + PACE 41-100); starting columns from 30 s of local
+search; UB = best of that and M3's best known. Summary = % above the PROVEN
+bound per method (an upper limit on the distance to the optimum) and how
+often the best known answer is proven optimal. The bound is per graph, so
+the final Phase 4 evaluation on the same graphs reuses the CSV.
+*Gate* (`scripts/phase4_bound.sh`): the 3 graphs above, 900 s each; pass if
+the bound is >= 95% of the best known on 2 of 3; only then the ~10 h run.
+If it fails: next step is a faster exact pricing (combinatorial
+branch-and-bound instead of the MILP), not more time.

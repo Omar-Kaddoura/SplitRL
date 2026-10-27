@@ -115,7 +115,7 @@ def job(args):
                     f"best known {row['best_known']} (iteration {it})")
 
         lb = cevs_lower_bound(G, init_clusters=best_clusters, ub=row["best_known"],
-                              time_limit=a.lb_time, pricing_time=min(120, a.lb_time), progress=lb_progress)
+                              time_limit=a.lb_time, progress=lb_progress)
         row.update(lb=lb.lb, lb_converged=lb.converged, lp_value=round(lb.lp_value, 2),
                    lb_iters=lb.iterations, t_lb=round(lb.runtime, 1))
         if opt is not None and lb.lb > opt:

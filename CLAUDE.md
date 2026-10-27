@@ -176,7 +176,12 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
 - Problem 3 split-only (D60): Firbas et al. use INCLUSIVE splits; k = #splits
   over an edge clique cover. Plug-in src/rl/splitonly.py, baselines greedy
   clique cover + best-of-N + exact ILP (n <= 40); scripts/splitonly_m1.sh
-  (tests, 6 h training, evaluation on 100 graphs). Not run yet.
+  (tests, 6 h training, evaluation on 100 graphs).
+  Result (D61): P3s-M1 PASSES: learned beats greedy at equal steps (21/5,
+  p = 0.001; cover 1.21% above best -> greedy 0.40%, learned 0.24%) and at
+  equal time (12/3, p = 0.012); gain only on 60-100 nodes, little room
+  overall. Loss ~1e7 was a logging artefact (masked actions, no gradient);
+  fixed in Agent.learn, no retraining.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

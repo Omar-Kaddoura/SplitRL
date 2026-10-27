@@ -895,3 +895,26 @@ p < 0.05) and both beat the greedy cover; also reported: % above the
 optimum and how often each player reaches it. Runs unattended:
 `scripts/splitonly_m1.sh` (tests incl. 2-club/CEVS, speed, smoke, training,
 evaluation, push; logs force-added since results/*.log is git-ignored).
+
+**D61. P3s-M1 result (split-only) and the loss check (2026-10-27).**
+*Result (results/splitonly_m1_*, 100 test graphs):* PASSES. % above the
+reference: greedy cover 1.21, greedy 0.40, learned (one player, best.pt)
+0.24 at equal steps; at equal time 0.3 n s greedy team 0.18, learned team
+0.10, best-of-N 0.20. Learned vs greedy 21/74/5 (p = 0.0013), vs cover
+59/41/0; equal time vs greedy 12/85/3 (p = 0.012), vs best-of-N 16/75/9
+(p = 0.009). The gain is all on 60-100 nodes (17/30/3, p = 0.0009); on
+20-40 nodes both reach the optimum on 40-42 of 50 graphs (4/44/2). Strong
+on ER/planted, ties on BA/WS/LFR. Little room overall: the start is only
+1.2% above the reference and 3 of 4 games tie.
+*Loss of ~1e7 is a logging artefact, not divergence.* Every logged value is
+an exact integer multiple of 1e9 / 64 / 500 (batch 64, mean of 500 steps):
+a state where no vertex has a move (common in split-only: covers are often
+already locally optimal) stores an action whose Q is MASKED = -1e9. Its
+Huber term is ~1e9 / 64 but masked_fill gives it zero gradient, so training
+was unaffected (CEVS/2-club never hit such states; their loss is ~1e-3).
+Fix: `Agent.learn` now reports the loss over actions with a move only;
+gradients unchanged, so no retraining.
+*Flat validation curve = no room, not no learning:* on the 40 validation
+graphs (20-40 nodes) random play is only 0.57% worse than greedy and 30-35
+games tie, so the curve cannot move; the effect shows on larger graphs.
+Kept as is; refine in Phase 4 (e.g. train on 40-60 nodes).

@@ -106,7 +106,8 @@ class Agent:
         obs, acts, R, nxt, done, gam = zip(*batch)
         g = collate(list(obs), self.device)
         q = self.online(g)
-        q_sa = q[torch.as_tensor([g.aptr[i] + a for i, a in enumerate(acts)], device=self.device)]
+        idx = torch.as_tensor([g.aptr[i] + a for i, a in enumerate(acts)], device=self.device)
+        q_sa = q[idx]
         with torch.no_grad():
             g2 = collate(list(nxt), self.device)
             a2 = QNet.argmax_per_graph(self.online(g2), g2)                      # online picks
@@ -125,7 +126,12 @@ class Agent:
         self.learn_steps += 1
         if self.learn_steps % self.target_every == 0:
             self.target.load_state_dict(self.online.state_dict())
-        return loss.item()
+        # Report the loss over actions that had a move only [D61]: a stuck state
+        # (no vertex has a move) stores an action whose Q is MASKED = -1e9; it
+        # gives no gradient but adds ~1.6e7 to the batch mean.
+        valid = g.mask[idx]
+        with torch.no_grad():
+            return F.smooth_l1_loss(q_sa[valid], target[valid]).item() if valid.any() else 0.0
 
     # -- checkpoints ------------------------------------------------------------
     def state_dict(self):

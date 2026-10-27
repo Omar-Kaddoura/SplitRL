@@ -9,9 +9,13 @@ cd "$(dirname "$0")/.."
 PY=${PY:-python3}
 stamp() { date +%H:%M; }
 
+# Git in WSL may have no identity set; fall back to the one of the earlier result commits.
+GITID=()
+git config user.name >/dev/null || GITID=(-c user.name="Omar Kaddoura" -c user.email=omaryassir@gmail.com)
+
 push_results() {
   git add results/dense_check_d63.csv results/dense_bound.csv 2>/dev/null; git add -f results/phase4_bound*.log 2>/dev/null
-  git commit -q -m "Phase 4: dense lower-bound results (D63)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" \
+  git "${GITID[@]}" commit -q -m "Phase 4: dense lower-bound results (D63)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" \
     && { git pull -q --rebase || true; git push -q && echo "[$(stamp)] results pushed" || echo "[$(stamp)] PUSH FAILED (results are committed locally)"; } \
     || echo "[$(stamp)] nothing new to commit"
 }

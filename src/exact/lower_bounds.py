@@ -228,8 +228,10 @@ def cevs_lower_bound(G, init_clusters=(), ub=None, time_limit=300, smoothing=0.7
     value = lambda C, mu_, pi_: (sum(mu_[v] for v in C) - _w(C)
                                  + sum(pi_[M.eidx[a, b]] for a, b in itertools.combinations(sorted(C), 2)
                                        if (a, b) in M.eidx))
+    # best_lag is -inf until the first exact pricing call; report 0 until then
     report = lambda: progress is not None and progress(
-        it, max(0, math.ceil(best_lag + const - 1e-6)), lp + const, time.perf_counter() - t0)
+        it, max(0, math.ceil(best_lag + const - 1e-6)) if math.isfinite(best_lag) else 0,
+        lp + const, time.perf_counter() - t0)
     while it < max_iters:
         it += 1
         lp, mu, pi = M.solve()

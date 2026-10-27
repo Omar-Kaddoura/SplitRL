@@ -115,7 +115,7 @@ def main():
     out, eval_csv = ROOT / a.out, ROOT / a.eval
     if not a.summary_only:
         ev = load_done(eval_csv, KEYS) if eval_csv.exists() else {}
-        done = load_done(out, KEYS)
+        done = {k: r for k, r in load_done(out, KEYS).items() if not r["error"]}   # failed graphs run again
         specs = [(f, n, s) for _, f, n, s, _ in test_graphs(json.loads((ROOT / a.config).read_text()))]
         specs = specs[:a.limit] if a.limit else specs
         todo = []

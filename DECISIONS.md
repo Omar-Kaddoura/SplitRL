@@ -971,3 +971,9 @@ the final Phase 4 evaluation on the same graphs reuses the CSV.
 the bound is >= 95% of the best known on 2 of 3; only then the ~10 h run.
 If it fails: next step is a faster exact pricing (combinatorial
 branch-and-bound instead of the MILP), not more time.
+*First PC run crashed (fixed):* the progress report ran before the first
+exact pricing call, with best_lag = -inf, so ceil(-inf) raised
+OverflowError on every graph (tests pass no progress callback). It now
+reports 0 until a bound exists. Also: dense_headroom/dense_bound rerun
+graphs whose row has an error (before, they counted as done), and
+phase4_bound.sh commits with a fallback git identity (WSL git had none).

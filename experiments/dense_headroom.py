@@ -191,7 +191,8 @@ def main():
     out = ROOT / a.out
     marks = sorted(set(a.ls_marks) | {a.ls_time})
     if not a.summary_only:
-        done = load_done(out, ["source", "family", "n", "seed"])
+        done = {k: r for k, r in load_done(out, ["source", "family", "n", "seed"]).items()
+                if not r["error"]}                         # failed graphs are run again
         todo = [(s, a) for s in instances(a) if tuple(map(str, s)) not in done]
         total = len(todo)
         log(f"{len(done)} graphs already in {a.out}; {total} to run with {a.workers} workers")

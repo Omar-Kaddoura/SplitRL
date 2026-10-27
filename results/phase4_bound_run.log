@@ -1,0 +1,26 @@
+== [15:29] tests (bound never above the optimum, tight on sparse presets) ==
+ok test_bound_is_tight_on_presets
+ok test_bound_never_exceeds_optimum
+ok test_exact_pricing_matches_brute_force
+all 3 tests passed
+== [15:30] GATE: planted dense n=40, seeds 0-2 (old bound: 0, best known 86/88/79) ==
+[15:45:01]   planted_dense n=40 seed=1: lower bound 13m55s: proven >= 18, LP 87.6, best known 88 (iteration 569)
+[15:45:05] ... running: 0/3 graphs done, 15m00s elapsed
+[15:46:05] ... running: 0/3 graphs done, 16m00s elapsed
+[15:46:06]   planted_dense n=40 seed=0: lower bound 15m00s: proven >= 0, LP 86.0, best known 86 (iteration 410)
+[15:46:06]   planted_dense n=40 seed=1: lower bound 15m00s: proven >= 18, LP 87.6, best known 88 (iteration 570)
+[15:46:06]   planted_dense n=40 seed=2: lower bound 15m00s: proven >= 0, LP 79.0, best known 79 (iteration 438)
+[15:46:07] DONE 1/3: planted_dense n=40 seed=1: local search 88, best 88, lower bound 18 (gap remains) [16m01s, peak 267 MB; about 10m41s left]
+[15:46:08] DONE 2/3: planted_dense n=40 seed=2: local search 79, best 79, lower bound 0 (gap remains) [16m02s, peak 384 MB; about 5m20s left]
+[15:46:09] DONE 3/3: planted_dense n=40 seed=0: local search 86, best 86, lower bound 0 (gap remains) [16m03s, peak 370 MB; about 0m00s left]
+Gap to the PROVEN lower bound, in % (mean over graphs). Small gap = little room for RL.
+group                 n graphs LB=best  GHCEVS   LS 1s  LS 10s  LS 60s    best
+planted_dense        40      3    0/3  25225.9 5629.63 5629.63 5629.63 5629.63
+
+Over all 3 graphs: local search (60 s) is > 1% above the lower bound on 3 (100%); mean gap 5629.63%, max 8600.00%.
+'LB=best' = graphs where the bound proves the best-known answer optimal.
+seed 1: best known 88, proven 18, converged False, LP 87.57
+seed 2: best known 79, proven 0, converged False, LP 79.0
+seed 0: best known 86, proven 0, converged False, LP 86.0
+gate: 0/3 graphs with bound >= 95% of best known (need 2)
+[15:46] FAILED at: GATE NOT PASSED: the bound is still weak on dense graphs (see results/dense_check_d63.csv)

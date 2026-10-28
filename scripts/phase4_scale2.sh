@@ -10,6 +10,9 @@ cd "$(dirname "$0")/.."
 PY=${PY:-python3}
 stamp() { date +%H:%M; }
 
+# Live monitoring: status snapshot pushed to branch 'progress' every 15 min (scripts/heartbeat.sh)
+bash scripts/heartbeat.sh "Scale test take 2 (D66)" $$ 'results/phase4_scale2*.log' >/dev/null 2>&1 &
+
 GITID=()
 git config user.name >/dev/null || GITID=(-c user.name="Omar Kaddoura" -c user.email=omaryassir@gmail.com)
 

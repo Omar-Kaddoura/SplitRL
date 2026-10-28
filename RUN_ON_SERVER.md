@@ -337,3 +337,12 @@ git add results/pace_orig_s1_curve.csv results/pace_wide_s1_curve.csv \
 git diff --cached --stat
 git commit -m "PACE follow-up results (stage N)" && git push
 ```
+
+
+## Live monitoring (from 2026-10-28)
+Every unattended run script starts `scripts/heartbeat.sh`: every 15 min it
+force-pushes one file, `status.md` (stage, last log lines, CPU/RAM/GPU,
+error lines), to the branch `progress`. It does not touch the working tree or
+the results branch. Read it anywhere with
+`git fetch -q origin progress && git show origin/progress:status.md`.
+New run scripts must start it too (see scripts/phase4_scale2.sh).

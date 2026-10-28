@@ -198,11 +198,15 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   time where exact solving fails; distance to the optimum only where the ILP
   proves it. Scale test: experiments/eval_scale.py, scripts/phase4_scale.sh
   (ER 30%, planted, dense LFR; 200/500/1,000 nodes; 3 training seeds; ILP
-  last). Running on the PC (2026-10-27).
+  last). STOPPED: budget rule broke (no full games on 500-1,000 nodes); on
+  those 9 graphs local search best, greedy ~1%, learned 2-8% above.
+- D66: scale test take 2: part A 200/300 nodes with budgets from full games
+  (>= 3 games), part B 500 nodes equal steps only; scripts/phase4_scale2.sh.
+  O(1) cost-share feature (same results). Not run yet.
 - D65: leave-one-type-out (6 models, each the wide mix minus ER / planted /
   BA / WS / LFR / PACE; 3 seeds) vs the wide models and greedy on every type;
   scripts/loo.sh smoke|stage1|stage2. Starts after the scale test.
-Next: Phase 4 (scale test D64 -> D65 -> sealed PACE reserve; 2-club BA check;
+Next: Phase 4 (scale test D66 -> D65 -> sealed PACE reserve; 2-club BA check;
 more training seeds for 2-club/split-only).
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.

@@ -36,6 +36,60 @@ MODES = {"vertex": (N_FEATURES, 1), "vertex_move": (N_FEATURES_B, len(KINDS_B))}
 
 
 # ---------------------------------------------------------------- plug-ins
+class GameClusterState(ClusterState):
+    """ClusterState plus a running count of wrong pairs per vertex, wrong[v] =
+    sum_u |c_uv - e_uv|, so the 'cost share' feature is O(1) per vertex instead of
+    O(n) (D66; identical values, checked in tests/test_env.py). Local search keeps
+    the plain ClusterState."""
+
+    def __init__(self, G, clusters):
+        self.wrong = [G.degree(v) for v in range(G.number_of_nodes())]   # c = 0: every edge is a wrong pair
+        super().__init__(G, clusters)
+
+    def _bump(self, x, y, d):
+        e = y in self.adj[x]
+        before = abs(self.C[x][y] - e)
+        self.C[x][y] += d
+        self.C[y][x] += d
+        diff = abs(self.C[x][y] - e) - before
+        self.wrong[x] += diff
+        self.wrong[y] += diff
+
+    def _join(self, v, cid):
+        for u in self.cl[cid]:
+            self._bump(u, v, 1)
+        self.cl[cid].add(v)
+        self.mem[v].add(cid)
+
+    def _leave(self, v, cid):
+        self.cl[cid].discard(v)
+        self.mem[v].discard(cid)
+        for u in self.cl[cid]:
+            self._bump(u, v, -1)
+        if len(self.cl[cid]) == 1:                     # dissolve a 1-vertex cluster (as ClusterState)
+            (u,) = self.cl[cid]
+            self.mem[u].discard(cid)
+            del self.cl[cid]
+        elif not self.cl[cid]:
+            del self.cl[cid]
+
+    def apply(self, move):
+        if move[0] != "merge":
+            return super().apply(move)                 # add / remove / move / new use _join and _leave
+        _, A, B = move                                 # as ClusterState, with _bump for the counts
+        self.cost += self.d_merge(A, B)
+        SB = self.cl.pop(B)
+        SBl = sorted(SB)
+        for x in SB:
+            self.mem[x].discard(B)
+        for i, x in enumerate(SBl):
+            for y in SBl[i + 1:]:
+                self._bump(x, y, -1)
+        for x in SB:
+            if x not in self.cl[A]:
+                self._join(x, A)
+
+
 class CEVSProblem:
     """CEVS plug-in: cost k = sum_v (max(m_v,1) - 1) + sum_{u<v} |c_uv - e_uv|."""
     name = "cevs"
@@ -45,7 +99,7 @@ class CEVSProblem:
         return ghcevs(G).clusters
 
     def state(self, G, clusters):
-        return ClusterState(G, clusters)
+        return GameClusterState(G, clusters)
 
     def full_cost(self, G, family):
         return cevs_cost(G, family)
@@ -59,11 +113,7 @@ class CEVSProblem:
 
     def contribution(self, st, v):
         """Part of the cost that involves v: its extra copies + its wrong pairs."""
-        c = max(len(st.mem[v]), 1) - 1
-        for u in range(st.n):
-            if u != v:
-                c += abs(st.C[v][u] - (u in st.adj[v]))
-        return c
+        return max(len(st.mem[v]), 1) - 1 + st.wrong[v]
 
     def finish(self, G, family):
         """(k, family) of a cleaned family [D40]."""

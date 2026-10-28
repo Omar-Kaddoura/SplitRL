@@ -95,6 +95,29 @@ def test_episodes_are_reproducible():
     assert a[2] == b[2] and a[0]["k"] == b[0]["k"]
 
 
+def test_wrong_pair_counts_match_plain_state():
+    """D66: the game state keeps the same counts and costs as ClusterState, and its
+    O(1) cost share equals the O(n) formula, along random and greedy games."""
+    from src.heuristics.local_search import ClusterState
+    rng = random.Random(3)
+    for g in range(30):
+        G = nx.gnp_random_graph(rng.randint(5, 18), rng.choice([0.2, 0.4, 0.6]), seed=100 + g)
+        env = SplitEnv(G, seed=g)
+        obs = env.reset()
+        plain = ClusterState(G, env.start_clusters if env.start_clusters is not None else env.problem.start(G))
+        pol = RandomPolicy(seed=g) if g % 2 else GreedyPolicy(seed=g)
+        for _ in range(env.T):
+            r = env.step(pol.act(obs))
+            obs = r.obs
+            if r.info["move"] is not None:
+                plain.apply(r.info["move"])
+            st = env.st
+            assert st.cost == plain.cost and st.C == plain.C
+            for v in range(st.n):
+                slow = max(len(st.mem[v]), 1) - 1 + sum(abs(st.C[v][u] - (u in st.adj[v])) for u in range(st.n) if u != v)
+                assert env.contribution(v) == slow, (g, v)
+
+
 if __name__ == "__main__":
     tests = [f for name, f in sorted(globals().items()) if name.startswith("test_")]
     for f in tests:

@@ -1061,3 +1061,38 @@ teams beat GHCEVS and best-of-N but are BEHIND the greedy team and local
 search (e.g. 500-node ER: learned 35,624-36,057, greedy ~35,300, local
 search ~34,900, GHCEVS/best-of-N ~37,100-37,500). Not a result yet (partial,
 no summary); see the D64 pass rule.
+*First run stopped (2026-10-28; results/scale_eval.csv, 9 graphs).* The
+budget rule failed: under real load steps were ~2.5x slower than the 50-step
+probe (er30 n=500: probe 0.30 s/step, real ~0.8 s), so NO method finished one
+game (e.g. 1,300-1,500 of 2,000 steps at n=1,000) and only one snapshot per
+team played. Probe: er30 n=1,000 timed out, planted n=1,000 dropped. Still
+informative, % above best: local search 0.00 on all 9; greedy team 0.85-1.55;
+learned teams 1.9-7.8; best-of-N 6-23; GHCEVS 7-30; ILP failed on all 9. On
+er30 n=500 learned seed 0 made MORE steps than greedy (809-855 vs 731-752)
+and was still 2-3% worse: on 500+ nodes the learned choices themselves look
+worse (trained on 20-40), not only slower. Each step rescans every vertex's
+moves; local search does not, which is why it scales better at equal time.
+
+**D66. Scale test, take 2 (2026-10-28).** `experiments/eval_scale2.py`,
+`configs/rl_scale2.json`, `scripts/phase4_scale2.sh`. Same agents, generators
+and graph seeds as D64; best-of-N left out (far behind).
+*Part A* (200 nodes seeds 400-404, 300 nodes seeds 400-402; er30, planted,
+dense LFR; 24 graphs): equal steps = one FULL game (2n steps) each for greedy
+and each seed's best.pt, timed; equal time with b = max(0.3 n, 3 x the
+slowest of those full games), capped at 1,500 s, measured in the same job
+under the same load, so every team plays about 3 games or more (games
+recorded); then the ILP (300 s, now including the listing).
+*Part B* (500 nodes, seeds 400-402, er30 and dense LFR; 6 graphs): one full
+game each, no clock; local search gets the time of greedy's game.
+Question B answers: are the learned CHOICES worse on 500 nodes (then the fix
+is training on bigger graphs), or was D64 only truncation?
+*Pass rule A (stated before the run):* learned (mean of 3 seeds) beats greedy
+at equal time over part A at p < 0.05. Reported regardless: where (n) local
+search overtakes the learned teams.
+*Speed fix, identical results:* the per-vertex 'cost share' feature scanned
+all n vertices (O(n^2) per step). `GameClusterState` (src/rl/env.py) keeps a
+running wrong-pair count per vertex; local search keeps the plain
+ClusterState. tests/test_env.py checks costs, counts and the feature against
+the plain state and the O(n) formula along random and greedy games. The
+move lists are still recomputed for every vertex each step (on dense graphs
+almost every vertex is affected by a move, so the D58 trick would gain little).

@@ -1,0 +1,15 @@
+{
+  "_comment": "Scale test, take 2 (DECISIONS.md D66), after the first run (D64) broke its budget rule: no method finished one game on 500-1,000 nodes. Same frozen agents (pace_wide_s0-2, CPU, 1 thread) and the same graph generators/seeds as configs/rl_scale.json. Part A (200, 300 nodes): equal steps (one full game of 2n steps per player, timed) and equal time with a budget measured IN THE SAME JOB from those full games (b = at least 3 full games of the slowest player), so every team really plays >= 3 games. Part B (500 nodes): one full game per player, no clock (are the choices themselves worse on big graphs?); local search gets the time of greedy's game. experiments/eval_scale2.py, scripts/phase4_scale2.sh.",
+  "name": "scale2",
+  "scale_config": "configs/rl_scale.json",
+  "parts": {
+    "A": {"sizes": {"200": [400, 401, 402, 403, 404], "300": [400, 401, 402]},
+          "families": ["er30", "planted_noisy", "lfr_dense"], "equal_time": true, "ilp": true},
+    "B": {"sizes": {"500": [400, 401, 402]},
+          "families": ["er30", "lfr_dense"], "equal_time": false, "ilp": false}
+  },
+  "min_full_games": 3,
+  "time_budget_per_node": 0.3,
+  "max_budget": 1500,
+  "workers": 2
+}

@@ -1,0 +1,27 @@
+[20:27:50] agent pace_wide_s0: mode vertex, 10 snapshots
+[20:27:50] agent pace_wide_s0: mode vertex, 10 snapshots
+[20:27:50] agent pace_wide_s1: mode vertex, 10 snapshots
+[20:27:50] agent pace_wide_s1: mode vertex, 10 snapshots
+[20:27:51] agent pace_wide_s2: mode vertex, 10 snapshots
+[20:27:51] agent pace_wide_s2: mode vertex, 10 snapshots
+[20:28:01] probe er30 n=200: m=6003 density 0.302, GHCEVS 3.5 s, reset 0.1 s, greedy 61.6 ms/step, learned 73.4 ms/step
+[20:28:01] probe planted_noisy n=200: m=4737 density 0.238, GHCEVS 1.9 s, reset 0.1 s, greedy 55.8 ms/step, learned 72.6 ms/step
+[20:28:03] probe lfr_dense n=200: m=2808 density 0.141, GHCEVS 0.4 s, reset 0.0 s, greedy 36.1 ms/step, learned 41.5 ms/step
+[20:31:01] probe er30 n=500: m=37465 density 0.3, GHCEVS 150.3 s, reset 0.3 s, greedy 296.2 ms/step, learned 292.0 ms/step
+[20:31:01] probe planted_noisy n=500: m=15474 density 0.124, GHCEVS 12.8 s, reset 0.1 s, greedy 150.7 ms/step, learned 173.1 ms/step
+[20:31:01] probe lfr_dense n=500: m=7338 density 0.059, GHCEVS 2.0 s, reset 0.1 s, greedy 108.9 ms/step, learned 142.1 ms/step
+[21:07:47] probe er30 n=1000: probe timed out after 2400 s
+[21:07:47] probe planted_noisy n=1000: m=43457 density 0.087, GHCEVS 85.4 s, reset 0.4 s, greedy 444.1 ms/step, learned 529.7 ms/step
+[21:07:47] probe lfr_dense n=1000: m=14867 density 0.03, GHCEVS 8.5 s, reset 0.3 s, greedy 286.8 ms/step, learned 276.5 ms/step
+
+Plan (budget per method per graph):
+  er30           n=  200     60 s
+  lfr_dense      n=  200     60 s
+  planted_noisy  n=  200     60 s
+  er30           n=  500    592 s  (raised, D64)
+  lfr_dense      n=  500    284 s  (raised, D64)
+  planted_noisy  n=  500    346 s  (raised, D64)
+  lfr_dense      n= 1000    900 s  (raised, D64)
+  er30           n= 1000  DROPPED: probe failed: probe timed out after 2400 s
+  planted_noisy  n= 1000  DROPPED: one game needs 1059 s > max_budget
+About 6.5 h with 4 workers.

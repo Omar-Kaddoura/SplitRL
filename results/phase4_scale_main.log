@@ -1,0 +1,207 @@
+[21:07:51] dropped er30 n=1000: probe failed: probe timed out after 2400 s
+[21:07:51] dropped planted_noisy n=1000: one game needs 1059 s > max_budget
+[21:07:51] 0 graphs done, 35 to go, 2 workers
+[21:07:54] agent pace_wide_s0: mode vertex, 10 snapshots
+[21:07:54] agent pace_wide_s0: mode vertex, 10 snapshots
+[21:07:54] agent pace_wide_s1: mode vertex, 10 snapshots
+[21:07:54] agent pace_wide_s1: mode vertex, 10 snapshots
+[21:07:54] agent pace_wide_s2: mode vertex, 10 snapshots
+[21:07:54] agent pace_wide_s2: mode vertex, 10 snapshots
+[21:17:51] ... 0/35 graphs done, 10 min elapsed
+[21:27:51] ... 0/35 graphs done, 20 min elapsed
+[21:37:51] ... 0/35 graphs done, 30 min elapsed
+[21:47:51] ... 0/35 graphs done, 40 min elapsed
+[21:57:51] ... 0/35 graphs done, 50 min elapsed
+[22:07:51] ... 0/35 graphs done, 60 min elapsed
+[22:17:51] ... 0/35 graphs done, 70 min elapsed
+[22:27:51] ... 0/35 graphs done, 80 min elapsed
+[22:37:51] ... 0/35 graphs done, 90 min elapsed
+[22:44:48] DONE 1/35 lfr_dense n=1000 seed=400 (b=900 s): best 11618 | GHCEVS 15132 greedy 11744 A_s0 12046 A_s1 12024 A_s2 12393 ils 11618 bestofn 14256 | ILP: more than 200000 candidate clusters; graph too dense [5814 s]
+[22:44:52] agent pace_wide_s0: mode vertex, 10 snapshots
+[22:44:52] agent pace_wide_s1: mode vertex, 10 snapshots
+[22:44:53] agent pace_wide_s2: mode vertex, 10 snapshots
+[22:50:50] DONE 2/35 lfr_dense n=1000 seed=401 (b=900 s): best 11142 | GHCEVS 14400 greedy 11237 A_s0 11625 A_s1 11503 A_s2 11883 ils 11142 bestofn 13607 | ILP: more than 200000 candidate clusters; graph too dense [6176 s]
+[22:50:55] agent pace_wide_s0: mode vertex, 10 snapshots
+[22:50:55] agent pace_wide_s1: mode vertex, 10 snapshots
+[22:50:55] agent pace_wide_s2: mode vertex, 10 snapshots
+[23:00:50] ... 2/35 graphs done, 112 min elapsed
+[23:10:50] ... 2/35 graphs done, 122 min elapsed
+[23:20:50] ... 2/35 graphs done, 132 min elapsed
+[23:30:50] ... 2/35 graphs done, 142 min elapsed
+[23:40:50] ... 2/35 graphs done, 152 min elapsed
+[23:50:50] ... 2/35 graphs done, 162 min elapsed
+[00:00:50] ... 2/35 graphs done, 172 min elapsed
+[00:10:50] ... 2/35 graphs done, 182 min elapsed
+[00:20:50] ... 2/35 graphs done, 192 min elapsed
+[00:23:50] DONE 3/35 lfr_dense n=1000 seed=403 (b=900 s): best 11853 | GHCEVS 15024 greedy 12037 A_s0 12268 A_s1 12512 A_s2 12596 ils 11853 bestofn 14262 | ILP: more than 200000 candidate clusters; graph too dense [5575 s]
+[00:23:54] agent pace_wide_s0: mode vertex, 10 snapshots
+[00:23:54] agent pace_wide_s1: mode vertex, 10 snapshots
+[00:23:54] agent pace_wide_s2: mode vertex, 10 snapshots
+[00:29:00] DONE 4/35 lfr_dense n=1000 seed=402 (b=900 s): best 11720 | GHCEVS 15092 greedy 11881 A_s0 12073 A_s1 12172 A_s2 12518 ils 11720 bestofn 14263 | ILP: more than 200000 candidate clusters; graph too dense [6248 s]
+[00:29:05] agent pace_wide_s0: mode vertex, 10 snapshots
+[00:29:05] agent pace_wide_s1: mode vertex, 10 snapshots
+[00:29:05] agent pace_wide_s2: mode vertex, 10 snapshots
+[00:39:00] ... 4/35 graphs done, 211 min elapsed
+[00:49:00] ... 4/35 graphs done, 221 min elapsed
+[00:59:00] ... 4/35 graphs done, 231 min elapsed
+[01:09:00] ... 4/35 graphs done, 241 min elapsed
+[01:19:00] ... 4/35 graphs done, 251 min elapsed
+[01:29:00] ... 4/35 graphs done, 261 min elapsed
+[01:39:00] ... 4/35 graphs done, 271 min elapsed
+[01:49:00] ... 4/35 graphs done, 281 min elapsed
+[01:59:00] ... 4/35 graphs done, 291 min elapsed
+[02:09:00] ... 4/35 graphs done, 301 min elapsed
+[02:13:47] DONE 5/35 lfr_dense n=1000 seed=404 (b=900 s): best 11646 | GHCEVS 14991 greedy 11795 A_s0 12202 A_s1 12111 A_s2 12549 ils 11646 bestofn 14167 | ILP: more than 200000 candidate clusters; graph too dense [6593 s]
+[02:13:51] agent pace_wide_s0: mode vertex, 10 snapshots
+[02:13:51] agent pace_wide_s1: mode vertex, 10 snapshots
+[02:13:51] agent pace_wide_s2: mode vertex, 10 snapshots
+[02:23:47] ... 5/35 graphs done, 315 min elapsed
+[02:33:47] ... 5/35 graphs done, 325 min elapsed
+[02:43:47] ... 5/35 graphs done, 335 min elapsed
+[02:53:47] ... 5/35 graphs done, 345 min elapsed
+[03:03:47] ... 5/35 graphs done, 355 min elapsed
+[03:13:47] ... 5/35 graphs done, 365 min elapsed
+[03:23:47] ... 5/35 graphs done, 375 min elapsed
+[03:33:47] ... 5/35 graphs done, 385 min elapsed
+[03:43:47] ... 5/35 graphs done, 395 min elapsed
+[03:53:47] ... 5/35 graphs done, 405 min elapsed
+[04:03:47] ... 5/35 graphs done, 415 min elapsed
+[04:13:47] ... 5/35 graphs done, 425 min elapsed
+[04:23:47] ... 5/35 graphs done, 435 min elapsed
+[04:33:47] ... 5/35 graphs done, 445 min elapsed
+[04:43:47] ... 5/35 graphs done, 455 min elapsed
+[04:53:47] ... 5/35 graphs done, 465 min elapsed
+[05:03:47] ... 5/35 graphs done, 475 min elapsed
+[05:13:47] ... 5/35 graphs done, 485 min elapsed
+[05:23:47] ... 5/35 graphs done, 495 min elapsed
+[05:33:47] ... 5/35 graphs done, 505 min elapsed
+[05:43:47] ... 5/35 graphs done, 515 min elapsed
+[05:53:47] ... 5/35 graphs done, 525 min elapsed
+[06:03:47] ... 5/35 graphs done, 535 min elapsed
+[06:13:47] ... 5/35 graphs done, 545 min elapsed
+[06:23:47] ... 5/35 graphs done, 555 min elapsed
+[06:33:47] ... 5/35 graphs done, 565 min elapsed
+[06:43:47] ... 5/35 graphs done, 575 min elapsed
+[06:53:47] ... 5/35 graphs done, 585 min elapsed
+[07:03:47] ... 5/35 graphs done, 595 min elapsed
+[07:13:47] ... 5/35 graphs done, 605 min elapsed
+[07:23:47] ... 5/35 graphs done, 615 min elapsed
+[07:33:47] ... 5/35 graphs done, 625 min elapsed
+[07:43:47] ... 5/35 graphs done, 635 min elapsed
+[07:53:47] ... 5/35 graphs done, 645 min elapsed
+[08:03:47] ... 5/35 graphs done, 655 min elapsed
+[08:13:47] ... 5/35 graphs done, 665 min elapsed
+[08:23:47] ... 5/35 graphs done, 675 min elapsed
+[08:33:47] ... 5/35 graphs done, 685 min elapsed
+[08:43:47] ... 5/35 graphs done, 695 min elapsed
+[08:53:47] ... 5/35 graphs done, 705 min elapsed
+[09:03:47] ... 5/35 graphs done, 715 min elapsed
+[09:13:47] ... 5/35 graphs done, 725 min elapsed
+[09:23:47] ... 5/35 graphs done, 735 min elapsed
+[09:33:47] ... 5/35 graphs done, 745 min elapsed
+[09:43:47] ... 5/35 graphs done, 755 min elapsed
+[09:53:47] ... 5/35 graphs done, 765 min elapsed
+[10:03:47] ... 5/35 graphs done, 775 min elapsed
+[10:13:47] ... 5/35 graphs done, 785 min elapsed
+[10:23:47] ... 5/35 graphs done, 795 min elapsed
+[10:33:47] ... 5/35 graphs done, 805 min elapsed
+[10:43:47] ... 5/35 graphs done, 815 min elapsed
+[10:49:51] DONE 6/35 er30 n=500 seed=401 (b=592 s): best 34900 | GHCEVS 37479 greedy 35309 A_s0 35942 A_s1 35653 A_s2 35797 ils 34900 bestofn 37120 | ILP: more than 20000000 search nodes; graph too large [30961 s]
+[10:49:55] agent pace_wide_s0: mode vertex, 10 snapshots
+[10:49:56] agent pace_wide_s1: mode vertex, 10 snapshots
+[10:49:56] agent pace_wide_s2: mode vertex, 10 snapshots
+[10:59:51] ... 6/35 graphs done, 832 min elapsed
+[11:05:39] DONE 7/35 er30 n=500 seed=400 (b=592 s): best 34850 | GHCEVS 37533 greedy 35357 A_s0 36057 A_s1 35624 A_s2 35927 ils 34850 bestofn 37169 | ILP: more than 20000000 search nodes; graph too large [38194 s]
+[11:05:43] agent pace_wide_s0: mode vertex, 10 snapshots
+[11:05:43] agent pace_wide_s1: mode vertex, 10 snapshots
+[11:05:43] agent pace_wide_s2: mode vertex, 10 snapshots
+[11:15:39] ... 7/35 graphs done, 847 min elapsed
+[11:25:39] ... 7/35 graphs done, 857 min elapsed
+[11:35:39] ... 7/35 graphs done, 867 min elapsed
+[11:45:39] ... 7/35 graphs done, 877 min elapsed
+[11:55:39] ... 7/35 graphs done, 887 min elapsed
+[12:05:39] ... 7/35 graphs done, 897 min elapsed
+[12:15:39] ... 7/35 graphs done, 907 min elapsed
+[12:25:39] ... 7/35 graphs done, 917 min elapsed
+[12:35:39] ... 7/35 graphs done, 927 min elapsed
+[12:45:39] ... 7/35 graphs done, 937 min elapsed
+[12:55:39] ... 7/35 graphs done, 947 min elapsed
+[13:05:39] ... 7/35 graphs done, 957 min elapsed
+[13:15:39] ... 7/35 graphs done, 967 min elapsed
+[13:25:39] ... 7/35 graphs done, 977 min elapsed
+[13:35:39] ... 7/35 graphs done, 987 min elapsed
+[13:45:39] ... 7/35 graphs done, 997 min elapsed
+[13:55:39] ... 7/35 graphs done, 1007 min elapsed
+[14:05:39] ... 7/35 graphs done, 1017 min elapsed
+[14:15:39] ... 7/35 graphs done, 1027 min elapsed
+[14:25:39] ... 7/35 graphs done, 1037 min elapsed
+[14:35:39] ... 7/35 graphs done, 1047 min elapsed
+[14:45:39] ... 7/35 graphs done, 1057 min elapsed
+[14:55:39] ... 7/35 graphs done, 1067 min elapsed
+[15:05:39] ... 7/35 graphs done, 1077 min elapsed
+[15:15:39] ... 7/35 graphs done, 1087 min elapsed
+[15:25:39] ... 7/35 graphs done, 1097 min elapsed
+[15:35:39] ... 7/35 graphs done, 1107 min elapsed
+[15:45:39] ... 7/35 graphs done, 1117 min elapsed
+[15:55:39] ... 7/35 graphs done, 1127 min elapsed
+[16:05:39] ... 7/35 graphs done, 1137 min elapsed
+[16:15:39] ... 7/35 graphs done, 1147 min elapsed
+[16:25:39] ... 7/35 graphs done, 1157 min elapsed
+[16:35:39] ... 7/35 graphs done, 1167 min elapsed
+[16:45:39] ... 7/35 graphs done, 1177 min elapsed
+[16:55:39] ... 7/35 graphs done, 1187 min elapsed
+[17:05:39] ... 7/35 graphs done, 1197 min elapsed
+[17:15:39] ... 7/35 graphs done, 1207 min elapsed
+[17:25:39] ... 7/35 graphs done, 1217 min elapsed
+[17:35:39] ... 7/35 graphs done, 1227 min elapsed
+[17:45:39] ... 7/35 graphs done, 1237 min elapsed
+[17:50:34] DONE 8/35 er30 n=500 seed=403 (b=592 s): best 35124 | GHCEVS 37792 greedy 35632 A_s0 36276 A_s1 35894 A_s2 36015 ils 35124 bestofn 37421 | ILP: more than 20000000 search nodes; graph too large [24291 s]
+[17:50:38] agent pace_wide_s0: mode vertex, 10 snapshots
+[17:50:38] agent pace_wide_s1: mode vertex, 10 snapshots
+[17:50:38] agent pace_wide_s2: mode vertex, 10 snapshots
+[18:00:34] ... 8/35 graphs done, 1252 min elapsed
+[18:10:34] ... 8/35 graphs done, 1262 min elapsed
+[18:20:34] ... 8/35 graphs done, 1272 min elapsed
+[18:30:34] ... 8/35 graphs done, 1282 min elapsed
+[18:40:34] ... 8/35 graphs done, 1292 min elapsed
+[18:50:34] ... 8/35 graphs done, 1302 min elapsed
+[18:52:04] DONE 9/35 er30 n=500 seed=402 (b=592 s): best 34852 | GHCEVS 37358 greedy 35167 A_s0 35814 A_s1 35516 A_s2 35734 ils 34852 bestofn 37006 | ILP: more than 20000000 search nodes; graph too large [28928 s]
+[18:52:08] agent pace_wide_s0: mode vertex, 10 snapshots
+[18:52:08] agent pace_wide_s1: mode vertex, 10 snapshots
+[18:52:08] agent pace_wide_s2: mode vertex, 10 snapshots
+[19:02:04] ... 9/35 graphs done, 1314 min elapsed
+[19:12:04] ... 9/35 graphs done, 1324 min elapsed
+[19:22:04] ... 9/35 graphs done, 1334 min elapsed
+[19:32:04] ... 9/35 graphs done, 1344 min elapsed
+[19:42:04] ... 9/35 graphs done, 1354 min elapsed
+[19:52:04] ... 9/35 graphs done, 1364 min elapsed
+[20:02:04] ... 9/35 graphs done, 1374 min elapsed
+[20:12:04] ... 9/35 graphs done, 1384 min elapsed
+[20:22:04] ... 9/35 graphs done, 1394 min elapsed
+[20:32:04] ... 9/35 graphs done, 1404 min elapsed
+[20:42:04] ... 9/35 graphs done, 1414 min elapsed
+[20:52:04] ... 9/35 graphs done, 1424 min elapsed
+[21:02:04] ... 9/35 graphs done, 1434 min elapsed
+[21:12:04] ... 9/35 graphs done, 1444 min elapsed
+[21:22:04] ... 9/35 graphs done, 1454 min elapsed
+[21:32:04] ... 9/35 graphs done, 1464 min elapsed
+[21:42:04] ... 9/35 graphs done, 1474 min elapsed
+[21:52:04] ... 9/35 graphs done, 1484 min elapsed
+[22:02:04] ... 9/35 graphs done, 1494 min elapsed
+[22:12:04] ... 9/35 graphs done, 1504 min elapsed
+[22:22:04] ... 9/35 graphs done, 1514 min elapsed
+[22:32:04] ... 9/35 graphs done, 1524 min elapsed
+[22:42:04] ... 9/35 graphs done, 1534 min elapsed
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-ogb37u3y', '/mp-tiptye7c', '/mp-840vn1z4', '/mp-wu2ub2od', '/mp-3ul7l3ed', '/mp-ag6cyiaz'}
+  warnings.warn(
+[22:55:27] dropped er30 n=1000: probe failed: probe timed out after 2400 s
+[22:55:27] dropped planted_noisy n=1000: one game needs 1059 s > max_budget
+[22:55:27] 9 graphs done, 26 to go, 2 workers
+[22:55:29] agent pace_wide_s0: mode vertex, 10 snapshots
+[22:55:29] agent pace_wide_s1: mode vertex, 10 snapshots
+[22:55:29] agent pace_wide_s2: mode vertex, 10 snapshots
+[22:55:29] agent pace_wide_s0: mode vertex, 10 snapshots
+[22:55:29] agent pace_wide_s1: mode vertex, 10 snapshots
+[22:55:29] agent pace_wide_s2: mode vertex, 10 snapshots
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-1i1ma8wz', '/mp-acl9kt3e', '/mp-obbcd95m', '/mp-f9j8wkii', '/mp-zc4fc_ho', '/mp-oi2m80nx'}
+  warnings.warn(

@@ -28,7 +28,7 @@ def _popcount(x):
     return bin(x).count("1")
 
 
-def candidate_clusters(G, max_nodes=20_000_000, max_candidates=None):
+def candidate_clusters(G, max_nodes=20_000_000, max_candidates=None, deadline=None):
     """All vertex sets satisfying (a) and (b), singletons included.
 
     With slack_v(C) = 2 deg_C(v) - |C| + 1, condition (b) is slack_v >= 0
@@ -39,6 +39,8 @@ def candidate_clusters(G, max_nodes=20_000_000, max_candidates=None):
     slack >= 0 even if all remaining neighbors of v were added.
     max_candidates: stop (RuntimeError) once more sets than this are found, to
     bound memory on dense graphs.
+    deadline: time.perf_counter() value; stop (RuntimeError) once it has passed
+    (checked every 10,000 search nodes), so a time limit covers the search too.
     Returns (candidates, #search nodes)."""
     n = G.number_of_nodes()
     nb = [0] * n
@@ -61,6 +63,8 @@ def candidate_clusters(G, max_nodes=20_000_000, max_candidates=None):
         count += 1
         if count > max_nodes:
             raise RuntimeError(f"more than {max_nodes} search nodes; graph too large")
+        if deadline is not None and count % 10_000 == 0 and time.perf_counter() > deadline:
+            raise RuntimeError("time limit reached while listing candidate clusters")
         size = len(members)
         if all(2 * _popcount(nb[v] & S) - size + 1 >= 0 for v in members):
             out.append(frozenset(members))
@@ -86,7 +90,8 @@ def solve_cover(G, time_limit=600, max_nodes=20_000_000, max_candidates=None) ->
     t0 = time.perf_counter()
     n = G.number_of_nodes()
     assert sorted(G.nodes()) == list(range(n))
-    cands, _ = candidate_clusters(G, max_nodes=max_nodes, max_candidates=max_candidates)
+    cands, _ = candidate_clusters(G, max_nodes=max_nodes, max_candidates=max_candidates,
+                                  deadline=t0 + time_limit)       # the time limit covers the listing too
     edges = sorted(tuple(sorted(e)) for e in G.edges())
     eidx = {e: i for i, e in enumerate(edges)}
     nc, ne = len(cands), len(edges)
@@ -107,7 +112,7 @@ def solve_cover(G, time_limit=600, max_nodes=20_000_000, max_candidates=None) ->
     A = coo_matrix((np.ones(len(rows)), (rows, cols)), shape=(n + ne, nc + ne)).tocsr()
     res = milp(cost, constraints=LinearConstraint(A, 1, np.inf),
                integrality=np.ones(nc + ne), bounds=Bounds(0, 1),
-               options={"time_limit": time_limit, "disp": False})
+               options={"time_limit": max(1.0, time_limit - (time.perf_counter() - t0)), "disp": False})
     runtime = time.perf_counter() - t0
     if res.x is None:
         return ExactResult(None, False, -np.inf, None, None, None, runtime, nc, None, res.message)

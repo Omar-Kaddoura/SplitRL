@@ -91,6 +91,20 @@ def test_generated_instances():
                 assert res.k <= inst.k_upper
 
 
+
+def test_time_limit_covers_candidate_listing():
+    """D64 fix: on a graph too dense to list in time, solve_cover stops near its limit."""
+    import time
+    G = nx.gnp_random_graph(300, 0.3, seed=0)
+    t0 = time.perf_counter()
+    try:
+        solve_cover(G, time_limit=2)
+        raise AssertionError("listing a dense 300-node graph should not finish in 2 s")
+    except RuntimeError as e:
+        assert "time limit" in str(e)
+    assert time.perf_counter() - t0 < 30
+
+
 if __name__ == "__main__":
     tests = [f for name, f in sorted(globals().items()) if name.startswith("test_")]
     for f in tests:

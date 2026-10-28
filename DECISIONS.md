@@ -1047,3 +1047,17 @@ loo = wide = the type adds nothing to training.
 evaluation, EXPLORATORY) -> stage2 (seeds 1-2, ~15 h + ~3 h, main result).
 Starts only after the D64 scale test (wall-clock budgets must not share the
 machine with training); the script refuses while eval_scale runs.
+*Fix during the run (2026-10-28):* the ILP's 300 s limit only applied to the
+MILP, not to listing the candidate clusters, so on the 500-node ER graphs the
+listing ran for hours (about 9-10 h per graph) until the 20 M search-node cap.
+`candidate_clusters` now takes a deadline (checked every 10,000 search nodes)
+and `solve_cover` passes t0 + time_limit and gives the MILP only the rest.
+The heuristic and learned columns are unaffected; the ILP column reads
+"time limit reached ..." instead of "more than 20000000 search nodes".
+Earlier experiments are unchanged (their rows are final; the stricter limit
+only matters where listing alone took longer than the limit).
+*Early look (7 graphs, 500 and 1,000 nodes, reported by the PC):* the learned
+teams beat GHCEVS and best-of-N but are BEHIND the greedy team and local
+search (e.g. 500-node ER: learned 35,624-36,057, greedy ~35,300, local
+search ~34,900, GHCEVS/best-of-N ~37,100-37,500). Not a result yet (partial,
+no summary); see the D64 pass rule.

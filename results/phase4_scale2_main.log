@@ -1,0 +1,44 @@
+[23:18:33] 0 graphs done, 6 to go, 2 workers
+[23:18:35] agent pace_wide_s0: mode vertex, 10 snapshots
+[23:18:35] agent pace_wide_s0: mode vertex, 10 snapshots
+[23:18:35] agent pace_wide_s1: mode vertex, 10 snapshots
+[23:18:36] agent pace_wide_s1: mode vertex, 10 snapshots
+[23:18:36] agent pace_wide_s2: mode vertex, 10 snapshots
+[23:18:36] agent pace_wide_s2: mode vertex, 10 snapshots
+[23:33:33] ... 0/6 graphs done, 15 min elapsed
+[23:48:10] DONE 1/6 part B lfr_dense n=500 seed=400: best 5912 | steps: greedy 5982 (318.3 s) A_s0 6040 (378.7 s) A_s1 6025 (387.1 s) A_s2 6030 (369.0 s) ils@greedy 5912 [1774 s]
+[23:48:14] agent pace_wide_s0: mode vertex, 10 snapshots
+[23:48:14] agent pace_wide_s1: mode vertex, 10 snapshots
+[23:48:14] agent pace_wide_s2: mode vertex, 10 snapshots
+[00:03:10] ... 1/6 graphs done, 44 min elapsed
+[00:18:10] ... 1/6 graphs done, 59 min elapsed
+[00:33:10] ... 1/6 graphs done, 74 min elapsed
+[00:48:00] DONE 2/6 part B er30 n=500 seed=400: best 34790 | steps: greedy 35087 (1106.1 s) A_s0 35195 (1089.7 s) A_s1 35375 (1112.4 s) A_s2 35783 (796.1 s) ils@greedy 34790 [5364 s]
+[00:48:04] agent pace_wide_s0: mode vertex, 10 snapshots
+[00:48:04] agent pace_wide_s1: mode vertex, 10 snapshots
+[00:48:04] agent pace_wide_s2: mode vertex, 10 snapshots
+[01:03:00] ... 2/6 graphs done, 104 min elapsed
+[01:17:24] DONE 3/6 part B lfr_dense n=500 seed=401: best 5678 | steps: greedy 5686 (335.4 s) A_s0 5758 (388.7 s) A_s1 5927 (335.1 s) A_s2 5868 (363.1 s) ils@greedy 5678 [1760 s]
+[01:17:29] agent pace_wide_s0: mode vertex, 10 snapshots
+[01:17:29] agent pace_wide_s1: mode vertex, 10 snapshots
+[01:17:29] agent pace_wide_s2: mode vertex, 10 snapshots
+[01:20:03] DONE 4/6 part B er30 n=500 seed=401: best 34774 | steps: greedy 35007 (1085.3 s) A_s0 35104 (1159.8 s) A_s1 35366 (1156.8 s) A_s2 35609 (874.1 s) ils@greedy 34774 [5509 s]
+[01:20:07] agent pace_wide_s0: mode vertex, 10 snapshots
+[01:20:07] agent pace_wide_s1: mode vertex, 10 snapshots
+[01:20:07] agent pace_wide_s2: mode vertex, 10 snapshots
+[01:35:03] ... 4/6 graphs done, 136 min elapsed
+[01:50:03] ... 4/6 graphs done, 151 min elapsed
+[01:50:04] DONE 5/6 part B lfr_dense n=500 seed=402: best 5658 | steps: greedy 5660 (333.4 s) A_s0 5776 (387.9 s) A_s1 5865 (363.4 s) A_s2 5915 (376.2 s) ils@greedy 5658 [1797 s]
+[01:50:08] agent pace_wide_s0: mode vertex, 10 snapshots
+[01:50:08] agent pace_wide_s1: mode vertex, 10 snapshots
+[01:50:08] agent pace_wide_s2: mode vertex, 10 snapshots
+[02:05:04] ... 5/6 graphs done, 166 min elapsed
+[02:20:04] ... 5/6 graphs done, 181 min elapsed
+[02:35:04] ... 5/6 graphs done, 196 min elapsed
+[02:44:58] DONE 6/6 part B er30 n=500 seed=402: best 34661 | steps: greedy 34921 (1080.8 s) A_s0 35063 (1106.4 s) A_s1 35155 (1030.5 s) A_s2 35479 (804.4 s) ils@greedy 34661 [5250 s]
+
+EQUAL STEPS (one full game each): % above the best answer (mean; lower is better); learned = mean of the 3 training seeds
+graphs                  #        ghcevs     greedy_h1 ils_at_greedy       A_s0_h1       A_s1_h1       A_s2_h1  learned  learned vs greedy (w/t/l, p)
+er30 n=500              3          7.81          0.76          0.00          1.09          1.60          2.54     1.74  0/0/3 p=0.25
+lfr_dense n=500         3         29.41          0.45          0.00          1.89          3.32          3.29     2.83  0/0/3 p=0.25
+all n=500               6         18.61          0.61          0.00          1.49          2.46          2.92     2.29  0/0/6 p=0.031

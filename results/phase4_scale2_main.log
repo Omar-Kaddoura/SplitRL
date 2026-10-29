@@ -42,3 +42,185 @@ graphs                  #        ghcevs     greedy_h1 ils_at_greedy       A_s0_h
 er30 n=500              3          7.81          0.76          0.00          1.09          1.60          2.54     1.74  0/0/3 p=0.25
 lfr_dense n=500         3         29.41          0.45          0.00          1.89          3.32          3.29     2.83  0/0/3 p=0.25
 all n=500               6         18.61          0.61          0.00          1.49          2.46          2.92     2.29  0/0/6 p=0.031
+[02:45:04] 6 graphs done, 24 to go, 2 workers
+[02:45:08] agent pace_wide_s0: mode vertex, 10 snapshots
+[02:45:08] agent pace_wide_s0: mode vertex, 10 snapshots
+[02:45:08] agent pace_wide_s1: mode vertex, 10 snapshots
+[02:45:08] agent pace_wide_s1: mode vertex, 10 snapshots
+[02:45:08] agent pace_wide_s2: mode vertex, 10 snapshots
+[02:45:08] agent pace_wide_s2: mode vertex, 10 snapshots
+[03:00:04] ... 0/24 graphs done, 15 min elapsed
+[03:15:04] ... 0/24 graphs done, 30 min elapsed
+[03:30:04] ... 0/24 graphs done, 45 min elapsed
+[03:45:04] ... 0/24 graphs done, 60 min elapsed
+[04:00:04] ... 0/24 graphs done, 75 min elapsed
+[04:04:18] DONE 1/24 part A planted_noisy n=300 seed=400: best 2642 | steps: greedy 2642 (186.7 s) A_s0 2644 (192.6 s) A_s1 2644 (228.1 s) A_s2 2645 (225.7 s) ils@greedy 2644 | time b=684 s: greedy 2642 (3g) A_s0 2644 (3g) A_s1 2642 (3g) A_s2 2644 (2g) ils 2644 | ILP: time limit reached while listing candidate clusters [4750 s]
+[04:04:23] agent pace_wide_s0: mode vertex, 10 snapshots
+[04:04:23] agent pace_wide_s1: mode vertex, 10 snapshots
+[04:04:23] agent pace_wide_s2: mode vertex, 10 snapshots
+[04:09:14] DONE 2/24 part A er30 n=300 seed=400: best 11925 | steps: greedy 12362 (209.9 s) A_s0 12301 (233.8 s) A_s1 12295 (242.1 s) A_s2 12384 (193.6 s) ils@greedy 12187 | time b=726 s: greedy 12189 (3g) A_s0 12043 (2g) A_s1 11941 (2g) A_s2 11925 (2g) ils 12137 | ILP: time limit reached while listing candidate clusters [5046 s]
+[04:09:19] agent pace_wide_s0: mode vertex, 10 snapshots
+[04:09:19] agent pace_wide_s1: mode vertex, 10 snapshots
+[04:09:19] agent pace_wide_s2: mode vertex, 10 snapshots
+[04:24:14] ... 2/24 graphs done, 99 min elapsed
+[04:39:14] ... 2/24 graphs done, 114 min elapsed
+[04:50:36] DONE 3/24 part A lfr_dense n=300 seed=400: best 3327 | steps: greedy 3412 (103.7 s) A_s0 3434 (108.2 s) A_s1 3448 (127.2 s) A_s2 3421 (119.2 s) ils@greedy 3357 | time b=382 s: greedy 3365 (3g) A_s0 3373 (3g) A_s1 3430 (3g) A_s2 3370 (3g) ils 3327 | ILP: time limit reached while listing candidate clusters [2773 s]
+[04:50:40] agent pace_wide_s0: mode vertex, 10 snapshots
+[04:50:41] agent pace_wide_s1: mode vertex, 10 snapshots
+[04:50:41] agent pace_wide_s2: mode vertex, 10 snapshots
+[05:05:36] ... 3/24 graphs done, 140 min elapsed
+[05:20:36] ... 3/24 graphs done, 155 min elapsed
+[05:35:36] ... 3/24 graphs done, 170 min elapsed
+[05:38:57] DONE 4/24 part A er30 n=300 seed=401: best 11807 | steps: greedy 12231 (230.0 s) A_s0 12222 (247.4 s) A_s1 12200 (259.0 s) A_s2 12369 (202.1 s) ils@greedy 12055 | time b=777 s: greedy 11995 (2g) A_s0 11977 (2g) A_s1 11880 (2g) A_s2 11807 (2g) ils 11981 | ILP: time limit reached while listing candidate clusters [5378 s]
+[05:39:01] agent pace_wide_s0: mode vertex, 10 snapshots
+[05:39:01] agent pace_wide_s1: mode vertex, 10 snapshots
+[05:39:01] agent pace_wide_s2: mode vertex, 10 snapshots
+[05:53:57] ... 4/24 graphs done, 188 min elapsed
+[06:08:57] ... 4/24 graphs done, 203 min elapsed
+[06:09:33] DONE 5/24 part A planted_noisy n=300 seed=401: best 2736 | steps: greedy 2738 (185.4 s) A_s0 2738 (188.0 s) A_s1 2738 (210.4 s) A_s2 2738 (228.6 s) ils@greedy 2736 | time b=686 s: greedy 2738 (3g) A_s0 2738 (3g) A_s1 2738 (3g) A_s2 2738 (2g) ils 2736 | ILP: time limit reached while listing candidate clusters [4733 s]
+[06:09:35] agent pace_wide_s0: mode vertex, 10 snapshots
+[06:09:35] agent pace_wide_s1: mode vertex, 10 snapshots
+[06:09:35] agent pace_wide_s2: mode vertex, 10 snapshots
+[06:24:33] ... 5/24 graphs done, 219 min elapsed
+[06:27:34] DONE 6/24 part A lfr_dense n=300 seed=401: best 3251 | steps: greedy 3320 (102.8 s) A_s0 3354 (135.2 s) A_s1 3341 (126.8 s) A_s2 3342 (113.9 s) ils@greedy 3289 | time b=406 s: greedy 3276 (3g) A_s0 3327 (3g) A_s1 3354 (3g) A_s2 3340 (3g) ils 3251 | ILP: time limit reached while listing candidate clusters [2913 s]
+[06:27:38] agent pace_wide_s0: mode vertex, 10 snapshots
+[06:27:38] agent pace_wide_s1: mode vertex, 10 snapshots
+[06:27:38] agent pace_wide_s2: mode vertex, 10 snapshots
+[06:42:34] ... 6/24 graphs done, 237 min elapsed
+[06:57:34] ... 6/24 graphs done, 252 min elapsed
+[07:12:34] ... 6/24 graphs done, 267 min elapsed
+[07:27:34] ... 6/24 graphs done, 282 min elapsed
+[07:33:17] DONE 7/24 part A er30 n=300 seed=402: best 11835 | steps: greedy 12244 (206.0 s) A_s0 12227 (230.3 s) A_s1 12215 (241.3 s) A_s2 12295 (199.2 s) ils@greedy 11993 | time b=724 s: greedy 12067 (3g) A_s0 11967 (2g) A_s1 11841 (2g) A_s2 11835 (2g) ils 11920 | ILP: time limit reached while listing candidate clusters [5021 s]
+[07:33:21] agent pace_wide_s0: mode vertex, 10 snapshots
+[07:33:21] agent pace_wide_s1: mode vertex, 10 snapshots
+[07:33:21] agent pace_wide_s2: mode vertex, 10 snapshots
+[07:48:17] ... 7/24 graphs done, 303 min elapsed
+[08:03:17] ... 7/24 graphs done, 318 min elapsed
+[08:10:16] DONE 8/24 part A planted_noisy n=300 seed=402: best 2815 | steps: greedy 2815 (212.4 s) A_s0 2825 (229.4 s) A_s1 2819 (224.6 s) A_s2 2821 (310.5 s) ils@greedy 2819 | time b=932 s: greedy 2816 (4g) A_s0 2819 (3g) A_s1 2821 (3g) A_s2 2817 (3g) ils 2819 | ILP: time limit reached while listing candidate clusters [6158 s]
+[08:10:20] agent pace_wide_s0: mode vertex, 10 snapshots
+[08:10:20] agent pace_wide_s1: mode vertex, 10 snapshots
+[08:10:20] agent pace_wide_s2: mode vertex, 10 snapshots
+[08:24:27] DONE 9/24 part A lfr_dense n=300 seed=402: best 3520 | steps: greedy 3622 (119.4 s) A_s0 3625 (138.6 s) A_s1 3695 (141.1 s) A_s2 3645 (128.8 s) ils@greedy 3556 | time b=423 s: greedy 3530 (3g) A_s0 3562 (2g) A_s1 3689 (3g) A_s2 3612 (3g) ils 3520 | ILP: time limit reached while listing candidate clusters [3066 s]
+[08:24:31] agent pace_wide_s0: mode vertex, 10 snapshots
+[08:24:31] agent pace_wide_s1: mode vertex, 10 snapshots
+[08:24:31] agent pace_wide_s2: mode vertex, 10 snapshots
+[08:39:27] ... 9/24 graphs done, 354 min elapsed
+[08:40:27] DONE 10/24 part A er30 n=200 seed=400: best 5040 | steps: greedy 5270 (69.5 s) A_s0 5267 (68.1 s) A_s1 5219 (76.8 s) A_s2 5242 (65.0 s) ils@greedy 5210 | time b=230 s: greedy 5209 (3g) A_s0 5107 (2g) A_s1 5072 (2g) A_s2 5040 (2g) ils 5185 | ILP: time limit reached while listing candidate clusters [1806 s]
+[08:40:29] agent pace_wide_s0: mode vertex, 10 snapshots
+[08:40:29] agent pace_wide_s1: mode vertex, 10 snapshots
+[08:40:29] agent pace_wide_s2: mode vertex, 10 snapshots
+[08:52:32] DONE 11/24 part A planted_noisy n=200 seed=400: best 1284 | steps: greedy 1284 (56.4 s) A_s0 1286 (67.5 s) A_s1 1284 (55.5 s) A_s2 1284 (71.1 s) ils@greedy 1284 | time b=213 s: greedy 1284 (3g) A_s0 1284 (3g) A_s1 1286 (3g) A_s2 1285 (2g) ils 1284 | ILP: time limit reached while listing candidate clusters [1681 s]
+[08:52:36] agent pace_wide_s0: mode vertex, 10 snapshots
+[08:52:37] agent pace_wide_s1: mode vertex, 10 snapshots
+[08:52:37] agent pace_wide_s2: mode vertex, 10 snapshots
+[09:03:27] DONE 12/24 part A lfr_dense n=200 seed=400: best 2230 | steps: greedy 2276 (41.1 s) A_s0 2301 (55.8 s) A_s1 2280 (51.1 s) A_s2 2304 (50.2 s) ils@greedy 2260 | time b=167 s: greedy 2239 (3g) A_s0 2246 (3g) A_s1 2274 (3g) A_s2 2263 (3g) ils 2230 | ILP: time limit reached while listing candidate clusters [1378 s]
+[09:03:31] agent pace_wide_s0: mode vertex, 10 snapshots
+[09:03:31] agent pace_wide_s1: mode vertex, 10 snapshots
+[09:03:31] agent pace_wide_s2: mode vertex, 10 snapshots
+[09:18:27] ... 12/24 graphs done, 393 min elapsed
+[09:22:55] DONE 13/24 part A er30 n=200 seed=401: best 5003 | steps: greedy 5256 (60.3 s) A_s0 5243 (61.0 s) A_s1 5198 (79.6 s) A_s2 5247 (55.1 s) ils@greedy 5135 | time b=239 s: greedy 5153 (3g) A_s0 5009 (2g) A_s1 5003 (2g) A_s2 5008 (2g) ils 5070 | ILP: time limit reached while listing candidate clusters [1819 s]
+[09:22:58] agent pace_wide_s0: mode vertex, 10 snapshots
+[09:22:58] agent pace_wide_s1: mode vertex, 10 snapshots
+[09:22:58] agent pace_wide_s2: mode vertex, 10 snapshots
+[09:31:11] DONE 14/24 part A planted_noisy n=200 seed=401: best 1357 | steps: greedy 1357 (56.8 s) A_s0 1357 (60.5 s) A_s1 1357 (69.6 s) A_s2 1357 (69.4 s) ils@greedy 1357 | time b=209 s: greedy 1357 (4g) A_s0 1357 (3g) A_s1 1359 (3g) A_s2 1357 (2g) ils 1357 | ILP: time limit reached while listing candidate clusters [1660 s]
+[09:31:15] agent pace_wide_s0: mode vertex, 10 snapshots
+[09:31:15] agent pace_wide_s1: mode vertex, 10 snapshots
+[09:31:16] agent pace_wide_s2: mode vertex, 10 snapshots
+[09:43:07] DONE 15/24 part A lfr_dense n=200 seed=401: best 2069 | steps: greedy 2107 (38.2 s) A_s0 2129 (46.8 s) A_s1 2130 (41.0 s) A_s2 2136 (41.1 s) ils@greedy 2089 | time b=140 s: greedy 2091 (3g) A_s0 2093 (3g) A_s1 2157 (3g) A_s2 2089 (3g) ils 2069 | ILP: time limit reached while listing candidate clusters [1209 s]
+[09:43:12] agent pace_wide_s0: mode vertex, 10 snapshots
+[09:43:12] agent pace_wide_s1: mode vertex, 10 snapshots
+[09:43:12] agent pace_wide_s2: mode vertex, 10 snapshots
+[09:58:07] ... 15/24 graphs done, 433 min elapsed
+[09:58:53] DONE 16/24 part A er30 n=200 seed=402: best 4936 | steps: greedy 5189 (60.5 s) A_s0 5145 (63.9 s) A_s1 5164 (69.1 s) A_s2 5170 (62.3 s) ils@greedy 5126 | time b=207 s: greedy 5092 (3g) A_s0 5032 (2g) A_s1 4970 (2g) A_s2 4936 (2g) ils 5103 | ILP: time limit reached while listing candidate clusters [1657 s]
+[09:58:57] agent pace_wide_s0: mode vertex, 10 snapshots
+[09:58:57] agent pace_wide_s1: mode vertex, 10 snapshots
+[09:58:57] agent pace_wide_s2: mode vertex, 10 snapshots
+[10:12:21] DONE 17/24 part A planted_noisy n=200 seed=402: best 1287 | steps: greedy 1287 (52.2 s) A_s0 1287 (67.2 s) A_s1 1287 (63.6 s) A_s2 1287 (75.7 s) ils@greedy 1287 | time b=227 s: greedy 1287 (4g) A_s0 1287 (3g) A_s1 1289 (3g) A_s2 1287 (2g) ils 1287 | ILP: time limit reached while listing candidate clusters [1749 s]
+[10:12:25] agent pace_wide_s0: mode vertex, 10 snapshots
+[10:12:25] agent pace_wide_s1: mode vertex, 10 snapshots
+[10:12:25] agent pace_wide_s2: mode vertex, 10 snapshots
+[10:20:06] DONE 18/24 part A lfr_dense n=200 seed=402: best 2232 | steps: greedy 2266 (43.4 s) A_s0 2310 (49.7 s) A_s1 2352 (35.7 s) A_s2 2318 (49.5 s) ils@greedy 2248 | time b=149 s: greedy 2245 (3g) A_s0 2234 (2g) A_s1 2289 (2g) A_s2 2247 (3g) ils 2232 | ILP: time limit reached while listing candidate clusters [1269 s]
+[10:20:10] agent pace_wide_s0: mode vertex, 10 snapshots
+[10:20:10] agent pace_wide_s1: mode vertex, 10 snapshots
+[10:20:10] agent pace_wide_s2: mode vertex, 10 snapshots
+[10:35:06] ... 18/24 graphs done, 470 min elapsed
+[10:40:48] DONE 19/24 part A er30 n=200 seed=403: best 5073 | steps: greedy 5297 (60.2 s) A_s0 5289 (71.7 s) A_s1 5318 (68.7 s) A_s2 5269 (60.9 s) ils@greedy 5232 | time b=215 s: greedy 5237 (3g) A_s0 5119 (2g) A_s1 5074 (2g) A_s2 5073 (2g) ils 5187 | ILP: time limit reached while listing candidate clusters [1702 s]
+[10:40:52] agent pace_wide_s0: mode vertex, 10 snapshots
+[10:40:52] agent pace_wide_s1: mode vertex, 10 snapshots
+[10:40:52] agent pace_wide_s2: mode vertex, 10 snapshots
+[10:49:15] DONE 20/24 part A planted_noisy n=200 seed=403: best 1231 | steps: greedy 1231 (50.6 s) A_s0 1232 (55.0 s) A_s1 1232 (60.3 s) A_s2 1231 (76.6 s) ils@greedy 1231 | time b=230 s: greedy 1231 (4g) A_s0 1231 (3g) A_s1 1233 (3g) A_s2 1231 (2g) ils 1231 | ILP: time limit reached while listing candidate clusters [1745 s]
+[10:49:20] agent pace_wide_s0: mode vertex, 10 snapshots
+[10:49:20] agent pace_wide_s1: mode vertex, 10 snapshots
+[10:49:20] agent pace_wide_s2: mode vertex, 10 snapshots
+[11:03:32] DONE 21/24 part A lfr_dense n=200 seed=403: best 2303 | steps: greedy 2381 (46.2 s) A_s0 2383 (45.2 s) A_s1 2369 (54.5 s) A_s2 2374 (48.8 s) ils@greedy 2327 | time b=164 s: greedy 2319 (3g) A_s0 2324 (3g) A_s1 2351 (2g) A_s2 2329 (3g) ils 2303 | ILP: time limit reached while listing candidate clusters [1360 s]
+[11:03:36] agent pace_wide_s0: mode vertex, 10 snapshots
+[11:03:36] agent pace_wide_s1: mode vertex, 10 snapshots
+[11:03:36] agent pace_wide_s2: mode vertex, 10 snapshots
+[11:16:55] DONE 22/24 part A er30 n=200 seed=404: best 5096 | steps: greedy 5297 (65.1 s) A_s0 5316 (64.0 s) A_s1 5263 (68.1 s) A_s2 5341 (65.7 s) ils@greedy 5238 | time b=204 s: greedy 5259 (3g) A_s0 5159 (2g) A_s1 5122 (2g) A_s2 5096 (2g) ils 5192 | ILP: time limit reached while listing candidate clusters [1654 s]
+[11:16:59] agent pace_wide_s0: mode vertex, 10 snapshots
+[11:16:59] agent pace_wide_s1: mode vertex, 10 snapshots
+[11:16:59] agent pace_wide_s2: mode vertex, 10 snapshots
+[11:31:55] ... 22/24 graphs done, 526 min elapsed
+[11:33:59] DONE 23/24 part A planted_noisy n=200 seed=404: best 1255 | steps: greedy 1255 (55.8 s) A_s0 1255 (68.0 s) A_s1 1256 (79.1 s) A_s2 1255 (74.4 s) ils@greedy 1255 | time b=237 s: greedy 1255 (4g) A_s0 1255 (4g) A_s1 1256 (3g) A_s2 1255 (2g) ils 1255 | ILP: time limit reached while listing candidate clusters [1822 s]
+[11:34:03] agent pace_wide_s0: mode vertex, 10 snapshots
+[11:34:03] agent pace_wide_s1: mode vertex, 10 snapshots
+[11:34:03] agent pace_wide_s2: mode vertex, 10 snapshots
+[11:39:54] DONE 24/24 part A lfr_dense n=200 seed=404: best 2270 | steps: greedy 2329 (39.0 s) A_s0 2347 (51.1 s) A_s1 2345 (56.1 s) A_s2 2350 (47.1 s) ils@greedy 2293 | time b=168 s: greedy 2289 (3g) A_s0 2307 (3g) A_s1 2344 (3g) A_s2 2307 (3g) ils 2270 | ILP: time limit reached while listing candidate clusters [1376 s]
+
+EQUAL STEPS (one full game each): % above the best answer (mean; lower is better); learned = mean of the 3 training seeds
+graphs                  #        ghcevs     greedy_h1 ils_at_greedy       A_s0_h1       A_s1_h1       A_s2_h1  learned  learned vs greedy (w/t/l, p)
+er30 n=200              5         19.06          4.62          3.16          4.42          4.03          4.46     4.31  4/0/1 p=0.19
+lfr_dense n=200         5         31.51          2.28          1.02          3.29          3.35          3.40     3.35  1/0/4 p=0.12
+planted_noisy n=200     5        259.30          0.00          0.00          0.05          0.03          0.00     0.03  0/2/3 p=0.25
+er30 n=300              3         13.91          3.57          1.88          3.33          3.21          4.17     3.57  1/0/2 p=1
+lfr_dense n=300         3         31.69          2.53          1.03          3.12          3.79          3.06     3.32  0/0/3 p=0.25
+planted_noisy n=300     3        190.39          0.02          0.07          0.17          0.10          0.13     0.13  0/1/2 p=0.5
+er30 n=500              3          7.81          0.76          0.00          1.09          1.60          2.54     1.74  0/0/3 p=0.25
+lfr_dense n=500         3         29.41          0.45          0.00          1.89          3.32          3.29     2.83  0/0/3 p=0.25
+all n=200              15        103.29          2.30          1.39          2.59          2.47          2.62     2.56  5/2/8 p=0.42
+all n=300               9         78.66          2.04          0.99          2.21          2.37          2.45     2.34  1/1/7 p=0.078
+all n=500               6         18.61          0.61          0.00          1.49          2.46          2.92     2.29  0/0/6 p=0.031
+
+EQUAL TIME (b from full games, >= 3 games for the slowest): % above the best answer (mean; lower is better); learned = mean of the 3 training seeds
+graphs                  #      greedy_t         ils_t        A_s0_t        A_s1_t        A_s2_t  learned  learned vs greedy (w/t/l, p)
+er30 n=200              5          3.19          2.35          1.11          0.37          0.02     0.50  5/0/0 p=0.062
+lfr_dense n=200         5          0.72          0.00          0.90          2.82          1.18     1.63  0/0/5 p=0.062
+planted_noisy n=200     5          0.00          0.00          0.00          0.14          0.02     0.05  0/0/5 p=0.062
+er30 n=300              3          1.92          1.32          1.18          0.27          0.00     0.48  3/0/0 p=0.25
+lfr_dense n=300         3          0.73          0.00          1.64          3.69          2.21     2.51  0/0/3 p=0.25
+planted_noisy n=300     3          0.04          0.07          0.10          0.10          0.07     0.09  0/1/2 p=0.5
+all n=200              15          1.30          0.78          0.67          1.11          0.40     0.73  5/0/10 p=0.8
+all n=300               9          0.90          0.47          0.97          1.35          0.76     1.03  3/1/5 p=0.74
+
+Games played in b (mean): greedy 3.2, A_s0 2.6, A_s1 2.6, A_s2 2.4
+Seconds per full game (mean, equal steps): greedy 220, A_s0 237, A_s1 237, A_s2 207
+ILP proved the optimum on 0/24 part-A graphs
+
+EQUAL STEPS (one full game each): % above the best answer (mean; lower is better); learned = mean of the 3 training seeds
+graphs                  #        ghcevs     greedy_h1 ils_at_greedy       A_s0_h1       A_s1_h1       A_s2_h1  learned  learned vs greedy (w/t/l, p)
+er30 n=200              5         19.06          4.62          3.16          4.42          4.03          4.46     4.31  4/0/1 p=0.19
+lfr_dense n=200         5         31.51          2.28          1.02          3.29          3.35          3.40     3.35  1/0/4 p=0.12
+planted_noisy n=200     5        259.30          0.00          0.00          0.05          0.03          0.00     0.03  0/2/3 p=0.25
+er30 n=300              3         13.91          3.57          1.88          3.33          3.21          4.17     3.57  1/0/2 p=1
+lfr_dense n=300         3         31.69          2.53          1.03          3.12          3.79          3.06     3.32  0/0/3 p=0.25
+planted_noisy n=300     3        190.39          0.02          0.07          0.17          0.10          0.13     0.13  0/1/2 p=0.5
+er30 n=500              3          7.81          0.76          0.00          1.09          1.60          2.54     1.74  0/0/3 p=0.25
+lfr_dense n=500         3         29.41          0.45          0.00          1.89          3.32          3.29     2.83  0/0/3 p=0.25
+all n=200              15        103.29          2.30          1.39          2.59          2.47          2.62     2.56  5/2/8 p=0.42
+all n=300               9         78.66          2.04          0.99          2.21          2.37          2.45     2.34  1/1/7 p=0.078
+all n=500               6         18.61          0.61          0.00          1.49          2.46          2.92     2.29  0/0/6 p=0.031
+
+EQUAL TIME (b from full games, >= 3 games for the slowest): % above the best answer (mean; lower is better); learned = mean of the 3 training seeds
+graphs                  #      greedy_t         ils_t        A_s0_t        A_s1_t        A_s2_t  learned  learned vs greedy (w/t/l, p)
+er30 n=200              5          3.19          2.35          1.11          0.37          0.02     0.50  5/0/0 p=0.062
+lfr_dense n=200         5          0.72          0.00          0.90          2.82          1.18     1.63  0/0/5 p=0.062
+planted_noisy n=200     5          0.00          0.00          0.00          0.14          0.02     0.05  0/0/5 p=0.062
+er30 n=300              3          1.92          1.32          1.18          0.27          0.00     0.48  3/0/0 p=0.25
+lfr_dense n=300         3          0.73          0.00          1.64          3.69          2.21     2.51  0/0/3 p=0.25
+planted_noisy n=300     3          0.04          0.07          0.10          0.10          0.07     0.09  0/1/2 p=0.5
+all n=200              15          1.30          0.78          0.67          1.11          0.40     0.73  5/0/10 p=0.8
+all n=300               9          0.90          0.47          0.97          1.35          0.76     1.03  3/1/5 p=0.74
+
+Games played in b (mean): greedy 3.2, A_s0 2.6, A_s1 2.6, A_s2 2.4
+Seconds per full game (mean, equal steps): greedy 220, A_s0 237, A_s1 237, A_s2 207
+ILP proved the optimum on 0/24 part-A graphs

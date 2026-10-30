@@ -17,7 +17,7 @@ TYPES="er planted ba ws lfr pace"
 stamp() { date +%H:%M; }
 
 # Live monitoring: status snapshot pushed to branch 'progress' every 15 min (scripts/heartbeat.sh)
-bash scripts/heartbeat.sh "Leave-one-type-out (D65) ${1:-}" $$ 'results/loo_*run.log' 'results/loo_*_train.log' 'results/loo*evaluation.log' >/dev/null 2>&1 &
+[ -n "${NO_HEARTBEAT:-}" ] || bash scripts/heartbeat.sh "Leave-one-type-out (D65) ${1:-}" $$ 'results/loo_*run.log' 'results/loo_*_train.log' 'results/loo*evaluation.log' >/dev/null 2>&1 &
 
 GITID=()
 git config user.name >/dev/null || GITID=(-c user.name="Omar Kaddoura" -c user.email=omaryassir@gmail.com)

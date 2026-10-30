@@ -202,12 +202,18 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   those 9 graphs local search best, greedy ~1%, learned 2-8% above.
 - D66: scale test take 2: part A 200/300 nodes with budgets from full games
   (>= 3 games), part B 500 nodes equal steps only; scripts/phase4_scale2.sh.
-  O(1) cost-share feature (same results). Not run yet.
+  O(1) cost-share feature (same results). Result: pass rule FAILED overall
+  (equal time 8/1/15 vs greedy); by type ER 30% learned wins 8/8 (0.5% vs
+  greedy 1.9-3.2%, beats local search), dense LFR loses all, planted no room;
+  500 nodes learned loses 6/6 (choices worse, not only slower).
+- D67: final list FROZEN: PACE reserve -> 2-club + split-only seeds 1-2 ->
+  D65 leave-one-type-out (scripts/final_runs.sh, ~2.5 days), then write.
+  Nothing new unless a reviewer asks.
 - D65: leave-one-type-out (6 models, each the wide mix minus ER / planted /
   BA / WS / LFR / PACE; 3 seeds) vs the wide models and greedy on every type;
   scripts/loo.sh smoke|stage1|stage2. Starts after the scale test.
-Next: Phase 4 (scale test D66 -> D65 -> sealed PACE reserve; 2-club BA check;
-more training seeds for 2-club/split-only).
+Next: run scripts/final_runs.sh on the PC; meanwhile write the results
+section from the existing CSVs.
 Open: Google Scholar novelty check; proposal main text still has the old
 framing; bio networks not loaded.
 

@@ -1096,3 +1096,36 @@ ClusterState. tests/test_env.py checks costs, counts and the feature against
 the plain state and the O(n) formula along random and greedy games. The
 move lists are still recomputed for every vertex each step (on dense graphs
 almost every vertex is affected by a move, so the D58 trick would gain little).
+*Result (2026-10-31; results/scale2_eval.csv, scale2_summary.csv).* Pass rule A
+FAILED: over all of part A at equal time, learned (mean of 3 seeds) vs the
+greedy team 8 wins / 1 tie / 15 losses (n=200 5/0/10, p = 0.80; n=300 3/1/5,
+p = 0.74). By type (post hoc, not the pre-stated rule), % above best at equal
+time: ER 30% learned wins every graph (n=200 0.50 vs greedy 3.19, local search
+2.35; n=300 0.48 vs 1.92 / 1.32; 8/0/0, sign test p = 0.008) and beats local
+search; dense LFR loses every graph (1.63 / 2.51 vs greedy 0.72 / 0.73, local
+search 0.00); planted ~0 for all (no room). Teams played 2.4-2.6 games vs
+greedy 3.2 in b. Part B (500 nodes, one full game, no clock): learned loses
+all 6 (2.29% vs greedy 0.61%, local search 0.00), so the learned CHOICES are
+worse at 500 nodes, not only slower (answers the D66 question: training on
+bigger graphs would be the fix; not done, future work). ILP proved 0/24.
+Paper reading: the advantage holds on dense random graphs up to 300 nodes
+(7-15x the training sizes); on structured dense graphs and at 500+ nodes
+local search is better. Reported as the scale limit, with the failed rule.
+
+**D67. Final experiment list frozen (decided 2026-10-31).** Nothing is added
+unless a reviewer asks for it; everything else is future work (2-club BA
+check, training on bigger graphs, dense bounds, Version B, planarization).
+Runs, in this order, one after the other, alone on the PC
+(`scripts/final_runs.sh`, about 2.5 days):
+1. PACE reserve exact051-056, `experiments/eval_speed.py --part reserve`
+   (frozen method D56: wide agents, CPU inference; GPU agents as the speed
+   comparison). D56 kept it sealed because the speed gate failed; it is opened
+   now anyway as the one honest, never-seen real-graph result, and reported
+   whatever it shows (no protocol change after it).
+2. 2-club and split-only, training seeds 1 and 2: same configs and the same
+   360-minute wall-clock budget as seed 0, alone on the GPU (so the budgets
+   match seed 0), names twoclub_m1_s<seed>, splitonly_m1_s<seed>; each
+   evaluated on the same 100 test graphs (eval_2club / eval_splitonly
+   --name). Paper reports the mean over seeds 0-2 next to seed 0.
+3. Leave-one-type-out (D65): smoke -> stage1 -> stage2.
+Then: write the paper (results section first, from the CSVs as they stand).

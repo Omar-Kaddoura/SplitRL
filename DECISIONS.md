@@ -1115,17 +1115,32 @@ local search is better. Reported as the scale limit, with the failed rule.
 **D67. Final experiment list frozen (decided 2026-10-31).** Nothing is added
 unless a reviewer asks for it; everything else is future work (2-club BA
 check, training on bigger graphs, dense bounds, Version B, planarization).
-Runs, in this order, one after the other, alone on the PC
-(`scripts/final_runs.sh`, about 2.5 days):
+Runs (`scripts/final_runs.sh`):
 1. PACE reserve exact051-056, `experiments/eval_speed.py --part reserve`
    (frozen method D56: wide agents, CPU inference; GPU agents as the speed
    comparison). D56 kept it sealed because the speed gate failed; it is opened
    now anyway as the one honest, never-seen real-graph result, and reported
    whatever it shows (no protocol change after it).
-2. 2-club and split-only, training seeds 1 and 2: same configs and the same
-   360-minute wall-clock budget as seed 0, alone on the GPU (so the budgets
-   match seed 0), names twoclub_m1_s<seed>, splitonly_m1_s<seed>; each
-   evaluated on the same 100 test graphs (eval_2club / eval_splitonly
-   --name). Paper reports the mean over seeds 0-2 next to seed 0.
-3. Leave-one-type-out (D65): smoke -> stage1 -> stage2.
+2. 2-club and split-only, training seeds 1 and 2, same configs as seed 0,
+   names twoclub_m1_s<seed>, splitonly_m1_s<seed>; each evaluated on the same
+   100 test graphs (eval_2club / eval_splitonly --name). Paper reports the
+   mean over seeds 0-2 next to seed 0.
+3. Leave-one-type-out (D65): DROPPED (2026-10-31; the full list was ~2.5 days
+   and the user stopped it). Future work / only if a reviewer asks.
+*Budget change for item 2 (2026-10-31, before any seed-1/2 result):* seed 0
+trained alone for 360 wall-clock minutes. To fit one night, the 4 new runs
+train side by side, each with a fixed game-step budget = the steps seed 0
+reached (read from its training log; split-only 3,301,120; 2-club about
+3.0 M), checks every 1/18 of the budget (about every 20 min as for seed 0),
+exploration over the same fraction. Same data and budget in steps, so seeds
+are comparable; the evaluations still run one at a time (wall-clock budgets).
+The first wall-clock attempt of twoclub_m1_s1 (killed after about 1 h) is
+deleted, not resumed.
+*Result 1, PACE reserve (2026-10-31; results/speed_reserve*.csv, 6 graphs):*
+% above best, wide agents on the CPU vs greedy team / local search:
+equal steps 2.97 vs greedy 2.92 (1/0/5); 0.1 n s 2.63 vs 2.37 / ils 2.77
+(2/1/3); 0.3 n s 0.72 vs 1.21 / ils 2.58 (3/2/1, p = 0.38; vs ils 5/1/0,
+p = 0.06). Teams played 2.3-2.8 games vs greedy 3.7 at 0.3 n. Reading: on
+never-seen real graphs the learned team is level with greedy (better mean at
+0.3 n, not significant on 6 graphs) and ahead of local search; reported as is.
 Then: write the paper (results section first, from the CSVs as they stand).

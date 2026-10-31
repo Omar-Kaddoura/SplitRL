@@ -206,12 +206,14 @@ Done and tested (details and every interpretation choice in DECISIONS.md):
   (equal time 8/1/15 vs greedy); by type ER 30% learned wins 8/8 (0.5% vs
   greedy 1.9-3.2%, beats local search), dense LFR loses all, planted no room;
   500 nodes learned loses 6/6 (choices worse, not only slower).
-- D67: final list FROZEN: PACE reserve -> 2-club + split-only seeds 1-2 ->
-  D65 leave-one-type-out (scripts/final_runs.sh, ~2.5 days), then write.
-  Nothing new unless a reviewer asks.
+- D67: final list FROZEN: PACE reserve -> 2-club + split-only seeds 1-2
+  (4 trainings side by side, step budget = seed 0's; ~12 h overnight,
+  scripts/final_runs.sh), then write. D65 leave-one-type-out DROPPED.
+  Nothing new unless a reviewer asks. PACE reserve done: equal time 0.3 n
+  learned 0.72% vs greedy 1.21% vs local search 2.58% (3/2/1, n.s., 6 graphs).
 - D65: leave-one-type-out (6 models, each the wide mix minus ER / planted /
   BA / WS / LFR / PACE; 3 seeds) vs the wide models and greedy on every type;
-  scripts/loo.sh smoke|stage1|stage2. Starts after the scale test.
+  scripts/loo.sh smoke|stage1|stage2. Dropped by D67 (future work).
 Next: run scripts/final_runs.sh on the PC; meanwhile write the results
 section from the existing CSVs.
 Open: Google Scholar novelty check; proposal main text still has the old

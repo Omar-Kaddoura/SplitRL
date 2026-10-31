@@ -1,0 +1,166 @@
+[09:02:36] agent twoclub_m1_s1: mode vertex, 10 snapshots
+[09:02:36] 0 graphs done, 100 to go
+[09:02:48] 1/100 er n=20 seed=300: 2CCEDVS 12 start 12 | steps: greedy 12 learned 12 | t0.3n: greedy 12 learned 12 [12.1s; about 20 min left]
+[09:03:13] 2/100 er n=40 seed=300: 2CCEDVS 82 start 81 | steps: greedy 60 learned 54 | t0.3n: greedy 54 learned 54 [25.8s; about 31 min left]
+[09:03:58] 3/100 er n=60 seed=300: 2CCEDVS 155 start 155 | steps: greedy 133 learned 136 | t0.3n: greedy 109 learned 102 [44.1s; about 44 min left]
+[09:05:52] 4/100 er n=100 seed=300: 2CCEDVS 330 start 330 | steps: greedy 305 learned 308 | t0.3n: greedy 307 learned 317 [114.4s; about 79 min left]
+[09:06:04] 5/100 ba n=20 seed=300: 2CCEDVS 20 start 20 | steps: greedy 12 learned 12 | t0.3n: greedy 10 learned 12 [12.2s; about 66 min left]
+[09:06:30] 6/100 ba n=40 seed=300: 2CCEDVS 65 start 65 | steps: greedy 45 learned 44 | t0.3n: greedy 43 learned 39 [25.8s; about 61 min left]
+[09:07:10] 7/100 ba n=60 seed=300: 2CCEDVS 110 start 109 | steps: greedy 76 learned 74 | t0.3n: greedy 72 learned 68 [40.4s; about 61 min left]
+[09:08:30] 8/100 ba n=100 seed=300: 2CCEDVS 186 start 186 | steps: greedy 132 learned 132 | t0.3n: greedy 125 learned 124 [80.0s; about 68 min left]
+[09:08:42] 9/100 ws n=20 seed=300: 2CCEDVS 18 start 18 | steps: greedy 15 learned 16 | t0.3n: greedy 13 learned 13 [12.2s; about 62 min left]
+[09:09:07] 10/100 ws n=40 seed=300: 2CCEDVS 61 start 61 | steps: greedy 42 learned 42 | t0.3n: greedy 40 learned 40 [24.8s; about 59 min left]
+[09:09:46] 11/100 ws n=60 seed=300: 2CCEDVS 97 start 97 | steps: greedy 73 learned 70 | t0.3n: greedy 69 learned 69 [38.4s; about 58 min left]
+[09:10:50] 12/100 ws n=100 seed=300: 2CCEDVS 154 start 153 | steps: greedy 111 learned 104 | t0.3n: greedy 107 learned 103 [64.0s; about 60 min left]
+[09:11:02] 13/100 planted n=20 seed=300: 2CCEDVS 0 start 0 | steps: greedy 0 learned 0 | t0.3n: greedy 0 learned 0 [12.2s; about 56 min left]
+[09:11:26] 14/100 planted n=40 seed=300: 2CCEDVS 15 start 15 | steps: greedy 14 learned 14 | t0.3n: greedy 14 learned 14 [24.5s; about 54 min left]
+[09:12:05] 15/100 planted n=60 seed=300: 2CCEDVS 47 start 47 | steps: greedy 40 learned 41 | t0.3n: greedy 40 learned 38 [38.9s; about 54 min left]
+[09:13:20] 16/100 planted n=100 seed=300: 2CCEDVS 138 start 138 | steps: greedy 93 learned 93 | t0.3n: greedy 92 learned 93 [74.4s; about 56 min left]
+[09:13:32] 17/100 lfr n=20 seed=300: 2CCEDVS 13 start 13 | steps: greedy 9 learned 9 | t0.3n: greedy 8 learned 8 [12.1s; about 53 min left]
+[09:13:56] 18/100 lfr n=40 seed=300: 2CCEDVS 23 start 23 | steps: greedy 20 learned 20 | t0.3n: greedy 20 learned 20 [24.6s; about 52 min left]
+[09:14:33] 19/100 lfr n=60 seed=300: 2CCEDVS 31 start 29 | steps: greedy 28 learned 28 | t0.3n: greedy 26 learned 26 [36.8s; about 51 min left]
+[09:15:35] 20/100 lfr n=100 seed=300: 2CCEDVS 53 start 53 | steps: greedy 47 learned 47 | t0.3n: greedy 47 learned 47 [61.6s; about 52 min left]
+[09:15:47] 21/100 er n=20 seed=301: 2CCEDVS 20 start 19 | steps: greedy 14 learned 14 | t0.3n: greedy 14 learned 14 [12.1s; about 50 min left]
+[09:16:12] 22/100 er n=40 seed=301: 2CCEDVS 73 start 73 | steps: greedy 51 learned 49 | t0.3n: greedy 47 learned 45 [25.3s; about 48 min left]
+[09:16:56] 23/100 er n=60 seed=301: 2CCEDVS 157 start 156 | steps: greedy 126 learned 123 | t0.3n: greedy 113 learned 112 [43.7s; about 48 min left]
+[09:18:45] 24/100 er n=100 seed=301: 2CCEDVS 324 start 324 | steps: greedy 303 learned 300 | t0.3n: greedy 294 learned 317 [109.0s; about 51 min left]
+[09:18:57] 25/100 ba n=20 seed=301: 2CCEDVS 24 start 24 | steps: greedy 14 learned 14 | t0.3n: greedy 12 learned 13 [12.2s; about 49 min left]
+[09:19:22] 26/100 ba n=40 seed=301: 2CCEDVS 64 start 63 | steps: greedy 42 learned 41 | t0.3n: greedy 38 learned 35 [25.3s; about 48 min left]
+[09:20:03] 27/100 ba n=60 seed=301: 2CCEDVS 119 start 119 | steps: greedy 83 learned 83 | t0.3n: greedy 81 learned 80 [40.9s; about 47 min left]
+[09:21:31] 28/100 ba n=100 seed=301: 2CCEDVS 224 start 224 | steps: greedy 177 learned 210 | t0.3n: greedy 162 learned 215 [87.6s; about 49 min left]
+[09:21:43] 29/100 ws n=20 seed=301: 2CCEDVS 21 start 20 | steps: greedy 19 learned 19 | t0.3n: greedy 15 learned 15 [12.2s; about 47 min left]
+[09:22:08] 30/100 ws n=40 seed=301: 2CCEDVS 52 start 51 | steps: greedy 38 learned 38 | t0.3n: greedy 38 learned 38 [24.9s; about 46 min left]
+[09:22:47] 31/100 ws n=60 seed=301: 2CCEDVS 102 start 101 | steps: greedy 71 learned 69 | t0.3n: greedy 67 learned 67 [38.5s; about 45 min left]
+[09:23:50] 32/100 ws n=100 seed=301: 2CCEDVS 155 start 153 | steps: greedy 109 learned 109 | t0.3n: greedy 109 learned 109 [63.9s; about 45 min left]
+[09:24:03] 33/100 planted n=20 seed=301: 2CCEDVS 1 start 1 | steps: greedy 1 learned 1 | t0.3n: greedy 1 learned 1 [12.1s; about 44 min left]
+[09:24:27] 34/100 planted n=40 seed=301: 2CCEDVS 17 start 15 | steps: greedy 15 learned 15 | t0.3n: greedy 15 learned 15 [24.7s; about 42 min left]
+[09:25:05] 35/100 planted n=60 seed=301: 2CCEDVS 27 start 27 | steps: greedy 27 learned 27 | t0.3n: greedy 27 learned 27 [38.0s; about 42 min left]
+[09:26:14] 36/100 planted n=100 seed=301: 2CCEDVS 106 start 106 | steps: greedy 88 learned 85 | t0.3n: greedy 87 learned 70 [68.8s; about 42 min left]
+[09:26:26] 37/100 lfr n=20 seed=301: 2CCEDVS 9 start 8 | steps: greedy 8 learned 8 | t0.3n: greedy 8 learned 8 [12.1s; about 41 min left]
+[09:26:51] 38/100 lfr n=40 seed=301: 2CCEDVS 18 start 18 | steps: greedy 18 learned 18 | t0.3n: greedy 16 learned 16 [24.6s; about 40 min left]
+[09:27:28] 39/100 lfr n=60 seed=301: 2CCEDVS 31 start 30 | steps: greedy 27 learned 27 | t0.3n: greedy 27 learned 27 [36.8s; about 39 min left]
+[09:28:29] 40/100 lfr n=100 seed=301: 2CCEDVS 54 start 54 | steps: greedy 47 learned 45 | t0.3n: greedy 46 learned 44 [61.7s; about 39 min left]
+[09:28:41] 41/100 er n=20 seed=302: 2CCEDVS 12 start 12 | steps: greedy 11 learned 11 | t0.3n: greedy 11 learned 11 [12.1s; about 38 min left]
+[09:29:07] 42/100 er n=40 seed=302: 2CCEDVS 88 start 88 | steps: greedy 62 learned 57 | t0.3n: greedy 57 learned 58 [25.7s; about 37 min left]
+[09:29:51] 43/100 er n=60 seed=302: 2CCEDVS 163 start 163 | steps: greedy 134 learned 122 | t0.3n: greedy 108 learned 112 [43.9s; about 36 min left]
+[09:31:32] 44/100 er n=100 seed=302: 2CCEDVS 324 start 324 | steps: greedy 293 learned 300 | t0.3n: greedy 278 learned 302 [101.0s; about 37 min left]
+[09:31:44] 45/100 ba n=20 seed=302: 2CCEDVS 13 start 12 | steps: greedy 12 learned 12 | t0.3n: greedy 12 learned 12 [12.2s; about 36 min left]
+[09:32:10] 46/100 ba n=40 seed=302: 2CCEDVS 70 start 70 | steps: greedy 48 learned 45 | t0.3n: greedy 39 learned 40 [25.6s; about 35 min left]
+[09:32:51] 47/100 ba n=60 seed=302: 2CCEDVS 115 start 115 | steps: greedy 79 learned 81 | t0.3n: greedy 69 learned 69 [41.1s; about 34 min left]
+[09:34:21] 48/100 ba n=100 seed=302: 2CCEDVS 225 start 225 | steps: greedy 173 learned 210 | t0.3n: greedy 146 learned 214 [89.7s; about 34 min left]
+[09:34:33] 49/100 ws n=20 seed=302: 2CCEDVS 23 start 23 | steps: greedy 16 learned 16 | t0.3n: greedy 16 learned 16 [12.2s; about 33 min left]
+[09:34:57] 50/100 ws n=40 seed=302: 2CCEDVS 47 start 46 | steps: greedy 31 learned 35 | t0.3n: greedy 31 learned 31 [24.5s; about 32 min left]
+[09:35:35] 51/100 ws n=60 seed=302: 2CCEDVS 73 start 73 | steps: greedy 59 learned 59 | t0.3n: greedy 58 learned 59 [37.2s; about 32 min left]
+[09:36:38] 52/100 ws n=100 seed=302: 2CCEDVS 153 start 153 | steps: greedy 114 learned 108 | t0.3n: greedy 105 learned 105 [63.8s; about 31 min left]
+[09:36:51] 53/100 planted n=20 seed=302: 2CCEDVS 4 start 4 | steps: greedy 4 learned 4 | t0.3n: greedy 4 learned 4 [12.2s; about 30 min left]
+[09:37:15] 54/100 planted n=40 seed=302: 2CCEDVS 20 start 19 | steps: greedy 19 learned 17 | t0.3n: greedy 16 learned 16 [24.8s; about 30 min left]
+[09:37:54] 55/100 planted n=60 seed=302: 2CCEDVS 36 start 35 | steps: greedy 28 learned 28 | t0.3n: greedy 28 learned 24 [38.1s; about 29 min left]
+[09:39:04] 56/100 planted n=100 seed=302: 2CCEDVS 106 start 106 | steps: greedy 82 learned 82 | t0.3n: greedy 82 learned 81 [70.5s; about 29 min left]
+[09:39:16] 57/100 lfr n=20 seed=302: 2CCEDVS 8 start 8 | steps: greedy 8 learned 8 | t0.3n: greedy 8 learned 8 [12.1s; about 28 min left]
+[09:39:41] 58/100 lfr n=40 seed=302: 2CCEDVS 17 start 16 | steps: greedy 16 learned 16 | t0.3n: greedy 16 learned 16 [24.6s; about 27 min left]
+[09:40:17] 59/100 lfr n=60 seed=302: 2CCEDVS 33 start 33 | steps: greedy 27 learned 27 | t0.3n: greedy 27 learned 27 [36.8s; about 26 min left]
+[09:41:20] 60/100 lfr n=100 seed=302: 2CCEDVS 50 start 50 | steps: greedy 43 learned 42 | t0.3n: greedy 40 learned 40 [62.1s; about 26 min left]
+[09:41:32] 61/100 er n=20 seed=303: 2CCEDVS 18 start 18 | steps: greedy 17 learned 17 | t0.3n: greedy 13 learned 13 [12.1s; about 25 min left]
+[09:41:57] 62/100 er n=40 seed=303: 2CCEDVS 75 start 75 | steps: greedy 56 learned 52 | t0.3n: greedy 53 learned 53 [25.3s; about 24 min left]
+[09:42:43] 63/100 er n=60 seed=303: 2CCEDVS 164 start 163 | steps: greedy 145 learned 126 | t0.3n: greedy 128 learned 116 [45.5s; about 24 min left]
+[09:44:36] 64/100 er n=100 seed=303: 2CCEDVS 346 start 345 | steps: greedy 316 learned 326 | t0.3n: greedy 314 learned 338 [113.9s; about 24 min left]
+[09:44:49] 65/100 ba n=20 seed=303: 2CCEDVS 17 start 17 | steps: greedy 11 learned 11 | t0.3n: greedy 11 learned 11 [12.2s; about 23 min left]
+[09:45:14] 66/100 ba n=40 seed=303: 2CCEDVS 63 start 63 | steps: greedy 38 learned 42 | t0.3n: greedy 35 learned 34 [25.4s; about 22 min left]
+[09:45:54] 67/100 ba n=60 seed=303: 2CCEDVS 97 start 97 | steps: greedy 67 learned 68 | t0.3n: greedy 66 learned 66 [40.3s; about 21 min left]
+[09:47:19] 68/100 ba n=100 seed=303: 2CCEDVS 222 start 221 | steps: greedy 169 learned 183 | t0.3n: greedy 147 learned 181 [84.7s; about 21 min left]
+[09:47:31] 69/100 ws n=20 seed=303: 2CCEDVS 26 start 25 | steps: greedy 16 learned 16 | t0.3n: greedy 16 learned 12 [12.2s; about 20 min left]
+[09:47:56] 70/100 ws n=40 seed=303: 2CCEDVS 53 start 53 | steps: greedy 38 learned 35 | t0.3n: greedy 34 learned 34 [24.6s; about 19 min left]
+[09:48:33] 71/100 ws n=60 seed=303: 2CCEDVS 87 start 86 | steps: greedy 59 learned 59 | t0.3n: greedy 59 learned 59 [37.3s; about 19 min left]
+[09:49:36] 72/100 ws n=100 seed=303: 2CCEDVS 150 start 148 | steps: greedy 115 learned 110 | t0.3n: greedy 101 learned 101 [63.3s; about 18 min left]
+[09:49:49] 73/100 planted n=20 seed=303: 2CCEDVS 1 start 1 | steps: greedy 1 learned 1 | t0.3n: greedy 1 learned 1 [12.1s; about 17 min left]
+[09:50:13] 74/100 planted n=40 seed=303: 2CCEDVS 10 start 10 | steps: greedy 10 learned 10 | t0.3n: greedy 10 learned 10 [24.7s; about 17 min left]
+[09:50:51] 75/100 planted n=60 seed=303: 2CCEDVS 37 start 36 | steps: greedy 30 learned 30 | t0.3n: greedy 30 learned 30 [37.6s; about 16 min left]
+[09:52:01] 76/100 planted n=100 seed=303: 2CCEDVS 103 start 103 | steps: greedy 82 learned 83 | t0.3n: greedy 81 learned 80 [69.8s; about 16 min left]
+[09:52:13] 77/100 lfr n=20 seed=303: 2CCEDVS 9 start 9 | steps: greedy 9 learned 9 | t0.3n: greedy 9 learned 9 [12.2s; about 15 min left]
+[09:52:38] 78/100 lfr n=40 seed=303: 2CCEDVS 26 start 26 | steps: greedy 23 learned 23 | t0.3n: greedy 22 learned 22 [24.7s; about 14 min left]
+[09:53:14] 79/100 lfr n=60 seed=303: 2CCEDVS 28 start 28 | steps: greedy 26 learned 26 | t0.3n: greedy 26 learned 26 [36.8s; about 13 min left]
+[09:54:16] 80/100 lfr n=100 seed=303: 2CCEDVS 42 start 42 | steps: greedy 38 learned 39 | t0.3n: greedy 38 learned 38 [61.7s; about 13 min left]
+[09:54:28] 81/100 er n=20 seed=304: 2CCEDVS 13 start 13 | steps: greedy 12 learned 12 | t0.3n: greedy 12 learned 12 [12.1s; about 12 min left]
+[09:54:53] 82/100 er n=40 seed=304: 2CCEDVS 73 start 73 | steps: greedy 55 learned 49 | t0.3n: greedy 49 learned 47 [25.1s; about 11 min left]
+[09:55:37] 83/100 er n=60 seed=304: 2CCEDVS 155 start 155 | steps: greedy 139 learned 125 | t0.3n: greedy 105 learned 103 [44.0s; about 11 min left]
+[09:57:12] 84/100 er n=100 seed=304: 2CCEDVS 298 start 298 | steps: greedy 270 learned 255 | t0.3n: greedy 259 learned 230 [94.3s; about 10 min left]
+[09:57:24] 85/100 ba n=20 seed=304: 2CCEDVS 8 start 8 | steps: greedy 8 learned 8 | t0.3n: greedy 8 learned 8 [12.2s; about 10 min left]
+[09:57:49] 86/100 ba n=40 seed=304: 2CCEDVS 54 start 54 | steps: greedy 30 learned 30 | t0.3n: greedy 28 learned 30 [25.3s; about 9 min left]
+[09:58:30] 87/100 ba n=60 seed=304: 2CCEDVS 120 start 120 | steps: greedy 75 learned 72 | t0.3n: greedy 68 learned 59 [41.4s; about 8 min left]
+[09:59:54] 88/100 ba n=100 seed=304: 2CCEDVS 219 start 219 | steps: greedy 152 learned 156 | t0.3n: greedy 134 learned 134 [83.9s; about 8 min left]
+[10:00:07] 89/100 ws n=20 seed=304: 2CCEDVS 22 start 22 | steps: greedy 14 learned 14 | t0.3n: greedy 14 learned 14 [12.2s; about 7 min left]
+[10:00:31] 90/100 ws n=40 seed=304: 2CCEDVS 52 start 52 | steps: greedy 43 learned 43 | t0.3n: greedy 43 learned 43 [24.9s; about 6 min left]
+[10:01:09] 91/100 ws n=60 seed=304: 2CCEDVS 103 start 103 | steps: greedy 73 learned 70 | t0.3n: greedy 67 learned 67 [37.8s; about 6 min left]
+[10:02:14] 92/100 ws n=100 seed=304: 2CCEDVS 170 start 169 | steps: greedy 115 learned 116 | t0.3n: greedy 114 learned 112 [65.0s; about 5 min left]
+[10:02:26] 93/100 planted n=20 seed=304: 2CCEDVS 2 start 2 | steps: greedy 2 learned 2 | t0.3n: greedy 2 learned 2 [12.1s; about 5 min left]
+[10:02:51] 94/100 planted n=40 seed=304: 2CCEDVS 17 start 17 | steps: greedy 14 learned 14 | t0.3n: greedy 12 learned 12 [24.8s; about 4 min left]
+[10:03:29] 95/100 planted n=60 seed=304: 2CCEDVS 31 start 29 | steps: greedy 25 learned 25 | t0.3n: greedy 25 learned 25 [37.6s; about 3 min left]
+[10:04:38] 96/100 planted n=100 seed=304: 2CCEDVS 135 start 133 | steps: greedy 89 learned 89 | t0.3n: greedy 89 learned 87 [69.0s; about 3 min left]
+[10:04:50] 97/100 lfr n=20 seed=304: 2CCEDVS 12 start 12 | steps: greedy 10 learned 12 | t0.3n: greedy 10 learned 10 [12.2s; about 2 min left]
+[10:05:14] 98/100 lfr n=40 seed=304: 2CCEDVS 26 start 26 | steps: greedy 24 learned 21 | t0.3n: greedy 21 learned 21 [24.4s; about 1 min left]
+[10:05:51] 99/100 lfr n=60 seed=304: 2CCEDVS 24 start 23 | steps: greedy 22 learned 22 | t0.3n: greedy 22 learned 22 [36.8s; about 1 min left]
+[10:06:53] 100/100 lfr n=100 seed=304: 2CCEDVS 53 start 52 | steps: greedy 50 learned 49 | t0.3n: greedy 46 learned 46 [61.9s; about 0 min left]
+
+% above the best answer on that graph (mean; lower is better); twoclub = 2CCEDVS
+graphs                       #       twoclub         start     greedy_h1    learned_h1  greedy_t0.3n learned_t0.3n
+ALL                        100         36.57         35.28          7.90          7.26          1.83          1.79
+n=20-40 (training sizes)    50         36.17         34.58          7.48          6.66          1.31          0.83
+n=60-100 (bigger)           50         36.96         35.98          8.31          7.86          2.35          2.74
+er                          20         33.82         33.27         12.11          7.78          2.20          1.77
+ba                          20         62.72         62.05         11.76         14.43          2.25          7.02
+ws                          20         48.57         47.08          7.37          6.54          1.95          0.09
+planted                     20         21.22         19.35          4.51          3.86          2.55          0.05
+lfr                         20         16.50         14.66          3.73          3.68          0.23          0.00
+er n=20                      5         19.75         18.32          6.15          6.15          0.00          0.00
+er n=40                      5         53.60         53.23         11.59          2.63          2.12          0.74
+er n=60                      5         46.99         46.64         25.38         17.22          4.01          0.74
+er n=100                     5         14.94         14.88          5.30          5.13          2.65          5.61
+ba n=20                      5         52.58         50.91          7.33          7.33          0.00          5.67
+ba n=40                      5         81.43         80.86         15.47         15.20          4.35          1.94
+ba n=60                      5         65.51         65.21         11.73         11.01          4.48          0.00
+ba n=100                     5         51.37         51.23         12.52         24.16          0.16         20.48
+ws n=20                      5         59.20         56.20         15.08         16.62          6.67          0.00
+ws n=40                      5         43.55         42.38          3.35          4.17          0.00          0.00
+ws n=60                      5         43.97         43.34          4.49          2.13          0.00          0.34
+ws n=100                     5         47.55         46.41          6.58          3.26          1.13          0.00
+planted n=20                 5          0.00          0.00          0.00          0.00          0.00          0.00
+planted n=40                 5         17.43         13.51          7.08          4.58          0.00          0.00
+planted n=60                 5         24.20         21.10          4.39          4.91          4.39          0.00
+planted n=100                5         43.24         42.78          6.57          5.96          5.81          0.22
+lfr n=20                     5         19.00         16.50          2.50          6.50          0.00          0.00
+lfr n=40                     5         15.15         13.90          6.27          3.41          0.00          0.00
+lfr n=60                     5         14.61         11.42          1.54          1.54          0.00          0.00
+lfr n=100                    5         17.25         16.81          4.60          3.29          0.91          0.00
+
+Head-to-head: wins/ties/losses for the first (lower k wins), Wilcoxon p
+graphs                              learned_h1 vs greedy_h1            learned_h1 vs twoclub    learned_t0.3n vs greedy_t0.3n             greedy_h1 vs twoclub
+ALL                                         29/53/18 p=0.11                87/13/0 p=5.4e-16                  24/61/15 p=0.42                88/12/0 p=3.7e-16
+n=20-40 (training sizes)                    11/35/4 p=0.077                38/12/0 p=7.5e-08                    6/39/5 p=0.26                  39/11/0 p=5e-08
+n=60-100 (bigger)                            18/18/14 p=0.4                 49/1/0 p=1.1e-09                  18/22/10 p=0.79                 49/1/0 p=1.1e-09
+er                                           11/5/4 p=0.069                 19/1/0 p=0.00013                     7/7/6 p=0.83                 19/1/0 p=0.00013
+ba                                             5/8/7 p=0.17                 19/1/0 p=0.00013                     7/6/7 p=0.73                 19/1/0 p=0.00013
+ws                                           7/10/3 p=0.074                 20/0/0 p=8.8e-05                    3/16/1 p=0.14                 20/0/0 p=8.8e-05
+planted                                       2/16/2 p=0.46                  13/7/0 p=0.0015                   6/13/1 p=0.041                  13/7/0 p=0.0015
+lfr                                            4/14/2 p=0.4                 16/4/0 p=0.00042                    1/19/0 p=0.32                 17/3/0 p=0.00028
+er n=20                                           0/5/0 p=1                     4/1/0 p=0.12                        0/5/0 p=1                     4/1/0 p=0.12
+er n=40                                       5/0/0 p=0.062                    5/0/0 p=0.062                      2/2/1 p=0.5                    5/0/0 p=0.062
+er n=60                                        4/0/1 p=0.19                    5/0/0 p=0.062                     4/0/1 p=0.31                    5/0/0 p=0.062
+er n=100                                       2/0/3 p=0.88                    5/0/0 p=0.062                     1/0/4 p=0.56                    5/0/0 p=0.062
+ba n=20                                           0/5/0 p=1                     4/1/0 p=0.12                      0/3/2 p=0.5                     4/1/0 p=0.12
+ba n=40                                        3/1/1 p=0.75                    5/0/0 p=0.062                      3/0/2 p=0.5                    5/0/0 p=0.062
+ba n=60                                        2/1/2 p=0.75                    5/0/0 p=0.062                     3/2/0 p=0.25                    5/0/0 p=0.062
+ba n=100                                       0/1/4 p=0.12                    5/0/0 p=0.062                     1/1/3 p=0.25                    5/0/0 p=0.062
+ws n=20                                           0/4/1 p=1                    5/0/0 p=0.062                        1/4/0 p=1                    5/0/0 p=0.062
+ws n=40                                           1/3/1 p=1                    5/0/0 p=0.062                        0/5/0 p=1                    5/0/0 p=0.062
+ws n=60                                        3/2/0 p=0.25                    5/0/0 p=0.062                        0/4/1 p=1                    5/0/0 p=0.062
+ws n=100                                       3/1/1 p=0.25                    5/0/0 p=0.062                      2/3/0 p=0.5                    5/0/0 p=0.062
+planted n=20                                      0/5/0 p=1                        0/5/0 p=1                        0/5/0 p=1                        0/5/0 p=1
+planted n=40                                      1/4/0 p=1                     4/1/0 p=0.12                        0/5/0 p=1                     4/1/0 p=0.12
+planted n=60                                      0/4/1 p=1                     4/1/0 p=0.12                      2/3/0 p=0.5                     4/1/0 p=0.12
+planted n=100                                     1/3/1 p=1                    5/0/0 p=0.062                     4/0/1 p=0.25                    5/0/0 p=0.062
+lfr n=20                                          0/4/1 p=1                      2/3/0 p=0.5                        0/5/0 p=1                     3/2/0 p=0.25
+lfr n=40                                          1/4/0 p=1                     4/1/0 p=0.12                        0/5/0 p=1                     4/1/0 p=0.12
+lfr n=60                                          0/5/0 p=1                    5/0/0 p=0.062                        0/5/0 p=1                    5/0/0 p=0.062
+lfr n=100                                       3/1/1 p=0.5                    5/0/0 p=0.062                        1/4/0 p=1                    5/0/0 p=0.062
+Games at t0.3n: greedy 50.8, learned 36.6
+summary written to results/twoclub_m1_s1_summary.csv

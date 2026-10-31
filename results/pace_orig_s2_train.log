@@ -1,0 +1,22 @@
+[23:18:12] device: cuda (NVIDIA RTX A4500)
+[23:18:12] run pace_orig_s2, seed 2, config configs/rl_pace_orig.json
+[23:18:12] validation set: 43 graphs (3 held-out PACE); greedy and random baselines...
+[23:18:33] baseline: random is -23.85% vs greedy (negative = worse)
+[23:18:34] game version: vertex (agent picks vertex)
+[23:18:34] training for 1200000 game steps (check every 80000), 16 games in parallel
+[23:27:27]    8.5 min |     80000 steps | eps 0.27 | loss 0.0033 | learned vs greedy: -0.51% (wins 11, ties 13, losses 19) | PACE val -0.03% (1/1/1) [check took 20s]
+[23:36:29]   17.6 min |    160000 steps | eps 0.23 | loss 0.0021 | learned vs greedy: -0.70% (wins 11, ties 16, losses 16) | PACE val -0.03% (1/1/1) [check took 19s]
+[23:45:22]   26.5 min |    240000 steps | eps 0.20 | loss 0.0020 | learned vs greedy: -1.51% (wins 7, ties 15, losses 21) | PACE val +0.00% (0/3/0) [check took 19s]
+[23:54:24]   35.5 min |    320000 steps | eps 0.17 | loss 0.0019 | learned vs greedy: -0.33% (wins 12, ties 17, losses 14) | PACE val +0.00% (0/3/0) [check took 20s]
+[00:03:30]   44.6 min |    400000 steps | eps 0.13 | loss 0.0016 | learned vs greedy: -0.15% (wins 12, ties 15, losses 16) | PACE val +0.20% (1/1/1) [check took 19s]
+[00:12:21]   53.4 min |    480000 steps | eps 0.10 | loss 0.0016 | learned vs greedy: -0.84% (wins 5, ties 18, losses 20) | PACE val -0.91% (0/2/1) [check took 19s]
+[00:21:11]   62.3 min |    560000 steps | eps 0.07 | loss 0.0014 | learned vs greedy: -0.49% (wins 7, ties 18, losses 18) | PACE val -0.03% (1/1/1) [check took 20s]
+[00:29:52]   71.0 min |    640000 steps | eps 0.05 | loss 0.0014 | learned vs greedy: -0.61% (wins 7, ties 20, losses 16) | PACE val -0.68% (0/2/1) [check took 19s]
+[00:38:53]   80.0 min |    720000 steps | eps 0.05 | loss 0.0013 | learned vs greedy: -0.18% (wins 12, ties 17, losses 14) | PACE val -0.68% (0/2/1) [check took 21s]
+[00:48:10]   89.3 min |    800000 steps | eps 0.05 | loss 0.0016 | learned vs greedy: +0.16% (wins 11, ties 18, losses 14) | PACE val -0.45% (0/2/1) [check took 20s]
+[00:57:34]   98.6 min |    880000 steps | eps 0.05 | loss 0.0011 | learned vs greedy: +0.22% (wins 12, ties 21, losses 10) | PACE val -0.91% (0/2/1) [check took 21s]
+[01:07:07]  108.2 min |    960000 steps | eps 0.05 | loss 0.0014 | learned vs greedy: -0.46% (wins 10, ties 18, losses 15) | PACE val +0.23% (1/2/0) [check took 20s]
+[01:16:43]  117.8 min |   1040000 steps | eps 0.05 | loss 0.0014 | learned vs greedy: +0.33% (wins 14, ties 19, losses 10) | PACE val +0.65% (2/1/0) [check took 21s]
+[01:26:09]  127.2 min |   1120000 steps | eps 0.05 | loss 0.0010 | learned vs greedy: -0.57% (wins 11, ties 14, losses 18) | PACE val -0.45% (0/2/1) [check took 20s]
+[01:35:43]  136.8 min |   1200000 steps | eps 0.05 | loss 0.0011 | learned vs greedy: -0.57% (wins 10, ties 16, losses 17) | PACE val +0.43% (1/2/0) [check took 21s]
+[01:35:43] done: 1200000 steps in 137.1 min; best validation +0.33% vs greedy; 10 snapshots in /home/omarkadd/rl-vertex-splitting/checkpoints/pace_orig_s2

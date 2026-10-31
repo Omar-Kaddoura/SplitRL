@@ -1,0 +1,25 @@
+[03:27:55] device: cuda (NVIDIA RTX A4500)
+[03:27:55] run splitonly_m1_s2, seed 2, config configs/rl_splitonly.json, problem splitonly
+[03:27:55] validation set: 40 graphs (0 held-out PACE); greedy and random baselines...
+[03:28:22] baseline: random is -0.57% vs greedy (negative = worse)
+[03:28:23] game version: vertex (agent picks vertex)
+[03:28:24] training for 3301120 game steps (check every 183395), 16 games in parallel
+[03:46:29]   17.8 min |    183408 steps | eps 0.27 | loss 0.0000 | learned vs greedy: -0.16% (wins 5, ties 29, losses 6) [check took 19s]
+[04:04:59]   36.3 min |    366800 steps | eps 0.24 | loss 0.0000 | learned vs greedy: +0.06% (wins 4, ties 32, losses 4) [check took 20s]
+[04:23:40]   54.9 min |    550192 steps | eps 0.22 | loss 0.0000 | learned vs greedy: +0.05% (wins 5, ties 32, losses 3) [check took 20s]
+[04:42:23]   73.7 min |    733584 steps | eps 0.19 | loss 0.0000 | learned vs greedy: -0.03% (wins 4, ties 32, losses 4) [check took 20s]
+[05:01:00]   92.3 min |    916976 steps | eps 0.16 | loss 0.0000 | learned vs greedy: +0.19% (wins 7, ties 31, losses 2) [check took 20s]
+[05:19:32]  110.8 min |   1100384 steps | eps 0.13 | loss 0.0000 | learned vs greedy: +0.01% (wins 4, ties 33, losses 3) [check took 20s]
+[05:37:46]  129.1 min |   1283776 steps | eps 0.11 | loss 0.0000 | learned vs greedy: +0.24% (wins 5, ties 33, losses 2) [check took 19s]
+[05:56:21]  147.6 min |   1467168 steps | eps 0.08 | loss 0.0000 | learned vs greedy: +0.03% (wins 5, ties 32, losses 3) [check took 19s]
+[06:15:19]  166.6 min |   1650560 steps | eps 0.05 | loss 0.0000 | learned vs greedy: +0.04% (wins 5, ties 32, losses 3) [check took 19s]
+[06:34:06]  185.4 min |   1833952 steps | eps 0.05 | loss 0.0000 | learned vs greedy: -0.12% (wins 5, ties 30, losses 5) [check took 20s]
+[06:52:55]  204.2 min |   2017360 steps | eps 0.05 | loss 0.0000 | learned vs greedy: +0.27% (wins 7, ties 31, losses 2) [check took 19s]
+[07:11:30]  222.8 min |   2200752 steps | eps 0.05 | loss 0.0000 | learned vs greedy: +0.15% (wins 7, ties 30, losses 3) [check took 19s]
+[07:30:18]  241.6 min |   2384144 steps | eps 0.05 | loss 0.0000 | learned vs greedy: +0.24% (wins 8, ties 30, losses 2) [check took 20s]
+[07:48:52]  260.2 min |   2567536 steps | eps 0.05 | loss 0.0000 | learned vs greedy: +0.23% (wins 6, ties 32, losses 2) [check took 19s]
+[08:07:29]  278.8 min |   2750928 steps | eps 0.05 | loss 0.0000 | learned vs greedy: +0.12% (wins 6, ties 32, losses 2) [check took 19s]
+[08:26:02]  297.3 min |   2934320 steps | eps 0.05 | loss 0.0000 | learned vs greedy: +0.07% (wins 6, ties 30, losses 4) [check took 19s]
+[08:44:29]  315.8 min |   3117728 steps | eps 0.05 | loss 0.0000 | learned vs greedy: +0.06% (wins 5, ties 33, losses 2) [check took 19s]
+[09:02:30]  333.8 min |   3301120 steps | eps 0.05 | loss 0.0000 | learned vs greedy: +0.09% (wins 5, ties 32, losses 3) [check took 20s]
+[09:02:30] done: 3301120 steps in 334.1 min; best validation +0.27% vs greedy; 10 snapshots in /home/omarkadd/rl-vertex-splitting/checkpoints/splitonly_m1_s2

@@ -1,43 +1,23 @@
-# RL for Cluster Editing with Vertex Splitting (CEVS)
+# RL for Vertex Splitting
 
-Research code: does a reinforcement-learning policy improve vertex-splitting
-heuristics for CEVS? Plan and problem definition: `CLAUDE.md`.
-Every interpretation choice: `DECISIONS.md`.
+This repository contains two deliberately separate research projects.
 
-## Setup
-
-```bash
-python3 -m pip install -r requirements.txt
-bash scripts/build_lfr.sh        # fetch + build the overlapping LFR generator (needs git, g++, make)
-```
-
-## Tests
-
-```bash
-python3 -m tests.test_ghcevs
-python3 -m tests.test_generators
-python3 -m tests.test_exact
-```
-
-## Layout
-
-| Path | What |
+| Directory | Purpose |
 |---|---|
-| `src/core.py` | graph utilities, op replay, legality check |
-| `src/heuristics/ghcevs.py` | GHCEVS baseline (Abu-Khzam et al. 2021) |
-| `src/generators/` | planted overlapping clusters, ER / BA / WS, LFR |
-| `src/exact/` | exact CEVS: cluster-cover ILP (main), slot ILP, brute force |
-| `configs/` | generator presets |
-| `experiments/` | experiment scripts; results go to `results/*.csv` |
-| `src/cluster_vertex_splitting.py` | planning-phase code (split-only variant) |
+| `ghcevs_improvement/` | Archived, complete implementation of the GHCEVS-initialized RL-guided local-search approach, including experiments and results. |
+| `direct_conflict_rl/` | New approach in which RL starts from the original graph and directly chooses add, delete, or split operations. |
 
-## Experiments
+The two projects must not share experiment outputs or checkpoints. Run commands
+from the directory of the intended project.
+
+## Existing project
 
 ```bash
-python3 -m experiments.generator_summary      # graph stats + GHCEVS
-python3 -m experiments.validate_exact         # exact solvers vs brute force (tiny graphs)
-python3 -m experiments.exact_scaling 20 40 60 # exact vs GHCEVS
+cd ghcevs_improvement
+python3 -m tests.test_env
 ```
 
-Long experiments run at low CPU priority with few workers and append results
-row by row, so they can be stopped and resumed.
+## New project
+
+The new project is currently at the methodology and implementation-skeleton
+stage. See `direct_conflict_rl/METHODOLOGY.md` before adding code.

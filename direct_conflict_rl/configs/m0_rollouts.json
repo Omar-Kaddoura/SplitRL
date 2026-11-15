@@ -1,0 +1,21 @@
+{
+  "_comment": "Checkpoint M0 part 2 (experiments/m0_rollouts.py): the game without learning. budget_factor = N8 (budget = that many times the number of edges). free_budget_factor switches the budget rule off in practice, to see whether random play ends by itself.",
+  "budget_factor": 1.0,
+  "free_budget_factor": 5.0,
+  "free_runs": 2,
+  "graphs_per_cell": 5,
+  "random_runs": 5,
+  "greedy_runs": 5,
+  "exact_max_n": 20,
+  "exact_seconds": 60,
+  "groups": [
+    {"family": "er", "sizes": [10, 20, 40], "params": {"tag": "p20", "p": 0.2}},
+    {"family": "er", "sizes": [10, 20, 40], "params": {"tag": "p50", "p": 0.5}},
+    {"family": "planted", "sizes": [20, 40],
+     "params": {"tag": "noisy", "smin": 4, "smax": 8, "overlap": 0.2, "om": 2, "p_del": 0.1, "p_add": 0.05}},
+    {"family": "planted", "sizes": [20, 40],
+     "params": {"tag": "clean", "smin": 4, "smax": 8, "overlap": 0.2, "om": 2, "p_del": 0.0, "p_add": 0.0}},
+    {"family": "ba", "sizes": [20, 40], "params": {"tag": "m3", "m": 3}},
+    {"family": "ws", "sizes": [20, 40], "params": {"tag": "k4", "k": 4, "p": 0.1}}
+  ]
+}

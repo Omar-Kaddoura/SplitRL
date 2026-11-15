@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Licensed papers (IEEE, institution licence) - keep local only
+papers/*.pdf
+
+# Third-party code: fetched and built by scripts/build_lfr.sh
+third_party/
+
+# Large or temporary outputs
+results/*.log
+results/big/
+checkpoints/
+runs/
+*.pt
+
+# Downloaded datasets (fetched by scripts/get_*.sh)
+data/
+
+# Local Claude Code files (council notes, etc.)
+.claude/
+
+# graphify knowledge graph (local only)
+graphify-out/
+.graphify*

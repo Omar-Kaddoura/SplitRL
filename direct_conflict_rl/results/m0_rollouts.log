@@ -1,0 +1,77 @@
+[00:48:30] 1/70 er_p20_n10_s0: m=3 opt=1 ghcevs=2 greedy=1 (best 1) random=1.8 trunc=0/5 free_max_steps=2 0.133 ms/step
+[00:48:30] 2/70 er_p20_n10_s1: m=10 opt=4 ghcevs=4 greedy=4 (best 4) random=16.6 trunc=4/5 free_max_steps=29 0.149 ms/step
+[00:48:30] 3/70 er_p20_n10_s2: m=8 opt=4 ghcevs=4 greedy=4 (best 4) random=10.8 trunc=2/5 free_max_steps=15 0.138 ms/step
+[00:48:30] 4/70 er_p20_n10_s3: m=7 opt=3 ghcevs=4 greedy=3 (best 3) random=6.6 trunc=1/5 free_max_steps=11 0.122 ms/step
+[00:48:30] 5/70 er_p20_n10_s4: m=10 opt=5 ghcevs=7 greedy=5 (best 5) random=16.4 trunc=4/5 free_max_steps=18 0.133 ms/step
+[00:48:30] 6/70 er_p20_n20_s0: m=32 opt=19 ghcevs=23 greedy=21 (best 19) random=61 trunc=5/5 free_max_steps=76 0.214 ms/step
+[00:48:30] 7/70 er_p20_n20_s1: m=38 opt=25 ghcevs=31 greedy=26 (best 26) random=72.4 trunc=5/5 free_max_steps=85 0.23 ms/step
+[00:48:30] 8/70 er_p20_n20_s2: m=40 opt=25 ghcevs=27 greedy=25 (best 25) random=75.2 trunc=5/5 free_max_steps=134 0.224 ms/step
+[00:48:31] 9/70 er_p20_n20_s3: m=33 opt=22 ghcevs=28 greedy=22 (best 22) random=64.6 trunc=5/5 free_max_steps=77 0.208 ms/step
+[00:48:31] 10/70 er_p20_n20_s4: m=43 opt=27 ghcevs=34 greedy=30 (best 27) random=80.8 trunc=5/5 free_max_steps=101 0.238 ms/step
+[00:48:46] 11/70 er_p20_n40_s0: m=162 opt= ghcevs=153 greedy=127 (best 121) random=319.2 trunc=5/5 free_max_steps=810 0.816 ms/step
+[00:48:57] 12/70 er_p20_n40_s1: m=149 opt= ghcevs=142 greedy=118 (best 116) random=294.6 trunc=5/5 free_max_steps=745 0.714 ms/step
+[00:49:08] 13/70 er_p20_n40_s2: m=150 opt= ghcevs=138 greedy=115 (best 112) random=298 trunc=5/5 free_max_steps=750 0.81 ms/step
+[00:49:22] 14/70 er_p20_n40_s3: m=161 opt= ghcevs=154 greedy=128 (best 122) random=317.2 trunc=5/5 free_max_steps=805 0.719 ms/step
+[00:49:37] 15/70 er_p20_n40_s4: m=168 opt= ghcevs=159 greedy=130 (best 127) random=332.2 trunc=5/5 free_max_steps=840 0.739 ms/step
+[00:49:37] 16/70 er_p50_n10_s0: m=19 opt=9 ghcevs=15 greedy=9 (best 9) random=37.4 trunc=5/5 free_max_steps=42 0.151 ms/step
+[00:49:37] 17/70 er_p50_n10_s1: m=28 opt=12 ghcevs=18 greedy=14 (best 14) random=57.2 trunc=5/5 free_max_steps=75 0.147 ms/step
+[00:49:37] 18/70 er_p50_n10_s2: m=19 opt=7 ghcevs=9 greedy=7 (best 7) random=34.4 trunc=5/5 free_max_steps=58 0.15 ms/step
+[00:49:37] 19/70 er_p50_n10_s3: m=20 opt=10 ghcevs=15 greedy=11 (best 11) random=38.2 trunc=5/5 free_max_steps=53 0.163 ms/step
+[00:49:37] 20/70 er_p50_n10_s4: m=21 opt=7 ghcevs=7 greedy=7 (best 7) random=41.2 trunc=5/5 free_max_steps=72 0.14 ms/step
+[00:49:41] 21/70 er_p50_n20_s0: m=88 opt=45 ghcevs=82 greedy=47 (best 47) random=172 trunc=5/5 free_max_steps=440 0.294 ms/step
+[00:50:03] 22/70 er_p50_n20_s1: m=93 opt=48 ghcevs=81 greedy=57 (best 57) random=179.2 trunc=5/5 free_max_steps=464 0.282 ms/step
+[00:50:12] 23/70 er_p50_n20_s2: m=93 opt=48 ghcevs=81 greedy=54 (best 53) random=181.8 trunc=5/5 free_max_steps=465 0.291 ms/step
+[00:50:18] 24/70 er_p50_n20_s3: m=91 opt=50 ghcevs=88 greedy=61 (best 55) random=177.4 trunc=5/5 free_max_steps=455 0.299 ms/step
+[00:50:40] 25/70 er_p50_n20_s4: m=98 opt=52 ghcevs=85 greedy=75 (best 56) random=192.2 trunc=5/5 free_max_steps=375 0.263 ms/step
+[00:57:34] 26/70 er_p50_n40_s0: m=400 opt= ghcevs=409 greedy=327 (best 294) random=801.4 trunc=5/5 free_max_steps=2000 1.257 ms/step
+[01:03:00] 27/70 er_p50_n40_s1: m=378 opt= ghcevs=367 greedy=288 (best 270) random=757.8 trunc=5/5 free_max_steps=1890 1.173 ms/step
+[01:09:46] 28/70 er_p50_n40_s2: m=389 opt= ghcevs=389 greedy=300 (best 300) random=782.2 trunc=5/5 free_max_steps=1945 1.398 ms/step
+[01:16:55] 29/70 er_p50_n40_s3: m=394 opt= ghcevs=386 greedy=327 (best 273) random=791.8 trunc=5/5 free_max_steps=1970 1.295 ms/step
+[01:23:44] 30/70 er_p50_n40_s4: m=389 opt= ghcevs=389 greedy=457 (best 317) random=780.8 trunc=5/5 free_max_steps=1945 1.208 ms/step
+[01:23:45] 31/70 planted_noisy_n20_s0: m=66 opt=18 ghcevs=22 greedy=19 (best 19) random=130.8 trunc=5/5 free_max_steps=236 0.221 ms/step
+[01:23:46] 32/70 planted_noisy_n20_s1: m=76 opt=16 ghcevs=62 greedy=17 (best 17) random=148.2 trunc=5/5 free_max_steps=348 0.32 ms/step
+[01:23:48] 33/70 planted_noisy_n20_s2: m=83 opt=22 ghcevs=67 greedy=23 (best 23) random=160.4 trunc=5/5 free_max_steps=415 0.305 ms/step
+[01:23:50] 34/70 planted_noisy_n20_s3: m=83 opt=18 ghcevs=51 greedy=18 (best 18) random=160.8 trunc=5/5 free_max_steps=415 0.198 ms/step
+[01:23:51] 35/70 planted_noisy_n20_s4: m=59 opt=22 ghcevs=46 greedy=25 (best 25) random=111.2 trunc=5/5 free_max_steps=295 0.237 ms/step
+[01:24:16] 36/70 planted_noisy_n40_s0: m=195 opt= ghcevs=160 greedy=61 (best 59) random=387 trunc=5/5 free_max_steps=975 0.621 ms/step
+[01:24:30] 37/70 planted_noisy_n40_s1: m=163 opt= ghcevs=109 greedy=60 (best 60) random=324 trunc=5/5 free_max_steps=815 0.6 ms/step
+[01:24:51] 38/70 planted_noisy_n40_s2: m=185 opt= ghcevs=157 greedy=59 (best 59) random=368.4 trunc=5/5 free_max_steps=925 0.595 ms/step
+[01:25:16] 39/70 planted_noisy_n40_s3: m=193 opt= ghcevs=115 greedy=61 (best 60) random=380.6 trunc=5/5 free_max_steps=965 0.662 ms/step
+[01:25:38] 40/70 planted_noisy_n40_s4: m=190 opt= ghcevs=163 greedy=69 (best 69) random=379 trunc=5/5 free_max_steps=950 0.912 ms/step
+[01:25:38] 41/70 planted_clean_n20_s0: m=60 opt=6 ghcevs=7 greedy=6 (best 6) random=105.4 trunc=5/5 free_max_steps=125 0.16 ms/step
+[01:25:41] 42/70 planted_clean_n20_s1: m=83 opt=6 ghcevs=14 greedy=6 (best 6) random=159.2 trunc=5/5 free_max_steps=415 0.222 ms/step
+[01:25:45] 43/70 planted_clean_n20_s2: m=84 opt=5 ghcevs=21 greedy=5 (best 5) random=162 trunc=5/5 free_max_steps=420 0.186 ms/step
+[01:25:46] 44/70 planted_clean_n20_s3: m=87 opt=4 ghcevs=4 greedy=4 (best 4) random=140.2 trunc=5/5 free_max_steps=268 0.149 ms/step
+[01:25:46] 45/70 planted_clean_n20_s4: m=62 opt=5 ghcevs=14 greedy=5 (best 5) random=115.2 trunc=5/5 free_max_steps=226 0.164 ms/step
+[01:26:05] 46/70 planted_clean_n40_s0: m=179 opt= ghcevs=68 greedy=9 (best 9) random=342 trunc=5/5 free_max_steps=895 0.4 ms/step
+[01:26:14] 47/70 planted_clean_n40_s1: m=145 opt= ghcevs=18 greedy=9 (best 9) random=260.4 trunc=5/5 free_max_steps=725 0.284 ms/step
+[01:26:33] 48/70 planted_clean_n40_s2: m=178 opt= ghcevs=29 greedy=11 (best 11) random=350.2 trunc=5/5 free_max_steps=890 0.342 ms/step
+[01:26:50] 49/70 planted_clean_n40_s3: m=171 opt= ghcevs=18 greedy=9 (best 9) random=332.4 trunc=5/5 free_max_steps=855 0.284 ms/step
+[01:27:08] 50/70 planted_clean_n40_s4: m=173 opt= ghcevs=19 greedy=9 (best 9) random=315.2 trunc=5/5 free_max_steps=865 0.305 ms/step
+[01:27:09] 51/70 ba_m3_n20_s0: m=51 opt=33 ghcevs=40 greedy=37 (best 36) random=98.4 trunc=5/5 free_max_steps=247 0.249 ms/step
+[01:27:09] 52/70 ba_m3_n20_s1: m=51 opt=28 ghcevs=41 greedy=32 (best 32) random=96.8 trunc=5/5 free_max_steps=189 0.251 ms/step
+[01:27:09] 53/70 ba_m3_n20_s2: m=51 opt=28 ghcevs=39 greedy=29 (best 28) random=97.6 trunc=5/5 free_max_steps=255 0.258 ms/step
+[01:27:10] 54/70 ba_m3_n20_s3: m=51 opt=31 ghcevs=43 greedy=35 (best 34) random=96.6 trunc=5/5 free_max_steps=179 0.256 ms/step
+[01:27:10] 55/70 ba_m3_n20_s4: m=51 opt=31 ghcevs=46 greedy=33 (best 31) random=97.6 trunc=5/5 free_max_steps=137 0.264 ms/step
+[01:27:15] 56/70 ba_m3_n40_s0: m=111 opt= ghcevs=93 greedy=87 (best 87) random=217.2 trunc=5/5 free_max_steps=555 0.565 ms/step
+[01:27:20] 57/70 ba_m3_n40_s1: m=111 opt= ghcevs=94 greedy=78 (best 78) random=216.4 trunc=5/5 free_max_steps=555 0.613 ms/step
+[01:27:23] 58/70 ba_m3_n40_s2: m=111 opt= ghcevs=93 greedy=79 (best 78) random=214.6 trunc=5/5 free_max_steps=555 0.79 ms/step
+[01:27:27] 59/70 ba_m3_n40_s3: m=111 opt= ghcevs=107 greedy=78 (best 77) random=215.2 trunc=5/5 free_max_steps=555 0.541 ms/step
+[01:27:31] 60/70 ba_m3_n40_s4: m=111 opt= ghcevs=103 greedy=81 (best 80) random=216 trunc=5/5 free_max_steps=555 0.602 ms/step
+[01:27:31] 61/70 ws_k4_n20_s0: m=40 opt=18 ghcevs=30 greedy=21 (best 20) random=76.4 trunc=5/5 free_max_steps=92 0.211 ms/step
+[01:27:31] 62/70 ws_k4_n20_s1: m=40 opt=20 ghcevs=33 greedy=21 (best 20) random=75.2 trunc=5/5 free_max_steps=81 0.224 ms/step
+[01:27:31] 63/70 ws_k4_n20_s2: m=40 opt=20 ghcevs=33 greedy=20 (best 20) random=75 trunc=5/5 free_max_steps=90 0.225 ms/step
+[01:27:31] 64/70 ws_k4_n20_s3: m=40 opt=20 ghcevs=34 greedy=21 (best 21) random=76.6 trunc=5/5 free_max_steps=93 0.225 ms/step
+[01:27:31] 65/70 ws_k4_n20_s4: m=40 opt=20 ghcevs=30 greedy=20 (best 20) random=74.8 trunc=5/5 free_max_steps=87 0.22 ms/step
+[01:27:32] 66/70 ws_k4_n40_s0: m=80 opt= ghcevs=73 greedy=43 (best 40) random=150.2 trunc=5/5 free_max_steps=274 0.429 ms/step
+[01:27:33] 67/70 ws_k4_n40_s1: m=80 opt= ghcevs=68 greedy=44 (best 42) random=149.6 trunc=5/5 free_max_steps=317 0.412 ms/step
+[01:27:34] 68/70 ws_k4_n40_s2: m=80 opt= ghcevs=74 greedy=40 (best 40) random=151.6 trunc=5/5 free_max_steps=220 0.422 ms/step
+[01:27:35] 69/70 ws_k4_n40_s3: m=80 opt= ghcevs=63 greedy=44 (best 42) random=148.4 trunc=5/5 free_max_steps=268 0.411 ms/step
+[01:27:36] 70/70 ws_k4_n40_s4: m=80 opt= ghcevs=64 greedy=44 (best 41) random=149 trunc=5/5 free_max_steps=278 0.392 ms/step
+[01:27:36] SUMMARY by family (mean cost; lower is better)
+[01:27:36]   ba_m3: graphs=10 m=81.0 ghcevs=69.9 greedy=56.9 greedy_best=56.1 random=156.6 greedy_truncated=0 random_truncated=50 free_truncated=8 ms/step=0.4
+[01:27:36]   er_p20: graphs=15 m=67.6 ghcevs=60.7 greedy=50.6 greedy_best=48.9 random=131.2 greedy_truncated=0 random_truncated=61 free_truncated=9 ms/step=0.4
+[01:27:36]   er_p50: graphs=15 m=168.0 ghcevs=161.4 greedy=136.1 greedy_best=118.0 random=335.0 greedy_truncated=1 random_truncated=75 free_truncated=14 ms/step=0.6
+[01:27:36]   planted_clean: graphs=10 m=122.2 ghcevs=21.2 greedy=7.3 greedy_best=7.3 random=228.2 greedy_truncated=0 random_truncated=50 free_truncated=11 ms/step=0.2
+[01:27:36]   planted_noisy: graphs=10 m=129.3 ghcevs=95.2 greedy=41.2 greedy_best=40.9 random=255.0 greedy_truncated=0 random_truncated=50 free_truncated=13 ms/step=0.5
+[01:27:36]   ws_k4: graphs=10 m=60.0 ghcevs=50.2 greedy=31.8 greedy_best=30.6 random=112.7 greedy_truncated=0 random_truncated=50 free_truncated=0 ms/step=0.3

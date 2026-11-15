@@ -1,0 +1,63 @@
+== [00:37] tests ==
+ok test_all_candidate_changes_match
+ok test_best_play_on_known_graphs
+ok test_budget_rule
+ok test_cluster_graphs_need_nothing
+ok test_every_step_matches_slow_recount
+ok test_key_ignores_copy_names
+ok test_locks_and_copies_apart
+ok test_p3_candidates
+ok test_return_equals_cost_for_all_players
+ok test_split_follows_the_anchor
+all 10 tests passed
+== [00:37] smoke runs ==
+[00:37:48] 25/30 done
+[00:37:48] SUMMARY graphs=30 searched=30 gap0=30 gap1=0 gap2=0 gap>2=0 skipped=0 BUG(gap<0)=0 optimal_solutions_with_a_split=2
+[00:37:48] 1/3 er_p20_n10_s0: m=3 opt=1 ghcevs=2 greedy=1 (best 1) random=1.8 trunc=0/5 free_max_steps=2 0.194 ms/step
+[00:37:49] 2/3 er_p20_n10_s1: m=10 opt=4 ghcevs=4 greedy=4 (best 4) random=16.6 trunc=4/5 free_max_steps=29 0.2 ms/step
+[00:37:49] 3/3 er_p20_n10_s2: m=8 opt=4 ghcevs=4 greedy=4 (best 4) random=10.8 trunc=2/5 free_max_steps=15 0.18 ms/step
+[00:37:49] SUMMARY by family (mean cost; lower is better)
+[00:37:49]   er_p20: graphs=3 m=7.0 ghcevs=3.3 greedy=3.0 greedy_best=3.0 random=9.7 greedy_truncated=0 random_truncated=6 free_truncated=0 ms/step=0.2
+SMOKE PASSED
+== [00:37] completeness (log results/m0_completeness.log) ==
+[00:37:49] 25/237 done
+[00:37:50] 50/237 done
+[00:37:51] 75/237 done
+[00:37:53] 100/237 done
+[00:38:03] 125/237 done
+[00:38:55] 150/237 done
+[00:40:23] 175/237 done
+[00:41:02] 200/237 done
+[00:41:54] 202/237 rand7_4: k_opt=5 k_game= skipped: limit reached at depth 5 (300001 states)
+[00:44:55] 218/237 rand7_20: k_opt=5 k_game= skipped: limit reached at depth 5 (300001 states)
+[00:45:56] 220/237 rand7_22: k_opt=6 k_game= skipped: limit reached at depth 5 (300001 states)
+[00:46:00] 225/237 done
+[00:47:17] 227/237 rand7_29: k_opt=6 k_game= skipped: limit reached at depth 5 (300001 states)
+[00:48:29] 237/237 rand7_39: k_opt=5 k_game= skipped: limit reached at depth 5 (300001 states)
+[00:48:29] SUMMARY graphs=237 searched=232 gap0=232 gap1=0 gap2=0 gap>2=0 skipped=5 BUG(gap<0)=0 optimal_solutions_with_a_split=46
+== [00:48] rollouts (log results/m0_rollouts.log) ==
+[01:27:09] 53/70 ba_m3_n20_s2: m=51 opt=28 ghcevs=39 greedy=29 (best 28) random=97.6 trunc=5/5 free_max_steps=255 0.258 ms/step
+[01:27:10] 54/70 ba_m3_n20_s3: m=51 opt=31 ghcevs=43 greedy=35 (best 34) random=96.6 trunc=5/5 free_max_steps=179 0.256 ms/step
+[01:27:10] 55/70 ba_m3_n20_s4: m=51 opt=31 ghcevs=46 greedy=33 (best 31) random=97.6 trunc=5/5 free_max_steps=137 0.264 ms/step
+[01:27:15] 56/70 ba_m3_n40_s0: m=111 opt= ghcevs=93 greedy=87 (best 87) random=217.2 trunc=5/5 free_max_steps=555 0.565 ms/step
+[01:27:20] 57/70 ba_m3_n40_s1: m=111 opt= ghcevs=94 greedy=78 (best 78) random=216.4 trunc=5/5 free_max_steps=555 0.613 ms/step
+[01:27:23] 58/70 ba_m3_n40_s2: m=111 opt= ghcevs=93 greedy=79 (best 78) random=214.6 trunc=5/5 free_max_steps=555 0.79 ms/step
+[01:27:27] 59/70 ba_m3_n40_s3: m=111 opt= ghcevs=107 greedy=78 (best 77) random=215.2 trunc=5/5 free_max_steps=555 0.541 ms/step
+[01:27:31] 60/70 ba_m3_n40_s4: m=111 opt= ghcevs=103 greedy=81 (best 80) random=216 trunc=5/5 free_max_steps=555 0.602 ms/step
+[01:27:31] 61/70 ws_k4_n20_s0: m=40 opt=18 ghcevs=30 greedy=21 (best 20) random=76.4 trunc=5/5 free_max_steps=92 0.211 ms/step
+[01:27:31] 62/70 ws_k4_n20_s1: m=40 opt=20 ghcevs=33 greedy=21 (best 20) random=75.2 trunc=5/5 free_max_steps=81 0.224 ms/step
+[01:27:31] 63/70 ws_k4_n20_s2: m=40 opt=20 ghcevs=33 greedy=20 (best 20) random=75 trunc=5/5 free_max_steps=90 0.225 ms/step
+[01:27:31] 64/70 ws_k4_n20_s3: m=40 opt=20 ghcevs=34 greedy=21 (best 21) random=76.6 trunc=5/5 free_max_steps=93 0.225 ms/step
+[01:27:31] 65/70 ws_k4_n20_s4: m=40 opt=20 ghcevs=30 greedy=20 (best 20) random=74.8 trunc=5/5 free_max_steps=87 0.22 ms/step
+[01:27:32] 66/70 ws_k4_n40_s0: m=80 opt= ghcevs=73 greedy=43 (best 40) random=150.2 trunc=5/5 free_max_steps=274 0.429 ms/step
+[01:27:33] 67/70 ws_k4_n40_s1: m=80 opt= ghcevs=68 greedy=44 (best 42) random=149.6 trunc=5/5 free_max_steps=317 0.412 ms/step
+[01:27:34] 68/70 ws_k4_n40_s2: m=80 opt= ghcevs=74 greedy=40 (best 40) random=151.6 trunc=5/5 free_max_steps=220 0.422 ms/step
+[01:27:35] 69/70 ws_k4_n40_s3: m=80 opt= ghcevs=63 greedy=44 (best 42) random=148.4 trunc=5/5 free_max_steps=268 0.411 ms/step
+[01:27:36] 70/70 ws_k4_n40_s4: m=80 opt= ghcevs=64 greedy=44 (best 41) random=149 trunc=5/5 free_max_steps=278 0.392 ms/step
+[01:27:36] SUMMARY by family (mean cost; lower is better)
+[01:27:36]   ba_m3: graphs=10 m=81.0 ghcevs=69.9 greedy=56.9 greedy_best=56.1 random=156.6 greedy_truncated=0 random_truncated=50 free_truncated=8 ms/step=0.4
+[01:27:36]   er_p20: graphs=15 m=67.6 ghcevs=60.7 greedy=50.6 greedy_best=48.9 random=131.2 greedy_truncated=0 random_truncated=61 free_truncated=9 ms/step=0.4
+[01:27:36]   er_p50: graphs=15 m=168.0 ghcevs=161.4 greedy=136.1 greedy_best=118.0 random=335.0 greedy_truncated=1 random_truncated=75 free_truncated=14 ms/step=0.6
+[01:27:36]   planted_clean: graphs=10 m=122.2 ghcevs=21.2 greedy=7.3 greedy_best=7.3 random=228.2 greedy_truncated=0 random_truncated=50 free_truncated=11 ms/step=0.2
+[01:27:36]   planted_noisy: graphs=10 m=129.3 ghcevs=95.2 greedy=41.2 greedy_best=40.9 random=255.0 greedy_truncated=0 random_truncated=50 free_truncated=13 ms/step=0.5
+[01:27:36]   ws_k4: graphs=10 m=60.0 ghcevs=50.2 greedy=31.8 greedy_best=30.6 random=112.7 greedy_truncated=0 random_truncated=50 free_truncated=0 ms/step=0.3

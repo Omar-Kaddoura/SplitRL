@@ -158,7 +158,14 @@ class ConflictEnv:
         feat[len(au) + len(du):, 6] = e / np.maximum(1, n1 * n2)   # split: share of cross pairs that are edges
         feat[:, 7] = copies[a] > 1
         feat[:, 8] = copies[b] > 1
-        feat[:len(au) + len(du), 9] = np.abs(lock[a[:len(au) + len(du)], b[:len(au) + len(du)]])
+        ne = len(au) + len(du)
+        feat[:ne, 9] = np.abs(lock[a[:ne], b[:ne]])
+        # add/delete are symmetric in (a, b), but a < b is decided by vertex ids:
+        # order each pair of endpoint features (min first) so ids cannot leak [N16]
+        for i, j in ((2, 3), (4, 5), (7, 8)):
+            lo = np.minimum(feat[:ne, i], feat[:ne, j])
+            hi = np.maximum(feat[:ne, i], feat[:ne, j])
+            feat[:ne, i], feat[:ne, j] = lo, hi
         self._cand = Candidates(kind, a, b, dconf, feat)
         return self._cand
 

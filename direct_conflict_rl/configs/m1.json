@@ -1,0 +1,31 @@
+{
+  "_comment": "Checkpoint M1 (experiments/train_m1.py, decision N16): does the agent learn at all? Tiny graphs, optimum known. Lists [lo, hi] are drawn uniformly per graph.",
+  "name": "m1",
+  "n_min": 10, "n_max": 15,
+  "families": [
+    {"family": "er", "p": [0.2, 0.6]},
+    {"family": "planted", "smin": 3, "smax": 6, "overlap": 0.2, "om": 2, "p_del": [0.0, 0.15], "p_add": [0.0, 0.1]},
+    {"family": "ba", "m": [2, 3]},
+    {"family": "ws", "k": 4, "p": [0.05, 0.3]}
+  ],
+  "budget_factor": 1.0,
+  "envs": 16,
+  "batch_size": 64,
+  "replay": 100000,
+  "warmup": 2000,
+  "learn_every": 1,
+  "lr": 0.0003,
+  "gamma": 1.0,
+  "n_step": 3,
+  "target_every": 1000,
+  "grad_clip": 10.0,
+  "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5,
+  "hidden": 64, "rounds": 3,
+  "val_graphs": 60,
+  "test_graphs": 100,
+  "eval_every_minutes": 5,
+  "minutes": 60,
+  "device": "auto",
+  "threads": 4,
+  "seed": 0
+}

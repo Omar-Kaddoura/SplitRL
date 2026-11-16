@@ -90,8 +90,42 @@ imports changed): GHCEVS, the cover ILP and cost formula, the planted / ER / BA
 / WS generators. Not copied: the old RL environment, network, checkpoints,
 results. LFR and PACE loaders are not copied yet.
 
+**N14. The contribution is RL only (2026-11-15, user decision).** The exact ILP
+and local search are measuring tools and references, not contributions, and
+are cited as standard methods from related problems (overlapping correlation
+clustering). Claims: (1) learning beats the same game without learning, (2)
+beats GHCEVS / best-of-N GHCEVS, (3) gap to the optimum where proven, (4)
+transfer from small training graphs to larger and unseen ones. Local search at
+equal time is reported as context. The novelty check that matters is RL for
+CEVS / cluster editing / correlation clustering, not the exact or local
+search methods.
+
 **N13. Implementation.** The state is a dense 0/1 adjacency matrix (numpy);
 all candidate lists and features are recomputed from it after each step
 (simple first; speed is measured in M0). A split keeps the id `v` for the
 first copy and gives the second copy the next free id. `origin[x]` maps a copy
 to its original vertex.
+
+**N15. M0 result (2026-11-16; `results/m0_*.csv`, PC, 49 min, 0 errors). PASSED.**
+(a) Validity: every episode passed the replay checker. (b) Completeness: best
+play of the game = exact optimum on all 232 searched tiny graphs (gap 0; none
+below the optimum); 5 seven-vertex graphs hit the search limit (unchecked); 46
+of the optimal game solutions use a split. The rules N5-N9 lose nothing on
+small graphs, so no change before training. (c) Reference numbers (20
+vertices, % above optimum): greedy conflict player 0-20% (dense ER worst),
+best of 6 greedy 0-10%, GHCEVS 21-161%, random 79-2400%. Consequence: the game's
+greedy rule alone beats GHCEVS by far, so "learned beats GHCEVS" proves
+little; the main test is learned vs greedy in the same game (claim 1 of
+N14). Random play rarely finishes even with 5m steps: the budget rule is
+needed. 0.2-0.6 ms per step at 20-40 vertices.
+
+**N16. M1 setup (2026-11-16, before any run).** Network and training as in
+METHODOLOGY.md (3 rounds, 64 wide, dueling, 3-step double DQN, gamma 1,
+reward -1/m). Training graphs: 10-15 vertices, ER p 0.2-0.6, planted (noise
+0-0.15 / 0-0.1), BA m 2-3, WS k 4; 60 min on the PC (`configs/m1.json`,
+`scripts/m1.sh`). Validation 60 graphs (seed 10000), test 100 graphs (seed
+20000), optimum known for all. The best checkpoint by validation gap is tested.
+Pass: learned gap < half of random's, learned gap <= greedy's, and per graph
+wins >= losses against greedy. Endpoint features of add/delete candidates are
+put in min/max order, because a < b depends on vertex ids (found by the
+relabelling test).

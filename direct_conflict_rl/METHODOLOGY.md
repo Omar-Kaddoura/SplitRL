@@ -88,13 +88,28 @@ fires; `gamma = 1`. Maximising the return is exactly minimising the cost of the
 solution the episode ends with. The action value is the expected negative
 number of remaining operations; it is learned by temporal-difference updates.
 
-## Policy network and training (checkpoint M1, not built yet)
+## Policy network and training (checkpoint M1, N16)
 
-A GNN embeds the vertices of the current graph. Each candidate is scored from
-the embeddings of its two vertices, its type, its features and a graph summary.
-Training: fresh graphs every episode, epsilon-greedy over the legal candidates
-(a random move first picks a type, then a candidate, so one type does not
-drown the others), replay memory, n-step double DQN, targets scaled by `m`.
+Code: `src/direct_conflict_rl/model.py`, `dqn.py`, `experiments/train_m1.py`.
+
+1. **Vertex encoder:** the 6 vertex features go through one linear layer
+   (64 numbers per vertex).
+2. **Message passing, 3 rounds:** each vertex averages its neighbours' vectors
+   and combines them with its own (residual connection + layer norm). After 3
+   rounds a vertex "knows" its neighbourhood up to 3 hops.
+3. **Graph summary:** mean of all vertex vectors + the 5 global features.
+4. **Candidate scorer:** for an operation on vertices `a`, `b`: the two vertex
+   vectors combined symmetrically (`h_a + h_b`, `h_a * h_b`), the split vertex's
+   vector again for a split (a split is not symmetric), the operation type and
+   the 10 candidate features, and the graph summary go through a 3-layer MLP.
+5. **Dueling head:** Q = value of the state + advantage of the operation
+   (centred per graph). The agent plays the operation with the highest Q.
+
+No vertex ids enter the network (tested: relabelling a graph gives the same
+Q-values). Training: n-step (3) double DQN, gamma = 1, reward `-1/m` per
+operation (m = original edges), replay memory, epsilon 0.3 to 0.05 (a random
+move picks a type, then a candidate), 16 graphs played in parallel, fresh
+graphs every episode.
 
 ## Checkpoints (confirm each before the next)
 
@@ -124,11 +139,21 @@ the fair comparisons are:
    randomised GHCEVS runs.
 3. **Equal wall-clock time:** best solution each finds in the same time.
 
-Baselines: GHCEVS and best-of-N GHCEVS (the claim is against these); the
-greedy conflict player and the random player in the same game (ablation: what
-the game gives without learning). References, reported but not part of the
-claim: the exact optimum where the ILP finishes, and the local search of the
-earlier project.
+The contribution is the RL method only (N14). The claims, in order:
+
+1. **Learning works:** the learned policy beats the same game without
+   learning (greedy conflict player, random player). This is the ablation.
+2. **It beats the published heuristic:** GHCEVS and best-of-N GHCEVS.
+3. **Distance to the optimum** where the exact ILP proves one.
+4. **Transfer:** trained on small graphs, tested on larger graphs and unseen
+   graph types.
+
+References, reported but not claimed against and not contributions: the exact
+ILP (measuring tool) and the local search of the earlier project at equal
+wall-clock time (context, so the comparison is not hidden). Both are presented
+as standard methods from related problems (overlapping correlation
+clustering: Bonchi et al. 2011 local search, Mashiach & Sharan 2024 integer
+programming).
 
 Report per graph, paired: total operations, split / add / delete counts,
 forced deletions, runtime, and the cost of the final cluster family (the

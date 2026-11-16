@@ -1,0 +1,22 @@
+[15:50:43] m1: device=cuda config={"_comment": "Checkpoint M1 (experiments/train_m1.py, decision N16): does the agent learn at all? Tiny graphs, optimum known. Lists [lo, hi] are drawn uniformly per graph.", "name": "m1", "n_min": 10, "n_max": 15, "families": [{"family": "er", "p": [0.2, 0.6]}, {"family": "planted", "smin": 3, "smax": 6, "overlap": 0.2, "om": 2, "p_del": [0.0, 0.15], "p_add": [0.0, 0.1]}, {"family": "ba", "m": [2, 3]}, {"family": "ws", "k": 4, "p": [0.05, 0.3]}], "budget_factor": 1.0, "envs": 16, "batch_size": 64, "replay": 100000, "warmup": 2000, "learn_every": 1, "lr": 0.0003, "gamma": 1.0, "n_step": 3, "target_every": 1000, "grad_clip": 10.0, "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5, "hidden": 64, "rounds": 3, "val_graphs": 60, "test_graphs": 100, "eval_every_minutes": 5, "minutes": 60, "device": "auto", "threads": 4, "seed": 0}
+[15:50:50] validation set: 60 graphs, optimum known (7 s); greedy gap 7.05% (best of 6: 2.70%), random 469.4%
+[15:55:52] 5.0 min | steps 133840 eps 0.26 loss 0.0062 train cost/m 0.992 | VAL gap 12.23% optimal 25/60 trunc 0 (greedy 7.054%)
+[16:00:52] 10.0 min | steps 275424 eps 0.22 loss 0.00164 train cost/m 0.606 | VAL gap 4.19% optimal 40/60 trunc 0 (greedy 7.054%)
+[16:05:51] 15.0 min | steps 417296 eps 0.17 loss 0.00087 train cost/m 0.562 | VAL gap 3.95% optimal 41/60 trunc 0 (greedy 7.054%)
+[16:10:52] 20.0 min | steps 557232 eps 0.13 loss 0.00067 train cost/m 0.528 | VAL gap 0.60% optimal 55/60 trunc 0 (greedy 7.054%)
+[16:15:52] 25.0 min | steps 702928 eps 0.09 loss 0.00051 train cost/m 0.503 | VAL gap 1.35% optimal 49/60 trunc 0 (greedy 7.054%)
+[16:20:52] 30.0 min | steps 841680 eps 0.05 loss 0.00041 train cost/m 0.479 | VAL gap 1.25% optimal 50/60 trunc 0 (greedy 7.054%)
+[16:25:52] 35.0 min | steps 980672 eps 0.05 loss 0.00029 train cost/m 0.465 | VAL gap 0.38% optimal 57/60 trunc 0 (greedy 7.054%)
+[16:30:52] 40.0 min | steps 1119200 eps 0.05 loss 0.00025 train cost/m 0.467 | VAL gap 0.67% optimal 55/60 trunc 0 (greedy 7.054%)
+[16:35:52] 45.0 min | steps 1257664 eps 0.05 loss 0.00025 train cost/m 0.467 | VAL gap 0.46% optimal 56/60 trunc 0 (greedy 7.054%)
+[16:40:52] 50.0 min | steps 1393824 eps 0.05 loss 0.00025 train cost/m 0.467 | VAL gap 0.30% optimal 58/60 trunc 0 (greedy 7.054%)
+[16:45:52] 55.0 min | steps 1534688 eps 0.05 loss 0.00024 train cost/m 0.464 | VAL gap 0.38% optimal 56/60 trunc 0 (greedy 7.054%)
+[16:50:52] 60.0 min | steps 1673472 eps 0.05 loss 0.00026 train cost/m 0.467 | VAL gap 0.43% optimal 57/60 trunc 0 (greedy 7.054%)
+[16:50:52] training done (1673472 steps, 118193 episodes); testing the best checkpoint (val gap 0.30%)
+[16:51:02] TEST name=m1 graphs=100 learned_seconds_per_graph=0.0042 learned_gap=0.63 greedy_gap=7.177 greedy_best6_gap=3.106 random_mean_gap=470.411 random_best6_gap=383.253 ghcevs_gap=69.12 learned_optimal=94 greedy_optimal=41 vs_greedy=57/43/0 vs_greedy_p=0.0 vs_greedy_best6=27/71/2 vs_greedy_best6_p=0.0 vs_random_mean=100/0/0 vs_random_mean_p=0.0 vs_ghcevs=98/2/0 vs_ghcevs_p=0.0 M1_pass=True
+[16:51:02] wins/ties/losses are learned vs the other player, per graph (lower cost wins)
+[16:51:02]   ba: graphs=19 learned 0.00% greedy 6.61% greedy_best6 2.80% ghcevs 30.5%
+[16:51:02]   er: graphs=24 learned 2.25% greedy 8.29% greedy_best6 3.08% ghcevs 49.0%
+[16:51:02]   planted: graphs=29 learned 0.00% greedy 4.95% greedy_best6 3.49% ghcevs 129.7%
+[16:51:02]   ws: graphs=28 learned 0.32% greedy 8.92% greedy_best6 2.94% ghcevs 49.9%
+[16:51:02] M1 PASSED

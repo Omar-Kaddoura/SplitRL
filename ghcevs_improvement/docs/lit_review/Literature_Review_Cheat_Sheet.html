@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Literature Review Cheat Sheet</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: "Segoe UI", Inter, Arial, sans-serif; color:#1F2933; font-size: 11.5px; line-height: 1.45; }
+  h1 { color:#133D6B; font-size: 24px; margin: 0 0 2px; }
+  h2 { background:#133D6B; color:#fff; padding: 6px 12px; border-radius: 5px; font-size: 16px; margin: 18px 0 6px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h3 { color:#133D6B; font-size: 13.5px; margin: 12px 0 4px; border-bottom: 1.5px solid #D8E2EE; padding-bottom: 2px; }
+  p { margin: 4px 0; }
+  .lead { font-style: italic; color:#4A5568; }
+  .byline { color:#4A5568; font-size: 11px; margin-bottom: 8px; }
+  ul { margin: 3px 0 5px; padding-left: 18px; }
+  li { margin: 1px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 11px; page-break-inside: avoid; }
+  th, td { border: 1px solid #C9D3DF; padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background:#E3EBF5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { page-break-before: always; }
+</style></head>
+<body>
+
+<h1>Literature Review Cheat Sheet</h1>
+<div class="byline">5 November 2026</div>
+<p>Quick-reference answers on three papers for the literature review: the key points, how each paper ran its experiments, and what setup details it reported.</p>
+<table>
+<tr><th>Paper</th><th>Venue</th><th>Theme</th><th>Role in my thesis</th></tr>
+<tr><td>GHCEVS: Abu-Khzam, Barr, Fakhereldine, Shaw</td><td>AI4I 2021, pp. 38–41</td><td>Theme 1: editing + splitting for clustering</td><td>Main baseline for CEVS</td></tr>
+<tr><td>Firbas, Dobler, Holzer, Schafellner, Sorge, Villedieu, Wißmann</td><td>SOFSEM 2024; DAM 2025; arXiv 2309.00504</td><td>Theme 2: pure splitting</td><td>Defines the split-only problem; proves hardness</td></tr>
+<tr><td>Li, Yang, Zhang et al.</td><td>IEEE TNNLS 36(7), 2025 (Q1)</td><td>Theme 4: RL for graph optimization</td><td>Template for my RL method</td></tr>
+</table>
+
+<h2>Paper 1: GHCEVS (Abu-Khzam et al., AI4I 2021)</h2>
+<p class="lead">A greedy rule that fixes conflict triples one at a time, splitting only where two strong groups meet; it is never compared to the optimum.</p>
+<h3>Key points</h3>
+<ul>
+<li><b>Problem:</b> CEVS. Turn a graph into separate cliques with the fewest operations (add edge, delete edge, split vertex). Every operation costs 1.</li>
+<li><b>Split type:</b> exclusive. The two copies share no neighbours.</li>
+<li><b>Conflict triple:</b> u–v–w with edges uv and vw but no uw. It is found from the graph alone; labels are not used to find it.</li>
+<li><b>Labels (data polishing):</b> shared-neighbour ratio ≥ 0.75 → permanent; ≤ 0.25 → forbidden.</li>
+<li><b>Split rule:</b> split v only if uv and vw are permanent and uw is forbidden. Otherwise do the cheapest edit.</li>
+<li><b>How v is split:</b> v₁ keeps v's neighbours that are also near u; v₂ takes the rest.</li>
+<li><b>Most triples are edited, not split.</b> Splits happen only when two big groups meet at v.</li>
+<li><b>Results:</b> FBCubed 0.95 with splitting vs 0.87 without. Fewer operations on synthetic graphs, but not on protein data. Better than K-Means, but slower.</li>
+<li><b>Weaknesses:</b>
+<ul>
+<li>never compared to the optimum (we found it 12–330% above the best)</li>
+<li>triple order not given; costs only described in words; generator not described; no code</li>
+<li>pseudocode typos (missing "else"; "delete both uv and vw")</li>
+<li>weak baseline (K-Means); averages only, no statistics</li>
+<li>greedy: decisions are never undone, which is where RL helps</li>
+</ul></li>
+</ul>
+<h3>Experiments</h3>
+<p><b>Synthetic graphs</b></p>
+<ul>
+<li>Made with their own random generator, which is not described. It also outputs the editing budget (how many operations the graph needs).</li>
+<li>4 size groups: 100–250, 250–500, 500–750, 750–1000 vertices.</li>
+<li>20 graphs per group; only averages reported (no spread, no tests).</li>
+<li>Thresholds fixed in all experiments: P_Th = 0.75, F_Th = 0.25.</li>
+</ul>
+<p><b>Real graphs</b></p>
+<ul>
+<li>COG protein-similarity data (weighted).</li>
+<li>Made unweighted by keeping pairs above a similarity threshold. The threshold value is not given.</li>
+<li>6 size groups, 75–350 vertices.</li>
+</ul>
+<p><b>Metrics</b></p>
+<ul>
+<li>WCAD: within-cluster average distance, based on common neighbours; exact definition unclear.</li>
+<li>FBCubed: needs the true clusters, so used only on synthetic graphs.</li>
+<li>k (number of operations), running time, number of splits, range of splits.</li>
+</ul>
+<p><b>Compared against</b></p>
+<ul>
+<li>The same algorithm with splitting turned off.</li>
+<li>K-Means. How K was chosen, and how vertices were turned into points, is not stated.</li>
+</ul>
+<p><b>Main numbers</b></p>
+<table>
+<tr><th>Table</th><th>What it shows</th><th>Numbers</th></tr>
+<tr><td>I</td><td>Splitting gives better clusters</td><td>FBCubed 0.93–0.95 vs 0.86–0.87; 7–89 splits per graph</td></tr>
+<tr><td>II</td><td>Fewer operations on synthetic graphs</td><td>k 296 vs 384 (smallest) … 1643 vs 2239 (largest); up to about 18 min per graph</td></tr>
+<tr><td>III</td><td>Slightly better WCAD on protein data</td><td>e.g. 75.1 vs 77.27</td></tr>
+<tr><td>IV</td><td>No saving in k on protein data</td><td>e.g. 764.4 vs 756.5</td></tr>
+<tr><td>V</td><td>Beats K-Means on quality, slower</td><td>FBCubed 0.95 vs 0.82; K-Means about 7× faster</td></tr>
+</table>
+<h3>Specs not reported</h3>
+<ul>
+<li>Hardware (CPU, RAM)</li>
+<li>Programming language</li>
+<li>Random seeds, or any spread or variance</li>
+<li>How the graphs were generated</li>
+<li>The COG threshold and the K-Means settings</li>
+<li>Code</li>
+</ul>
+<p>Running times are reported without the machine that produced them, so they cannot be compared or reproduced.</p>
+
+<h2 class="page">Paper 2: Firbas et al. (SOFSEM 2024 / DAM 2025)</h2>
+<p class="lead">A pure theory paper: split-only clustering is NP-hard, equals a clique-cover problem, and is FPT in the number of splits.</p>
+<h3>Key points</h3>
+<ul>
+<li><b>Type:</b> pure theory. No experiments, no practical algorithm.</li>
+<li><b>Problem:</b> Cluster Vertex Splitting (CVS). Use only splits to get separate cliques.</li>
+<li><b>Split type:</b> inclusive. A neighbour may stay with both copies. This differs from GHCEVS.</li>
+<li><b>Key equivalence (Lemma 4.3):</b> #splits = total clique size in an edge cover − number of non-isolated vertices. My split-only problem uses this.</li>
+<li><b>Hardness chain:</b> Node Clique Cover ≤ Sigma Clique Cover ≤ CVS ≤ CEVS, so all are NP-hard.</li>
+<li><b>Proof trick (Sec. 3):</b> add many universal vertices, so a cheap cover forces a small node clique cover.</li>
+<li><b>Proof trick (Sec. 7):</b> blow each vertex up into a block of k+1 copies. Splitting a block costs k+1, but cutting edges between blocks costs (k+1)², which is too much.</li>
+<li><b>Kernel (Thm 5.7):</b> at most 3k+3 vertices, so CVS is FPT (fast when there are few splits). Based on critical cliques (groups of twin vertices).</li>
+<li><b>Bug found:</b> the critical-clique lemma from Abu-Khzam et al. 2018 is false (8-vertex counterexample, cost 6). The corrected version says some optimal solution keeps twin groups together.</li>
+<li><b>Lower-bound trick:</b> 6 conflict triples that no single operation can fix together, so at least 6 operations are needed.</li>
+<li><b>CEVS as a cover cost:</b> additions + deletions + extra copies. My exact ILP solver uses this model.</li>
+<li><b>Weaknesses:</b>
+<ul>
+<li>no heuristic exists for split-only, so I built my own baselines</li>
+<li>the kernel only helps when k is small; my dense graphs have large k</li>
+</ul></li>
+</ul>
+<h3>Experiments</h3>
+<ul>
+<li>None. The paper is pure theory.</li>
+<li>Methodology is mathematical proof: definitions → reductions → lemmas → theorems.</li>
+<li>No implementation, no data, no hardware, no code.</li>
+<li>The only running-time statements are theoretical:
+<ul>
+<li>the kernel rules run in polynomial time</li>
+<li>the critical clique graph can be built in linear time (in vertices + edges)</li>
+<li>brute force on the kernel takes 2<sup>O(k²)</sup>, improvable to 2<sup>O(k log k)</sup></li>
+</ul></li>
+<li>So the claims are proven, not measured: nothing to reproduce, but no evidence about practical use either.</li>
+</ul>
+
+<h2 class="page">Paper 3: Li et al., deep RL for multicut (IEEE TNNLS 2025)</h2>
+<p class="lead">An RL agent learns which edge to merge next; an ensemble of 10 policies beats all non-exact solvers on graphs of 20–60 nodes.</p>
+<h3>Key points</h3>
+<ul>
+<li><b>Problem:</b> minimum cost multicut (correlation clustering). Split a weighted graph into clusters, no overlap, cutting as little weight as possible. The number of clusters is not fixed.</li>
+<li><b>Why RL:</b> the usual fast solvers are greedy (GAEC always merges the heaviest edge). That is short-sighted, and decisions cannot be undone.</li>
+<li><b>The game (EC-MDP):</b>
+<ul>
+<li>State = the shrunken (contracted) graph plus the original graph with cut marks</li>
+<li>Action = merge (contract) one edge</li>
+<li>Reward = the weight of that edge, i.e. the improvement in the objective</li>
+<li>Episode ends when no positive-weight edge is left; γ = 0.95</li>
+<li>The graph shrinks at each step</li>
+</ul></li>
+<li><b>Network (SS2V):</b> a GNN reading both graphs ("bilevel"): 2 message-passing rounds, 64-dim embeddings.</li>
+<li><b>Q-value:</b> dueling head, Q = V(state) + A(action) − average A.</li>
+<li><b>Learning:</b> 3-step dueling double DQN (D3QN) with replay memory and a target network.</li>
+<li><b>Test time:</b> ensemble of the 10 best saved policies (H = 10); keep the best answer.</li>
+<li><b>Main claims:</b> H = 10 beats all non-exact solvers. H = 1 beats the greedy solvers but not the local-search ones (KLj, Fusion Moves, CGC).</li>
+<li><b>Ablation:</b> both graphs and 2 rounds work best (Table IV).</li>
+<li><b>Ensemble gain:</b> mostly from H = 1 to H ≈ 3 (Fig. 5).</li>
+<li><b>Future work they list:</b> reversible moves (item 3), other partitioning problems (item 5). My thesis does both.</li>
+<li><b>Weaknesses:</b>
+<ul>
+<li>H = 10 is slower than CPLEX on these sizes but is compared with single runs of the baselines (unfair time budget)</li>
+<li>only small graphs (20–60 nodes); real graphs cropped to 25–50 nodes</li>
+<li>totals only, with no seeds, spread or statistical tests</li>
+<li>moves cannot be undone</li>
+</ul></li>
+</ul>
+<h3>Experiments</h3>
+<p><b>Synthetic graphs</b></p>
+<ul>
+<li>BA: each new node attaches with 4 edges.</li>
+<li>WS: ring of 6 neighbours, rewiring probability 0.2.</li>
+<li>ER: p = 0.175 / 0.15 / 0.125 for 20 / 40 / 60 nodes.</li>
+<li>Sizes 20, 40, 60 nodes; edge weights uniform in [−1, 1].</li>
+<li>500 train / 50 validation / 50 test graphs per setting.</li>
+</ul>
+<p><b>Real graphs (OpenGM2 benchmark + electron-microscopy data), all randomly cropped</b></p>
+<ul>
+<li>image-seg (image superpixels): 50 nodes, about 120 edges</li>
+<li>knott-3d-150/300/450 (3-D microscopy): 50 nodes, about 220 edges</li>
+<li>karate, lesmis, football (social networks, complete graphs): 25 nodes, 300 edges</li>
+<li>SNEMI3D, CREMI-C, FIB25 (microscopy): 50 nodes, about 220 edges</li>
+</ul>
+<p><b>Baselines (10 + exact)</b></p>
+<ul>
+<li>Node aggregation: BEST, FIRST, VOTE, PIVOT</li>
+<li>Greedy edge contraction: GAEC, GF, BEC</li>
+<li>Local search (reversible): CGC, Fusion Moves (FM), KLj</li>
+<li>CPLEX: exact optimum (gold standard)</li>
+</ul>
+<p><b>Experiments run</b></p>
+<ul>
+<li>Table I: main comparison on synthetic graphs</li>
+<li>Fig. 4: running time</li>
+<li>Table II: transfer to other graph models and sizes</li>
+<li>Table III: bigger graphs (80, 100, 120 nodes), 10 policies (3 from 20-node training, 4 from 40, 3 from 60)</li>
+<li>Table IV: ablation (which graphs, how many rounds)</li>
+<li>Fig. 5: effect of H</li>
+<li>Table V: real graphs</li>
+</ul>
+<p><b>Main numbers (Table I; gaps to CPLEX are my calculation)</b></p>
+<table>
+<tr><th>Setting</th><th>RL H = 10</th><th>KLj (local search)</th><th>GAEC (greedy)</th></tr>
+<tr><td>BA, 40 nodes</td><td>1.1%</td><td>2.0%</td><td>3.9%</td></tr>
+<tr><td>ER, 60 nodes</td><td>2.0%</td><td>2.0%</td><td>3.8%</td></tr>
+</table>
+<p>Greedy is only about 2–4% from optimal, and the RL gain is about 1–2 points; that was enough for a Q1 journal.</p>
+<p><b>Other results</b></p>
+<ul>
+<li>Fig. 4: H = 1 takes under 0.5 s per 60-node graph; H = 10 is the slowest method in the plot.</li>
+<li>Table III: competitive on BA at 80–120 nodes, weaker on ER. CPLEX found no ER-100 answer within one week; other results came within 3 hours.</li>
+<li>Table IV: best is K = K′ = 2 (−1250.93); removing either graph makes it worse.</li>
+<li>Table V: best or tied on most sets; many microscopy sets are tied at the optimum by several solvers, so they are easy.</li>
+</ul>
+<h3>Specs reported</h3>
+<ul>
+<li>Machines: Linux servers, Intel Core i9-10900X CPU @ 3.70 GHz</li>
+<li>Software: Python 3.6.9, PyTorch 1.7.0</li>
+<li>Network sizes: K = K′ = 2, p = q = 64, b = 16, d = 32</li>
+<li>RL settings:
+<ul>
+<li>γ = 0.95, 3-step returns, graph batch 10</li>
+<li>ε from 0.3 to 0.05</li>
+<li>AdamW, cyclical learning rate 0.001 ↔ 0.005, cycles of 500 episodes, decay 0.98</li>
+<li>target network updated every 5 episodes</li>
+</ul></li>
+<li>Per graph size (small / medium / large): episodes 50k / 20k / 20k; memory 150k / 150k / 200k; batch 64 / 96 / 128; learning frequency 5 / 10 / 50</li>
+<li>Baseline settings:
+<ul>
+<li>GAEC, CGC, FM and KLj from the nifty library (C++ backend); the others written by the authors in Python</li>
+<li>FM: randomized watershed, 5% seeds, smoothing 2.0; stops after 1000 iterations or 25 without improvement</li>
+<li>CGC and KLj: run until no further improvement</li>
+</ul></li>
+<li>Code is public (GitHub: lizhenchen/DGRL_solve_multicut)</li>
+</ul>
+<h3>Specs not reported</h3>
+<ul>
+<li>GPU (only CPUs mentioned)</li>
+<li>Training time</li>
+<li>Random seeds, number of training runs, spread or variance</li>
+<li>Statistical tests</li>
+<li>CPLEX version and settings</li>
+<li>Which random crops of the real graphs were used</li>
+</ul>
+
+<h2 class="page">Comparison and how they connect</h2>
+<p class="lead">Of the papers with experiments, Li et al. is the most reproducible; none of the three reports spread or statistical tests.</p>
+<table>
+<tr><th></th><th>GHCEVS</th><th>Firbas et al.</th><th>Li et al.</th></tr>
+<tr><td>Hardware</td><td>No</td><td>No experiments</td><td>Yes (CPU only)</td></tr>
+<tr><td>Language / libraries</td><td>No</td><td>No experiments</td><td>Yes</td></tr>
+<tr><td>Hyperparameters</td><td>Partly (thresholds only)</td><td>No experiments</td><td>Yes, full</td></tr>
+<tr><td>Code</td><td>No</td><td>No experiments</td><td>Yes</td></tr>
+<tr><td>Seeds / spread / statistical tests</td><td>No</td><td>No experiments</td><td>No</td></tr>
+<tr><td>Compared to the optimum</td><td>No</td><td>No experiments</td><td>Yes (CPLEX)</td></tr>
+</table>
+<p>For contrast, 2CCEDVS (2024) also reported its setup: Python, Ubuntu 22.04, Intel i5-8350U laptop, 8 GB RAM.</p>
+<p><b>Why these papers (if asked)</b></p>
+<ul>
+<li>Firbas et al.: the problems are NP-hard, so heuristics are needed.</li>
+<li>GHCEVS: the heuristic is greedy and never checked against the optimum, so a learned method has room to improve.</li>
+<li>Li et al.: RL beats greedy rules on clustering without overlap, and lists reversible moves and other partitioning problems as future work.</li>
+<li>My thesis: RL learns where to split, can undo moves, and is compared fairly at equal time. It adds fixed seeds, several training seeds, significance tests and equal-time comparisons, which none of the three papers has.</li>
+</ul>
+</body></html>

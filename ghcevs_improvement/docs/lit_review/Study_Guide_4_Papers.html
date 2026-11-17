@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study Guide: 4 Papers (Literature Review)</title>
+<style>
+  body { font-family: "Segoe UI", Inter, Arial, sans-serif; color:#1F2933; background:#F7F9FC; max-width: 980px; margin: 0 auto; padding: 24px 32px; line-height: 1.5; font-size: 15px; }
+  h1 { color:#133D6B; font-size: 30px; margin-bottom: 4px; }
+  h2 { background:#133D6B; color:#fff; padding: 10px 16px; border-radius: 6px; font-size: 22px; margin-top: 40px; }
+  h3 { color:#133D6B; font-size: 18px; margin: 22px 0 6px; border-bottom: 2px solid #D8E2EE; padding-bottom: 3px; }
+  h4 { margin: 14px 0 4px; font-size: 15px; color:#133D6B; }
+  .box { border-radius: 8px; padding: 10px 16px; margin: 12px 0; border: 1.5px solid; }
+  .blue { border-color:#2F6DB5; background:#EAF2FB; }
+  .orange { border-color:#E9A23B; background:#FFF4E0; }
+  .green { border-color:#4CAF6E; background:#EAF6EE; }
+  .red { border-color:#D64545; background:#FDECEC; }
+  .purple { border-color:#7B5CC4; background:#F1EEFA; }
+  table { border-collapse: collapse; margin: 10px 0; width: 100%; font-size: 14px; background:#fff; }
+  th, td { border: 1px solid #C9D3DF; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background:#E3EBF5; }
+  code, .mono { font-family: Menlo, Consolas, monospace; font-size: 13.5px; background:#EEF2F7; padding: 1px 4px; border-radius: 3px; }
+  pre { background:#fff; border:1px solid #C9D3DF; border-radius:6px; padding:10px 14px; font-size: 13.5px; overflow-x:auto; }
+  .fig { background:#fff; border:1px solid #C9D3DF; border-radius:8px; padding:10px; margin:12px 0; text-align:center; }
+  .fig p { font-size: 13px; color:#4A5568; margin: 4px 0 0; }
+  .qa dt { font-weight: 700; margin-top: 10px; }
+  .qa dd { margin-left: 18px; }
+  .pill { display:inline-block; padding:2px 10px; border-radius: 12px; font-size: 12.5px; font-weight:600; border:1.5px solid #2F6DB5; background:#fff; color:#133D6B; margin-right:4px; }
+  .small { font-size: 13px; color:#4A5568; }
+  .page { page-break-before: always; }
+  @media print {
+    body { background:#fff; max-width: none; padding: 0 8mm; font-size: 12.5px; }
+    h2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .box, th, .pill, tr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .fig, .box, table, pre { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Literature Review: 4 Papers, Studied in Depth</h1>
+<p class="small">Study guide for “Learning Where to Split” (RL for vertex splitting in overlapping clustering). One paper for each problem we solve, plus the RL paper our method is based on. Page numbers refer to the printed PDFs.</p>
+
+<div class="box blue">
+<b>The 4 papers and why each one is here</b>
+<table>
+<tr><th>#</th><th>Paper</th><th>Venue</th><th>Type</th><th>Role in my thesis</th></tr>
+<tr><td>1</td><td>Abu-Khzam, Barr, Fakhereldine, Shaw: <i>A Greedy Heuristic for Cluster Editing with Vertex Splitting</i> (GHCEVS)</td><td>AI4I 2021, pp. 38–41</td><td>Heuristic + experiments</td><td>Problem 1 (CEVS): the main published baseline</td></tr>
+<tr><td>2</td><td>Abu-Khzam, Isenmann, Thoumi: <i>Correlation Clustering with Overlap: a Heuristic Graph Editing Approach</i> (2CCEDVS)</td><td>arXiv 2412.02704, 2024</td><td>Heuristic + experiments</td><td>Problem 2 (2-club with splitting): the published competitor</td></tr>
+<tr><td>3</td><td>Firbas, Dobler, Holzer, Schafellner, Sorge, Villedieu, Wißmann: <i>The Complexity of Cluster Vertex Splitting and Company</i></td><td>SOFSEM 2024; DAM 2025; arXiv 2309.00504</td><td>Pure theory (complexity, kernel)</td><td>Problem 3 (split-only): definition, NP-hardness, cover formulation</td></tr>
+<tr><td>4</td><td>Li, Yang, Zhang, et al.: <i>Deep Graph Reinforcement Learning for Solving Multicut Problem</i></td><td>IEEE TNNLS 36(7), 2025 (Q1)</td><td>Deep RL method</td><td>The template for my RL method (MDP, GNN, D3QN, ensemble)</td></tr>
+</table>
+</div>
+
+<div class="box orange">
+<b>One idea links all four papers.</b> Normal clustering puts every item in exactly <i>one</i> group. In real data an item can belong to several groups (a protein with two functions, a person in two communities). <b>Vertex splitting</b> handles this by copying a vertex so that each copy joins a different cluster. Papers 1–3 define problems with splitting and solve them with hand-made rules (1, 2) or study how hard they are (3). Paper 4 shows that RL can learn better decisions than greedy rules for a related clustering problem without overlap. My work brings paper 4’s idea to the problems of papers 1–3.
+</div>
+
+<h3>Shared vocabulary (learn these first)</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>N(v), N[v]</td><td>Open neighbourhood (neighbours of v); closed neighbourhood = N(v) ∪ {v}.</td></tr>
+<tr><td>Cluster graph</td><td>A disjoint union of cliques, meaning every connected component is complete.</td></tr>
+<tr><td>Conflict triple / induced P<sub>3</sub></td><td>Vertices (u, v, w) with edges uv and vw but no edge uw, centred at v. A graph is a cluster graph exactly when it has no conflict triple.</td></tr>
+<tr><td>Cluster Editing (CE)</td><td>Add or delete as few edges as possible to get a cluster graph. NP-hard; FPT; has a 2k-vertex kernel.</td></tr>
+<tr><td>Vertex split</td><td>Replace v by two copies v<sub>1</sub>, v<sub>2</sub> and divide its neighbours between them. <b>Exclusive</b> (Abu-Khzam): the copies’ neighbourhoods are disjoint. <b>Inclusive</b> (Firbas): every old neighbour goes to at least one copy, possibly both.</td></tr>
+<tr><td>2-club</td><td>A vertex set in which every two vertices are at distance ≤ 2, i.e. diameter ≤ 2. A relaxation of a clique.</td></tr>
+<tr><td>FPT / kernel</td><td>FPT: solvable in f(k)·poly(n) time. Kernel: polynomial preprocessing that shrinks the instance to size g(k).</td></tr>
+<tr><td>Critical clique</td><td>A maximal set of “true twins”, i.e. vertices with the same closed neighbourhood.</td></tr>
+</table>
+
+<!-- ===================================================== -->
+<h2 class="page">Paper 1 — GHCEVS: A Greedy Heuristic for CEVS (AI4I 2021)</h2>
+
+<div class="box blue"><b>60-second summary.</b> The paper proposes the first practical heuristic for <b>Cluster Editing with Vertex Splitting (CEVS)</b>. It repeatedly picks a conflict triple and fixes it by (a) splitting the middle vertex, (b) adding the missing edge, or (c) deleting an edge. “Data polishing” thresholds decide when a split is justified. The authors test it on synthetic graphs and on protein-similarity (COG) graphs. Splitting gives a better FBCubed score (0.95 vs 0.87) than the same method without splitting, and beats K-Means. It is only 4 pages: there is no optimality comparison, no code, and several steps are left unspecified.</div>
+
+<h3>1. Problem (Sec. II, p. 39)</h3>
+<p><b>CEVS.</b> Given G = (V, E) and k: can G become a cluster graph using at most k operations (edge additions, edge deletions, vertex splits)? Earlier work: Fellows et al. (2011) bounded how many clusters a vertex may join. Abu-Khzam et al. (ISCO 2018) introduced the split operation and showed CEVS is FPT, but that algorithm is too slow for practice. This paper looks for a fast heuristic instead.</p>
+<p><b>Split definition (exclusive):</b> for a conflict triple (u, v, w), replace v by v<sub>1</sub>, v<sub>2</sub> with N[v<sub>1</sub>] ∩ N[v<sub>2</sub>] = ∅, u ∈ N(v<sub>1</sub>), w ∈ N(v<sub>2</sub>).</p>
+
+<h3>2. Method step by step (Sec. III, pp. 39–40)</h3>
+<h4>Step A — edge polishing (idea from Uno et al., “data polishing”, BigData 2017)</h4>
+<p>Two user thresholds, P<sub>Th</sub> = 0.75 and F<sub>Th</sub> = 0.25. For a pair uv:</p>
+<pre>permanent  if  |N[u] ∩ N[v]| / |N(u)| ≥ P_Th   OR   |N[u] ∩ N[v]| / |N(v)| ≥ P_Th
+forbidden  if  |N[u] ∩ N[v]| / |N(u)| ≤ F_Th   OR   |N[u] ∩ N[v]| / |N(v)| ≤ F_Th</pre>
+<p>Meaning: two vertices that share most of their neighbours should stay together (permanent). Two that share almost none should never be joined (forbidden).</p>
+
+<h4>Step B — the main loop</h4>
+<pre>do
+   find a conflict triple (u, v, w)
+   if splitting allowed AND uv, vw permanent AND uw forbidden:   # a "splitting conflict triple"
+        split v into v1, v2
+   else
+        do the cheapest edge edit: add uw, or delete uv / vw
+   re-check polishing on the affected edges                        # cascading effects
+while conflict triples remain</pre>
+
+<h4>Step C — how the split divides the neighbours</h4>
+<p>Let u be the endpoint with more common neighbours with v, i.e. |N(u) ∩ N(v)| ≥ |N(w) ∩ N(v)|. Then</p>
+<pre>N(v1) = N[u] ∩ N(v)          (v1 keeps the neighbours that also belong to u's group)
+N(v2) = N(v) \ N(v1)         (v2 takes the rest, including w)</pre>
+
+<h4>Step D — edit costs (informal in the paper)</h4>
+<ul>
+<li><b>Add uv:</b> the number of operations needed to connect the neighbours of u and v.</li>
+<li><b>Delete uv:</b> the minimum number of operations needed to disconnect the common neighbours of u and v from the rest of N[u] or N[v].</li>
+</ul>
+<p>A Boolean <code>allows_splitting</code> switches splitting off, which turns the method into plain Cluster Editing. It is also used to stop splitting once a split budget is used up.</p>
+
+<h3>3. Worked example (my own, to check that I understand the formulas)</h3>
+<div class="fig">
+<svg width="620" height="200" viewBox="0 0 620 200">
+  <g stroke="#9AA8B8" stroke-width="1.5">
+    <!-- left K5: v,u,a,b,c -->
+    <line x1="150" y1="100" x2="60" y2="40"/><line x1="150" y1="100" x2="40" y2="110"/><line x1="150" y1="100" x2="70" y2="170"/><line x1="150" y1="100" x2="110" y2="30"/>
+    <line x1="60" y1="40" x2="40" y2="110"/><line x1="60" y1="40" x2="70" y2="170"/><line x1="60" y1="40" x2="110" y2="30"/>
+    <line x1="40" y1="110" x2="70" y2="170"/><line x1="40" y1="110" x2="110" y2="30"/><line x1="70" y1="170" x2="110" y2="30"/>
+    <!-- right K5: v,w,d,e,f -->
+    <line x1="150" y1="100" x2="240" y2="40"/><line x1="150" y1="100" x2="260" y2="110"/><line x1="150" y1="100" x2="230" y2="170"/><line x1="150" y1="100" x2="190" y2="30"/>
+    <line x1="240" y1="40" x2="260" y2="110"/><line x1="240" y1="40" x2="230" y2="170"/><line x1="240" y1="40" x2="190" y2="30"/>
+    <line x1="260" y1="110" x2="230" y2="170"/><line x1="260" y1="110" x2="190" y2="30"/><line x1="230" y1="170" x2="190" y2="30"/>
+  </g>
+  <g font-family="Arial" font-size="13" text-anchor="middle">
+    <circle cx="150" cy="100" r="13" fill="#D64545"/><text x="150" y="105" fill="#fff">v</text>
+    <circle cx="40" cy="110" r="12" fill="#2F6DB5"/><text x="40" y="115" fill="#fff">u</text>
+    <circle cx="60" cy="40" r="12" fill="#2F6DB5"/><text x="60" y="45" fill="#fff">a</text>
+    <circle cx="110" cy="30" r="12" fill="#2F6DB5"/><text x="110" y="35" fill="#fff">b</text>
+    <circle cx="70" cy="170" r="12" fill="#2F6DB5"/><text x="70" y="175" fill="#fff">c</text>
+    <circle cx="260" cy="110" r="12" fill="#E9A23B"/><text x="260" y="115" fill="#fff">w</text>
+    <circle cx="240" cy="40" r="12" fill="#E9A23B"/><text x="240" y="45" fill="#fff">d</text>
+    <circle cx="190" cy="30" r="12" fill="#E9A23B"/><text x="190" y="35" fill="#fff">e</text>
+    <circle cx="230" cy="170" r="12" fill="#E9A23B"/><text x="230" y="175" fill="#fff">f</text>
+  </g>
+  <text x="310" y="105" font-family="Arial" font-size="26" fill="#2F6DB5">→</text>
+  <g stroke="#9AA8B8" stroke-width="1.5">
+    <line x1="460" y1="100" x2="370" y2="40"/><line x1="460" y1="100" x2="350" y2="110"/><line x1="460" y1="100" x2="380" y2="170"/><line x1="460" y1="100" x2="420" y2="30"/>
+    <line x1="370" y1="40" x2="350" y2="110"/><line x1="370" y1="40" x2="380" y2="170"/><line x1="370" y1="40" x2="420" y2="30"/>
+    <line x1="350" y1="110" x2="380" y2="170"/><line x1="350" y1="110" x2="420" y2="30"/><line x1="380" y1="170" x2="420" y2="30"/>
+    <line x1="500" y1="100" x2="590" y2="40"/><line x1="500" y1="100" x2="610" y2="110"/><line x1="500" y1="100" x2="580" y2="170"/><line x1="500" y1="100" x2="540" y2="30"/>
+    <line x1="590" y1="40" x2="610" y2="110"/><line x1="590" y1="40" x2="580" y2="170"/><line x1="590" y1="40" x2="540" y2="30"/>
+    <line x1="610" y1="110" x2="580" y2="170"/><line x1="610" y1="110" x2="540" y2="30"/><line x1="580" y1="170" x2="540" y2="30"/>
+  </g>
+  <g font-family="Arial" font-size="12" text-anchor="middle">
+    <circle cx="460" cy="100" r="13" fill="#D64545"/><text x="460" y="104" fill="#fff">v1</text>
+    <circle cx="500" cy="100" r="13" fill="#D64545"/><text x="500" y="104" fill="#fff">v2</text>
+    <circle cx="350" cy="110" r="11" fill="#2F6DB5"/><circle cx="370" cy="40" r="11" fill="#2F6DB5"/><circle cx="420" cy="30" r="11" fill="#2F6DB5"/><circle cx="380" cy="170" r="11" fill="#2F6DB5"/>
+    <circle cx="610" cy="110" r="11" fill="#E9A23B"/><circle cx="590" cy="40" r="11" fill="#E9A23B"/><circle cx="540" cy="30" r="11" fill="#E9A23B"/><circle cx="580" cy="170" r="11" fill="#E9A23B"/>
+  </g>
+</svg>
+<p>Two 5-cliques share v. One split gives two disjoint 5-cliques, so k = 1. Without splitting, plain Cluster Editing needs 4 deletions (cut v off one side), and v then belongs to only one group.</p>
+</div>
+<ul>
+<li><b>uv:</b> N[u] = {u,v,a,b,c}, N[v] = all 9 vertices, so |N[u] ∩ N[v]| = 5 and |N(u)| = 4. Ratio 5/4 ≥ 0.75, so uv is <b>permanent</b>. The same holds for vw.</li>
+<li><b>uw:</b> N[u] ∩ N[w] = {v}, so the ratio is 1/4 = 0.25 ≤ 0.25 and uw is <b>forbidden</b>.</li>
+<li>(u, v, w) is therefore a splitting conflict triple. |N(u) ∩ N(v)| = |N(w) ∩ N(v)| = 3, a tie, so take u. N(v<sub>1</sub>) = N[u] ∩ N(v) = {u,a,b,c} and N(v<sub>2</sub>) = {w,d,e,f}. Done.</li>
+<li><b>Observation:</b> if the two groups were triangles instead of 5-cliques, uw would have ratio 1/2 &gt; 0.25 and would <i>not</i> be forbidden. GHCEVS would then edit edges rather than split. With the paper’s thresholds, splitting only fires when the overlapping groups are large enough. Also, the numerator uses N[·] and the denominator N(·), so the ratio can exceed 1.</li>
+</ul>
+
+<h3>4. Experiments (Sec. IV, pp. 40–41)</h3>
+<table>
+<tr><th>Setup</th><th>Details</th></tr>
+<tr><td>Synthetic graphs</td><td>Their own random generator (<b>not described</b>), which also gives the editing budget. 4 size bands from 100–250 to 750–1000 vertices; 20 graphs per band; averages reported.</td></tr>
+<tr><td>Real graphs</td><td>COG protein-similarity data (weighted), turned unweighted by a similarity threshold; 75–350 vertices.</td></tr>
+<tr><td>Metrics</td><td><b>WCAD</b> (within-cluster average distance; similarity measured by common neighbours) and <b>FBCubed</b> (an overlap-aware clustering score in [0,1]; higher is better; Amigó et al. 2009).</td></tr>
+<tr><td>Baselines</td><td>The same algorithm without splitting, and K-Means.</td></tr>
+</table>
+<table>
+<tr><th>Result</th><th>Numbers (read these off Tables I–V)</th></tr>
+<tr><td>Table I: splitting improves quality</td><td>FBCubed 0.93–0.95 with splitting vs 0.86–0.87 without; WCAD slightly lower (e.g. 178.5 vs 183.1).</td></tr>
+<tr><td>Table II: splitting uses fewer operations on synthetic graphs</td><td>k = 296 vs 384 (100–250 nodes) … 1643 vs 2239 (750–1000); time slightly higher (17.9 vs 13 min at 750–1000).</td></tr>
+<tr><td>Table III: protein data</td><td>WCAD 75.1 vs 77.27 … 320.7 vs 323.5: small gains, about 9–19 splits per graph.</td></tr>
+<tr><td>Table IV: protein data budgets</td><td>Here k is <b>not</b> smaller with splitting (e.g. 764.4 vs 756.5). The authors admit there is no efficiency advantage.</td></tr>
+<tr><td>Table V: vs K-Means</td><td>FBCubed 0.93–0.95 vs 0.77–0.82, but K-Means is much faster (2.48 min vs 17.91 min at 750–1000).</td></tr>
+</table>
+
+<h3>5. Critical assessment (what a careful reader notices)</h3>
+<div class="box red">
+<ul>
+<li><b>No optimum.</b> k is never compared to an exact solution or lower bound, so we cannot tell how good the heuristic is. (Our measurement: GHCEVS is <b>12–330% above</b> the optimum/best known.)</li>
+<li><b>Under-specified:</b> the order in which conflict triples are picked is not given; the edit costs are informal; pseudocode lines 7–9 delete <i>both</i> uv and vw in one branch (probably a typo for “delete uv, else vw”); the generator is not described; no code is published. Reimplementation requires choices, which we recorded in DECISIONS.md.</li>
+<li><b>Weak baseline:</b> K-Means is not a graph-editing method and needs the number of clusters. No comparison with other overlapping-clustering methods.</li>
+<li><b>Statistics:</b> only averages over 20 graphs; no spread and no significance test.</li>
+<li><b>WCAD is ambiguous:</b> “distance” is defined via common neighbours, and it is unclear whether lower is better. The paper calls the lower values better.</li>
+<li><b>It is greedy:</b> each step is locally best and is never undone. <b>This is exactly the gap RL addresses</b> (see Paper 4).</li>
+</ul></div>
+
+<h3>6. Highlight these in your printed copy</h3>
+<ul>
+<li>p. 38 abstract: “evaluates the likelihood of splitting a vertex …”. Margin note: <i>“heuristic = greedy, irreversible”</i>.</li>
+<li>p. 39 left: the CEVS definition box. Note: <i>“exclusive split: N[v1] ∩ N[v2] = ∅”</i>.</li>
+<li>p. 39 right: the two polishing formulas. Note: <i>“numerator N[], denominator N() → can be &gt;1”</i>.</li>
+<li>p. 39 right: “W.l.o.g. let u be the vertex with the largest number of common neighbors”. Note: <i>“tie rule not given”</i>.</li>
+<li>p. 40 pseudocode lines 7–9. Note: <i>“deletes both? typo”</i>; line 2 note: <i>“which triple first? not specified”</i>.</li>
+<li>p. 40 “we implemented a random graph generator”. Note: <i>“not described → not reproducible”</i>.</li>
+<li>p. 40 Table IV: circle the higher k with splitting.</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2 class="page">Paper 2 — 2CCEDVS: Correlation Clustering with Overlap (arXiv 2024)</h2>
+
+<div class="box blue"><b>60-second summary.</b> The paper makes two changes to Cluster Editing. (1) Clusters may be <b>2-clubs</b> (diameter ≤ 2) instead of cliques, because “closely related” need not mean “directly connected”. (2) Vertices may <b>split</b> so clusters can overlap. The problem is <b>2-Club Cluster Edge Deletion with Vertex Splitting (2CCEDVS)</b>, using only deletions and splits. The paper gives two heuristics: 2CCED (no splitting) and 2CCEDVS (random-walk ordering plus a prefix cost). It compares them with MCL, ClusterONE and KaPoCE on LFR overlapping benchmarks and 4 biological networks. 2CCEDVS gets the best F-score on LFR (0.916).</div>
+
+<h3>1. Problem (Sec. 2, pp. 3–5)</h3>
+<pre>s-Club Cluster Edge Deletion with Vertex Splitting (sCCEDVS)
+Given:    G = (V, E), integers s, k
+Question: can G become a disjoint union of s-clubs using ≤ k edge deletions and/or vertex splits?</pre>
+<ul>
+<li>NP-hard but FPT for s = 2 (their ref. [35]). Without splitting, 2CCED has an O*(2.563<sup>k</sup>) algorithm.</li>
+<li>Split = the two copies’ neighbourhoods form a <b>partition</b> of N(v) (exclusive, as in Paper 1).</li>
+<li>Argument for 2-clubs: a 4-clique with one missing edge (x–z) is not a cluster under CE; you must add the edge or cut z off. As a 2-club it needs no change at all. Fewer operations and arguably better clusters.</li>
+<li>No edge <i>additions</i> are allowed, unlike CEVS.</li>
+</ul>
+<div class="fig">
+<svg width="560" height="150" viewBox="0 0 560 150">
+  <g stroke="#9AA8B8" stroke-width="1.6">
+    <line x1="50" y1="40" x2="110" y2="20"/><line x1="50" y1="40" x2="60" y2="110"/><line x1="110" y1="20" x2="140" y2="75"/><line x1="60" y1="110" x2="140" y2="75"/><line x1="110" y1="20" x2="60" y2="110"/>
+    <line x1="140" y1="75" x2="210" y2="75"/>
+    <line x1="210" y1="75" x2="260" y2="25"/><line x1="210" y1="75" x2="270" y2="120"/><line x1="260" y1="25" x2="270" y2="120"/>
+  </g>
+  <g font-family="Arial" font-size="12" text-anchor="middle">
+    <circle cx="50" cy="40" r="11" fill="#2F6DB5"/><circle cx="110" cy="20" r="11" fill="#2F6DB5"/><circle cx="60" cy="110" r="11" fill="#2F6DB5"/>
+    <circle cx="140" cy="75" r="12" fill="#D64545"/><text x="140" y="79" fill="#fff">v</text>
+    <circle cx="210" cy="75" r="11" fill="#E9A23B"/><circle cx="260" cy="25" r="11" fill="#E9A23B"/><circle cx="270" cy="120" r="11" fill="#E9A23B"/>
+  </g>
+  <text x="300" y="80" font-family="Arial" font-size="13" fill="#1F2933">v has 2 neighbours outside the blue 2-club</text>
+  <text x="300" y="100" font-family="Arial" font-size="13" fill="#1F2933">→ outdegree ≥ 2 → split v (cost 1);</text>
+  <text x="300" y="120" font-family="Arial" font-size="13" fill="#1F2933">outdegree 1 would mean delete 1 edge (cost 1)</text>
+</svg>
+<p>The blue group is a 2-club even though 50–140 is missing (distance 2 through another vertex). This illustrates the cost rule in Algorithm 2.</p>
+</div>
+
+<h3>2. Method (Sec. 3, pp. 5–7)</h3>
+<h4>Algorithm 1 — 2CCED (no splitting)</h4>
+<ol>
+<li>Score each vertex by its <b>square clustering coefficient</b>: the fraction of possible 4-cycles through it that exist.</li>
+<li>Take vertices in descending score order. Grow a cluster around each, adding vertices while the diameter stays ≤ 2 (<code>add_s_club</code>).</li>
+<li>Repeat until every vertex is clustered.</li>
+</ol>
+<h4>Algorithm 2 — 2CCEDVS (with splitting)</h4>
+<ol>
+<li>Candidate seeds: one unassigned <b>min-degree</b> vertex and one unassigned <b>max-degree</b> vertex.</li>
+<li>For each seed v, build H<sub>v</sub> from the <b>closed 2-neighbourhood</b> of v: its induced edges (both directions, weight 1), plus an arc from each distance-2 vertex u back to v, weighted by the number of u’s neighbours <i>outside</i> the 2-neighbourhood. This pulls the walk back to v.</li>
+<li>Random walk: compute the transition matrix A and take A<sup>8</sup> · e<sub>v</sub> (8 steps are “enough to reach the stationary vector”). Sort the 2-neighbourhood by this probability, highest first.</li>
+<li>For every <b>prefix</b> X of that order that is a 2-club, compute <code>cost(X) = Σ<sub>x∈X</sub> c(x) / |X|</code>, where c(x) depends on x’s outdegree (neighbours outside X): 0 → 0; 1 → 1 (delete that edge); ≥ 2 → 1 (split x: one copy keeps the neighbours in X, the other the rest).</li>
+<li>Keep the cheapest prefix over both seeds, apply its deletions and splits (<code>process</code>), mark it assigned, and repeat.</li>
+</ol>
+<p class="small">Note: the cost is an <b>average per vertex</b>, so big clusters with few cuts win. The method is greedy cluster-by-cluster and never undoes a decision.</p>
+
+<h3>3. Experiments (Sec. 4, pp. 7–10)</h3>
+<table>
+<tr><th>Item</th><th>Details</th></tr>
+<tr><td>Implementation</td><td>Python; Ubuntu laptop (i5-8350U, 8 GB). Baselines in C (MCL), Java (ClusterONE), C++ (KaPoCE).</td></tr>
+<tr><td>Baselines</td><td><b>MCL</b> (flow simulation; best inflation picked from 1.2–5.0 per dataset), <b>ClusterONE</b> (greedy cohesiveness; overlapping), <b>KaPoCE</b> (PACE 2021 heuristic-track winner for Cluster Editing; variable neighbourhood search).</td></tr>
+<tr><td>Real data</td><td>4 gene–function networks (Network Repository): bio-CE-LC, bio-CE-HT, bio-CE-GT, bio-DM-HT; 924–3k vertices. No ground truth, so they use <b>intra-/inter-cluster distance</b>.</td></tr>
+<tr><td>Synthetic</td><td>Extended LFR benchmark for overlapping, weighted networks (weights ignored); 50–200 vertices (avg 137), avg 1150 edges, 1.30 clusters per vertex; ground truth gives the <b>F-score</b>.</td></tr>
+</table>
+<table>
+<tr><th>LFR (Table 3)</th><th>F-score</th><th>Time (s)</th></tr>
+<tr><td><b>2CCEDVS</b></td><td><b>0.9159</b></td><td>4.96</td></tr>
+<tr><td>ClusterONE</td><td>0.8874</td><td>0.19</td></tr>
+<tr><td>MCL</td><td>0.7789</td><td>1.50</td></tr>
+<tr><td>2CCED</td><td>0.6675</td><td>0.98</td></tr>
+<tr><td>KaPoCE</td><td>0.5959</td><td>36.0</td></tr>
+</table>
+<p><b>Bio graphs (Table 2):</b> KaPoCE has the best intra-cluster distance (≈1.14–1.18; it builds near-cliques). 2CCEDVS is second (1.54–1.89) and has the lowest inter-cluster distance. 2CCEDVS time ranges from 8.7 s to 720 s (bio-CE-GT).</p>
+
+<h3>4. Critical assessment</h3>
+<div class="box red">
+<ul>
+<li><b>The objective (number of operations k) is never reported.</b> The paper defines an editing problem but evaluates only clustering quality. You cannot tell how close it gets to the minimum. Our work measures k (2CCEDVS was about <b>35% above the best known</b> on our test graphs).</li>
+<li><b>Internal inconsistency:</b> Sec. 4.3 says ClusterONE had “the second to last F-score”, but Table 3 shows it second best.</li>
+<li><b>Unequal tuning:</b> MCL gets the best of about 39 inflation values (tuned on the answer); the others are untuned.</li>
+<li><b>Timing is not comparable:</b> Python vs C/C++/Java, which the authors admit.</li>
+<li><b>Small evaluation:</b> LFR graphs are small (avg 137 nodes); averages only, no spread, no tests; inter-cluster distances are nearly identical for all methods.</li>
+<li><b>Ad hoc choices:</b> the “8th power”, why the min- and max-degree seeds, and the outdegree-1 vs ≥2 rule are not justified or ablated. No code was published.</li>
+<li>Small wording slip: a conflict triple is called a “path of length three”; it is a path on three vertices (P<sub>3</sub>, length 2).</li>
+</ul></div>
+
+<h3>5. Highlight these in your printed copy</h3>
+<ul>
+<li>p. 4 bottom: the x, y, z, v example. Note: <i>“2-club needs 0 ops, clique needs ≥1”</i>.</li>
+<li>p. 5: the sCCEDVS definition. Note: <i>“deletions + splits only, no additions”</i>.</li>
+<li>p. 5 Fig. 1: label which vertex splits (V → V2, V, V3).</li>
+<li>p. 6: the paragraph on the random walk and the 8th power. Note: <i>“why 8? no ablation”</i>.</li>
+<li>p. 6–7: the outdegree cost rule. Draw the small figure above in the margin.</li>
+<li>p. 7: “we selected the optimal results across all tested inflation values”. Note: <i>“MCL tuned on test data”</i>.</li>
+<li>p. 9 Sec. 4.3: “second to last F-score”. Note: <i>“contradicts Table 3”</i>.</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2 class="page">Paper 3 — Firbas et al.: The Complexity of Cluster Vertex Splitting and Company</h2>
+
+<div class="box blue"><b>60-second summary.</b> A <b>theory</b> paper with no experiments. It views overlapping clustering from three angles: covering edges with cliques, editing edges, and splitting vertices. Results: (1) <b>Sigma Clique Cover</b> is NP-complete. (2) It is <b>equivalent</b> to <b>Cluster Vertex Splitting</b> (split-only), so CVS is NP-complete too. (3) CVS has a linear kernel with ≤ 3k+3 vertices, so it is FPT. (4) A lemma used in earlier CEVS papers (the critical-clique lemma) is <b>false</b>; they give a counterexample. (5) With the corrected lemma, CEVS is NP-hard.</div>
+
+<h3>1. The three problems</h3>
+<table>
+<tr><th>Problem</th><th>Question</th></tr>
+<tr><td><b>Sigma Clique Cover (SCC)</b></td><td>Cover every <i>edge</i> by cliques C<sub>1</sub>, C<sub>2</sub>, … so that the <b>weight</b> Σ|C<sub>i</sub>| ≤ s. Not the same as Edge Clique Cover, which minimises the <i>number</i> of cliques.</td></tr>
+<tr><td><b>Cluster Vertex Splitting (CVS)</b></td><td>Can ≤ k splits turn G into a cluster graph? Split is <b>inclusive</b>: N(v<sub>1</sub>) ∪ N(v<sub>2</sub>) = N(v), so a neighbour may go to both copies.</td></tr>
+<tr><td><b>CEVS</b></td><td>As in Paper 1: splits plus edge additions and deletions, ≤ k in total.</td></tr>
+</table>
+<div class="box orange"><b>Reduction chain</b> (each arrow = “if the right one were easy, the left one would be too”):<br>
+<span class="pill">Node Clique Cover (classic NP-hard)</span> ≤<sub>P</sub> <span class="pill">Sigma Clique Cover</span> ≤<sub>P</sub> <span class="pill">Cluster Vertex Splitting</span> ≤<sub>P</sub> <span class="pill">CEVS</span><br>
+Sections: 3 (first arrow), 4 (second), 7 (third). Section 5: kernel. Section 6: the counterexample.</div>
+
+<h3>2. Key results and the idea behind each proof</h3>
+<h4>Theorem 3.5 — SCC is NP-complete (Sec. 3)</h4>
+<p>Reduce from Node Clique Cover (cover all <i>vertices</i> with ≤ s cliques). Add ℓ = 2|E|+1 new <b>universal vertices</b>: each is adjacent to every original vertex, but not to the others. Lemma 3.4: (G, s) ∈ NCC ⇔ (G<sup>ℓ</sup>, ℓ(|V|+s+1) − 1) ∈ SCC. <i>Intuition:</i> each universal vertex must have all its edges covered, and the cliques through it, minus that vertex, form a node clique cover of G. With so many universal vertices, the cost is dominated by ℓ × (cost of one node clique cover). Cheap SCC therefore means a small NCC.</p>
+
+<h4>Lemma 4.3 — CVS ≡ SCC (Sec. 4)</h4>
+<pre>(G, k) is a yes-instance of CVS   ⇔   (G, |V| − |I| + k) is a yes-instance of SCC      (I = isolated vertices)</pre>
+<p><i>Intuition:</i> after the splits, the clusters are cliques covering every edge. Each split adds exactly one vertex copy. So total weight = (non-isolated vertices) + (number of splits). Conversely, from a clique cover, split each vertex once for every extra clique it belongs to. <b>So #splits = cover weight − n.</b> Our split-only plug-in uses exactly this: k = Σ|C| − n over an edge clique cover.</p>
+<div class="fig">
+<svg width="520" height="150" viewBox="0 0 520 150">
+  <g stroke="#9AA8B8" stroke-width="1.6">
+    <line x1="80" y1="30" x2="40" y2="110"/><line x1="80" y1="30" x2="120" y2="110"/><line x1="40" y1="110" x2="120" y2="110"/>
+    <line x1="80" y1="30" x2="170" y2="60"/><line x1="120" y1="110" x2="170" y2="60"/>
+  </g>
+  <g font-family="Arial" font-size="12" text-anchor="middle">
+    <circle cx="80" cy="30" r="12" fill="#D64545"/><text x="80" y="34" fill="#fff">v1</text>
+    <circle cx="40" cy="110" r="12" fill="#2F6DB5"/><text x="40" y="114" fill="#fff">v2</text>
+    <circle cx="120" cy="110" r="12" fill="#D64545"/><text x="120" y="114" fill="#fff">v3</text>
+    <circle cx="170" cy="60" r="12" fill="#E9A23B"/><text x="170" y="64" fill="#fff">v4</text>
+    <circle cx="230" cy="110" r="12" fill="#9AA8B8"/><text x="230" y="114" fill="#fff">v5</text>
+  </g>
+  <text x="270" y="40" font-family="Arial" font-size="13">Cover {v1,v2,v3}, {v1,v3,v4}: weight 6</text>
+  <text x="270" y="62" font-family="Arial" font-size="13">non-isolated vertices: 4 (v5 is isolated)</text>
+  <text x="270" y="84" font-family="Arial" font-size="13">→ splits = 6 − 4 = 2 (split v1 and v3)</text>
+  <text x="270" y="110" font-family="Arial" font-size="13" fill="#4A5568">The paper’s Fig. 1, read through Lemma 4.3</text>
+</svg>
+</div>
+
+<h4>Theorem 5.7 — linear kernel for CVS (Sec. 5)</h4>
+<p>Uses <b>critical cliques</b> (maximal sets of true twins) and the critical clique graph CC(G). Two rules:</p>
+<ul>
+<li><b>Rule I:</b> if a critical clique has ≥ 2 vertices and its neighbourhood in CC(G) is a clique (“reducible”), delete one of its vertices (and any vertex left isolated). k stays the same.</li>
+<li><b>Rule II:</b> if Rule I does not apply and |V| &gt; 3k, answer “no”: output a trivial no-instance (P<sub>3</sub>, k = 0). The reason is a counting lower bound on the cover weight.</li>
+</ul>
+<p>Result: an equivalent instance with ≤ 3k + 3 vertices, so CVS is <b>FPT</b>. Brute force on the kernel takes 2<sup>O(k²)</sup>; with more care, 2<sup>O(k log k)</sup>.</p>
+
+<h4>Section 6 — the critical-clique lemma is wrong</h4>
+<ul>
+<li>CEVS in cover language (Lemma 6.1): pick sets covering V. <b>cost = (non-edges inside a set) + (edges in no set) + (Σ|C| − |V|)</b>, i.e. additions + deletions + splits. <b>This is exactly the model behind our exact solver</b> (src/exact/cover_ilp.py).</li>
+<li>Abu-Khzam et al. (ISCO 2018) claimed: in <i>every</i> optimal cover, each critical clique sits entirely inside a set or entirely outside it. Fig. 7 gives an 8-vertex counterexample with an optimal cost-6 cover that cuts a critical clique.</li>
+<li>Proof that 6 is optimal (Prop. 6.3): a <b>packing of 6 modification-disjoint P<sub>3</sub>s</b>, meaning no two share a vertex pair or a centre, so each needs its own operation. This is a classic lower-bound technique.</li>
+<li>Corrected Lemma 6.4 (Abu-Khzam et al., arXiv v2, 2023): <i>some</i> optimal solution never cuts critical cliques.</li>
+</ul>
+
+<h4>Theorem 7.1 — CEVS is NP-hard</h4>
+<p>From CVS (G, k): replace each vertex by a clique of k+1 copies and set s = k(k+1). With such big blocks, deleting or adding edges between blocks costs ≥ (k+1)², which is too expensive. The best solution therefore only splits whole blocks, which mirrors a CVS solution. Arrighi et al. (IPEC 2023) showed NP-hardness of CEVS independently, at the same time.</p>
+
+<h3>3. Open problems they list (Sec. 8)</h3>
+<ul>
+<li>A smaller kernel; a kernel with a linear number of <i>edges</i>.</li>
+<li>A 2<sup>O(k)</sup>·poly algorithm for CVS.</li>
+<li>Parameters for <b>large</b> overlap, since k is small only when overlap is small.</li>
+</ul>
+
+<h3>4. Critical assessment and relevance</h3>
+<div class="box red">
+<ul>
+<li>Purely theoretical: <b>no algorithm for practice, no heuristic, no experiments</b>. For the split-only problem, no published heuristic exists, so we built our own baselines (greedy clique cover, best-of-N, exact ILP for n ≤ 40).</li>
+<li>Its split is <b>inclusive</b>, while Papers 1–2 use <b>exclusive</b> splits. These are different problems, and I must state which one I use.</li>
+<li>NP-hardness justifies heuristics and learning. The kernel works only when k is small, while our dense graphs have large k.</li>
+<li>Scientific value: it corrected an error in the literature that two other papers relied on.</li>
+</ul></div>
+
+<h3>5. Highlight these in your printed copy</h3>
+<ul>
+<li>p. 2: the split definition, “at least one of the copies”. Note: <i>“INCLUSIVE ≠ Abu-Khzam”</i>.</li>
+<li>p. 3: the reduction chain. Copy it into the margin as arrows.</li>
+<li>p. 4–5: Def. 3.1 and Fig. 1. Note: <i>“weight = Σ|C|, not #cliques”</i>.</li>
+<li>Lemma 4.3. Note: <i>“#splits = weight − n → our split-only objective”</i>.</li>
+<li>Theorem 5.7, Rules I and II. Note: <i>“3k+3 vertices → FPT”</i>.</li>
+<li>Sec. 6 cost formula. Note: <i>“= our cover ILP”</i>. Fig. 7: <i>“counterexample, cost 6”</i>.</li>
+<li>Theorem 7.1. Note: <i>“blow-up to (k+1)-cliques”</i>.</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2 class="page">Paper 4 — Li et al.: Deep Graph RL for the Multicut Problem (IEEE TNNLS 2025)</h2>
+
+<div class="box blue"><b>60-second summary.</b> Multicut (correlation clustering, no overlap) is NP-hard, and the usual fast solvers are <b>greedy</b>. GAEC, for example, always contracts the heaviest edge and cannot undo it. The authors turn solving into a game: <b>contract one edge per step</b> (merge two clusters). An RL agent learns which edge to contract. It uses a GNN (“SS2V”) that reads both the contracted graph and the original graph, trained with <b>n-step dueling double DQN (D3QN)</b>. At test time an ensemble of H = 10 saved policies keeps the best answer. It beats all non-exact solvers on BA/WS/ER graphs with 20–60 nodes and on cropped real instances. It is the template for my method.</div>
+
+<h3>1. Problem (Sec. III)</h3>
+<pre>Minimum Cost Multicut:  min  Σ_{e ∈ M} w_e   over all multicuts M   (w_e ∈ ℝ; negative = should be separated)
+ILP:  y_e ∈ {0,1} (1 = cut);   cycle inequalities: for each cycle C and e ∈ C,  y_e ≤ Σ_{e' ∈ C \ e} y_e'</pre>
+<p>A cycle cannot have exactly one cut edge; this keeps the partition consistent. The number of clusters is not fixed in advance.</p>
+
+<h3>2. The MDP: “EC-MDP” (Sec. IV-B)</h3>
+<div class="fig">
+<svg width="640" height="150" viewBox="0 0 640 150">
+  <g font-family="Arial" font-size="12" text-anchor="middle">
+    <rect x="10" y="40" width="110" height="60" rx="8" fill="#EAF2FB" stroke="#2F6DB5" stroke-width="1.5"/><text x="65" y="65">State s_t</text><text x="65" y="82" font-size="11">contracted graph +</text><text x="65" y="95" font-size="11">original w/ cut marks</text>
+    <rect x="150" y="40" width="110" height="60" rx="8" fill="#F1EEFA" stroke="#7B5CC4" stroke-width="1.5"/><text x="205" y="65">SS2V GNN</text><text x="205" y="82" font-size="11">2 rounds, 64-dim</text><text x="205" y="95" font-size="11">bilevel features</text>
+    <rect x="290" y="40" width="110" height="60" rx="8" fill="#FFF4E0" stroke="#E9A23B" stroke-width="1.5"/><text x="345" y="65">Q(s, edge)</text><text x="345" y="82" font-size="11">dueling: V + A − mean A</text>
+    <rect x="430" y="40" width="90" height="60" rx="8" fill="#EAF6EE" stroke="#4CAF6E" stroke-width="1.5"/><text x="475" y="65">Action</text><text x="475" y="82" font-size="11">contract argmax</text>
+    <rect x="545" y="40" width="85" height="60" rx="8" fill="#EAF2FB" stroke="#2F6DB5" stroke-width="1.5"/><text x="587" y="65">Reward</text><text x="587" y="82" font-size="11">= w of edge</text>
+    <text x="135" y="75" fill="#2F6DB5" font-size="18">›</text><text x="275" y="75" fill="#2F6DB5" font-size="18">›</text><text x="415" y="75" fill="#2F6DB5" font-size="18">›</text><text x="533" y="75" fill="#2F6DB5" font-size="18">›</text>
+    <text x="320" y="130" fill="#4A5568" font-size="12">repeat until no positive-weight edge remains (termination)</text>
+  </g>
+</svg>
+</div>
+<table>
+<tr><th>Component</th><th>Definition</th></tr>
+<tr><td>State</td><td>The current contracted graph G′<sup>(t)</sup> (one vertex per cluster) <b>and</b> the original graph G with cut marks.</td></tr>
+<tr><td>Action</td><td>Contract one edge (u, v) of G′<sup>(t)</sup>: merge the two clusters; parallel edges merge with weights summed (Eqs. 4–6).</td></tr>
+<tr><td>Transition</td><td>Deterministic.</td></tr>
+<tr><td>Reward</td><td>obj(s<sub>t</sub>) − obj(s<sub>t+1</sub>), which equals the weight of the contracted edge. The objective always equals the total edge weight left in G′.</td></tr>
+<tr><td>Discount</td><td>γ = 0.95 (between greedy and far-sighted).</td></tr>
+<tr><td>Termination</td><td>No positive-weight edge left. At most |V| − 1 contractions, so the episode is short and the graph <b>shrinks</b>.</td></tr>
+</table>
+<p class="small">Key point: the plain greedy GAEC is this same game played with “pick the heaviest edge”. RL learns a better choice inside the same framework, so <b>GAEC is the natural ablation</b>.</p>
+
+<h3>3. The network: SS2V (Sec. V-A, B)</h3>
+<ul>
+<li>Based on structure2vec (Dai et al. 2017, mean-field inference). Two sub-networks:
+<ul><li>On the <b>contracted graph</b>: static feature ξ<sub>u′</sub> = Σ ReLU(θ<sub>1</sub>w), then K′ rounds μ<sup>k</sup> = ReLU(θ<sub>2</sub>ξ + θ<sub>3</sub>μ<sup>k−1</sup> + θ<sub>4</sub>Σ<sub>nbrs</sub>μ<sup>k−1</sup>).</li>
+<li>On the <b>original graph</b>: the same, but the edge input is [weight, cut mark] (Eqs. 10–11).</li></ul></li>
+<li>Combine (Eq. 12): h<sub>u′</sub> = θ<sub>9</sub>[μ<sub>u′</sub>, Σ<sub>u ∈ cluster</sub> μ<sub>u</sub>, |cluster|]. This merges “outside” and “inside” views; they call it <b>bilevel</b>.</li>
+<li>State vector: ReLU(Σ h, |V<sup>(t)</sup>|). Action (edge) vector: ReLU(θ<sub>10</sub>(h<sub>u′</sub>+h<sub>v′</sub>), θ<sub>11</sub>w).</li>
+<li><b>Dueling head</b> (Eq. 15): Q = V(s) + A(s,a) − mean A. Two-layer MLPs.</li>
+<li>Sizes: K = K′ = 2 rounds, p = q = 64, b = 16, d = 32.</li>
+</ul>
+
+<h3>4. Learning: n-step D3QN (Sec. V-C, Alg. 1)</h3>
+<pre>target x = r_{t,t+N}                                   if the episode ends within N steps
+         = r_{t,t+N} + γ^N · Q(s_{t+N}, â; θ⁻)          otherwise,   â = argmax_a Q(s_{t+N}, a; θ)   ← double DQN
+loss = E[(Q(s_t, a_t; θ) − x)²]   over a replay memory;   θ⁻ = target network, copied every f1 = 5 episodes</pre>
+<table>
+<tr><th>Hyperparameter</th><th>Value</th></tr>
+<tr><td>N-step</td><td>3</td></tr>
+<tr><td>ε-greedy</td><td>0.3 → 0.05, linear</td></tr>
+<tr><td>Optimiser</td><td>AdamW, cyclical LR 0.001 ↔ 0.005, cycle 500 episodes, decay 0.98</td></tr>
+<tr><td>Graph batch</td><td>10 graphs per episode</td></tr>
+<tr><td>Episodes / memory / tuple batch</td><td>50k / 150k / 64 (small); 20k / 150k–200k / 96–128 (medium, large)</td></tr>
+<tr><td>Data</td><td>500 train / 50 val / 50 test per setting; weights ~ U(−1, 1)</td></tr>
+<tr><td>Hardware</td><td>Intel i9 CPU, PyTorch 1.7</td></tr>
+</table>
+<p><b>Ensemble inference (Sec. V-D):</b> the H = 10 policies that scored best on validation each solve the instance, and the best result is kept. Complexity O(|V||E|).</p>
+
+<h3>5. Experiments (Sec. VI)</h3>
+<ul>
+<li><b>Baselines (10 + exact):</b> node aggregation BEST, FIRST, VOTE, PIVOT; edge contraction GAEC, GF, BEC (greedy, monotone); move-making CGC, Fusion Moves, KLj (reversible local search); CPLEX as the exact gold standard.</li>
+<li><b>Synthetic:</b> BA (4 edges per new node), WS (6 neighbours, rewiring 0.2), ER (p = 0.175 / 0.15 / 0.125); 20, 40, 60 nodes.</li>
+<li><b>Real:</b> OpenGM2 (image-seg, knott-3d EM volumes, karate/lesmis/football modularity) plus SNEMI3D, CREMI-C, FIB25, <b>cropped</b> to 25–50 nodes.</li>
+</ul>
+<table>
+<tr><th>Table I (total objective, lower = better)</th><th>CPLEX (optimal)</th><th>Ours H=10</th><th>Ours H=1</th><th>KLj (best local search)</th><th>GAEC (greedy)</th></tr>
+<tr><td>BA, 40 nodes</td><td>−1265.0</td><td><b>−1250.9</b> (1.1% gap)</td><td>−1221.2</td><td>−1239.4 (2.0%)</td><td>−1215.1 (3.9%)</td></tr>
+<tr><td>ER, 60 nodes</td><td>−1985.3</td><td><b>−1945.6</b> (2.0%)</td><td>−1915.9</td><td>−1944.7 (2.0%)</td><td>−1908.9 (3.8%)</td></tr>
+</table>
+<p class="small">Gaps are my own calculation: (CPLEX − method) / |CPLEX|.</p>
+<ul>
+<li><b>Main claims:</b> H = 10 beats every non-exact solver on all 9 synthetic sets. H = 1 beats the greedy (monotone) solvers in most cases but <b>not</b> the local-search ones.</li>
+<li><b>Fig. 4 (time):</b> H = 1 needs &lt; 0.5 s per 60-node instance. H = 10 is the <b>slowest method in the plot</b>, slower even than CPLEX on BA/WS/ER at 20–60 nodes.</li>
+<li><b>Table II (transfer):</b> works best within the same graph model; BA transfers well across sizes.</li>
+<li><b>Table III (80–120 nodes):</b> competitive with FM/KLj on BA, weaker on ER. CPLEX finds no ER-100 solution within a week.</li>
+<li><b>Table IV (ablation, BA-40):</b> K = K′ = 2 is best (−1250.93). Removing either sub-network makes it worse, so <b>both graphs are needed</b>.</li>
+<li><b>Fig. 5:</b> the big gain is from H = 1 to H ≈ 3; H = 10 is a good trade-off.</li>
+<li><b>Table V (real):</b> best or tied on most sets; many EM sets are tied at the optimum by several solvers, so they are easy.</li>
+</ul>
+
+<h3>6. Critical assessment</h3>
+<div class="box red">
+<ul>
+<li><b>Unfair budget:</b> H = 10 runs 10 policies but is compared with single runs of the baselines, and it is slower than CPLEX on these sizes. A fair test gives baselines the same time (e.g. best-of-N restarts). <b>We do this:</b> equal steps and equal time, H = 1 and H = 10, against best-of-N.</li>
+<li><b>Tiny instances:</b> trained on 20–60 nodes; real data cropped to 25–50 nodes, where CPLEX is optimal anyway.</li>
+<li><b>No spread or seeds:</b> only totals over 50 instances, no significance tests.</li>
+<li><b>Not reversible:</b> contractions cannot be undone. The authors list reversible moves as future work (item 3) and other partitioning problems as item 5. <b>My paper does both</b>: a reversible improvement game (ECO-DQN style) for overlapping clustering.</li>
+<li>Headroom is small: greedy is only 2–4% from optimal, yet this was enough for a Q1 journal.</li>
+</ul></div>
+
+<h3>7. What I took from it, and what I changed</h3>
+<table>
+<tr><th>Li et al.</th><th>My method</th><th>Why changed</th></tr>
+<tr><td>Constructive: contract edges, graph shrinks</td><td>Improvement game on a cluster family; reversible moves; start from the heuristic’s solution</td><td>Splits make the graph grow; reversibility is their listed future work</td></tr>
+<tr><td>Action = an edge</td><td>Action = a vertex (Version A); vertex + move (Version B)</td><td>Several move types (split / move / remove / merge)</td></tr>
+<tr><td>Reward = objective improvement</td><td>Improvement over the best score so far (ECO-DQN)</td><td>Unweighted: every operation costs 1, so many ties</td></tr>
+<tr><td>SS2V, 2 rounds, 64-dim, two graphs</td><td>GNN, 2 rounds, 64-dim, two edge types (original edges + same-cluster links)</td><td>Same “bilevel” idea</td></tr>
+<tr><td>3-step D3QN, ε 0.3 → 0.05, AdamW</td><td>Same family: n-step dueling double DQN</td><td>Proven setup</td></tr>
+<tr><td>Ensemble H = 10</td><td>H = 1 and H = 10, always vs best-of-N at equal time</td><td>Fair comparison</td></tr>
+</table>
+
+<h3>8. Highlight these in your printed copy</h3>
+<ul>
+<li>p. 2 Fig. 1 (GAEC vs exact). Note: <i>“greedy = short-sighted → why RL”</i>.</li>
+<li>Contribution list (p. 2). Note: <i>“first RL for edge contraction”</i>.</li>
+<li>Sec. IV-B, items 1–6 (state, action, transition, reward, γ, termination). Number them in the margin.</li>
+<li>Eqs. 8–12 (SS2V). Note: <i>“two graphs → bilevel”</i>. Eq. 15: <i>“dueling”</i>. Eqs. 18–20: <i>“double DQN target”</i>.</li>
+<li>Algorithm 1. Mark the ε-greedy line and the replay memory.</li>
+<li>Sec. VI-B (hyperparameters). Box γ = 0.95, K = 2, 64-dim, H = 10.</li>
+<li>Table I: circle CPLEX, H = 10, KLj, GAEC for one column and write the gaps. Fig. 4: <i>“H=10 slower than CPLEX!”</i></li>
+<li>Table IV: circle −1250.93. Sec. VII future work items 3 and 5: <i>“→ my thesis”</i>.</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2 class="page">Putting the 4 Papers Together</h2>
+
+<h3>Comparison matrix</h3>
+<table>
+<tr><th></th><th>P1 GHCEVS</th><th>P2 2CCEDVS</th><th>P3 Firbas</th><th>P4 Li et al.</th></tr>
+<tr><td>Cluster model</td><td>Clique</td><td>2-club</td><td>Clique</td><td>Connected part (multicut)</td></tr>
+<tr><td>Operations</td><td>Add, delete, split</td><td>Delete, split</td><td>Split only (CVS); + edits (CEVS)</td><td>Contract edge (no overlap)</td></tr>
+<tr><td>Split type</td><td>Exclusive</td><td>Exclusive (partition)</td><td>Inclusive</td><td>None</td></tr>
+<tr><td>Method</td><td>Greedy triple resolution + polishing</td><td>Greedy cluster growth, random-walk order</td><td>Reductions, kernel</td><td>Deep RL (GNN + D3QN)</td></tr>
+<tr><td>Reports the objective?</td><td>Yes (k), no optimum</td><td><b>No</b></td><td>Not applicable</td><td>Yes, vs CPLEX optimum</td></tr>
+<tr><td>Main metric</td><td>FBCubed, WCAD, k</td><td>F-score, intra/inter distance</td><td>Theorems</td><td>Total objective, time</td></tr>
+<tr><td>Code public?</td><td>No</td><td>No</td><td>Not applicable</td><td>Yes (GitHub)</td></tr>
+<tr><td>Main weakness</td><td>Under-specified; no optimum; greedy</td><td>No k reported; unfair tuning and timing</td><td>No practical algorithm</td><td>Small graphs; H = 10 budget unfair; irreversible</td></tr>
+</table>
+
+<h3>The gap in the literature (say this in one breath)</h3>
+<div class="box green">
+“All published heuristics for clustering with vertex splitting (P1, P2) are <b>hand-designed greedy rules</b>. They are never compared to the optimum, and they never undo a decision. The theory (P3) says these problems are NP-hard, so exact methods do not scale. Deep RL has beaten greedy rules on clustering <b>without</b> overlap (P4), but only constructively and with irreversible moves, and the authors list reversible actions and other partitioning problems as future work. <b>Nobody has learned where to split.</b> My thesis fills this gap: one RL agent guides a reversible local search for three splitting problems and is evaluated fairly, at equal time, against greedy, best-of-N, local search and exact solutions.”
+</div>
+
+<h3>Questions your professor may ask, with answers</h3>
+<dl class="qa">
+<dt>Q: Why does GHCEVS need thresholds at all?</dt>
+<dd>To decide when a split is justified instead of an edit. If uv and vw share many neighbours (permanent) but u and w share almost none (forbidden), v really sits in two groups. The thresholds come from data polishing (Uno et al. 2017).</dd>
+<dt>Q: What is the difference between the splits in Paper 1 and Paper 3?</dt>
+<dd>Paper 1 (and 2): exclusive, so the copies’ neighbourhoods are disjoint. Paper 3: inclusive, so a neighbour may stay adjacent to both copies. Inclusive splits can need fewer operations. They are different problems.</dd>
+<dt>Q: Why 2-clubs instead of cliques?</dt>
+<dd>A clique demands that every pair is directly linked, which is too strict for noisy data like protein networks. A 2-club only asks that everyone is within two hops, so fewer deletions are needed and the clusters are biologically more plausible.</dd>
+<dt>Q: What is a sigma clique cover, and why does it matter?</dt>
+<dd>Cliques covering every edge, with cost = sum of clique sizes. Lemma 4.3 shows #splits = cover weight − #non-isolated vertices. So the split-only problem is exactly a covering problem, which is how we compute it and solve it exactly with an ILP.</dd>
+<dt>Q: What did Firbas et al. find wrong in earlier work?</dt>
+<dd>The critical-clique lemma (Abu-Khzam et al., ISCO 2018) claimed that every optimal solution keeps critical cliques together. Their 8-vertex graph has an optimal cost-6 solution that cuts one. Optimality is proved by packing 6 modification-disjoint P<sub>3</sub>s. A weaker corrected version (some optimal solution exists that keeps them together) was later proved.</dd>
+<dt>Q: How does the RL agent in Li et al. choose an action?</dt>
+<dd>The SS2V GNN embeds both graphs. For each candidate edge, a dueling head gives Q = V(s) + A(s,a) − mean A, and the agent contracts the edge with the highest Q. It is trained with 3-step double DQN on rewards equal to the contracted edge weight.</dd>
+<dt>Q: Why do they use “double” and “dueling” DQN?</dt>
+<dd>Double: one network chooses the next action and the target network evaluates it, which reduces over-estimation of Q. Dueling: separating state value from action advantage helps when many actions are similarly good. N-step returns spread reward faster.</dd>
+<dt>Q: Is Li et al.’s comparison fair?</dt>
+<dd>Only partly. H = 10 runs ten policies, is slower than CPLEX on these sizes, and is compared with single runs of the heuristics. A fair test gives each method the same time or number of runs. That is why I always compare at equal time and against best-of-N.</dd>
+<dt>Q: Why not just use the exact solver?</dt>
+<dd>All the problems are NP-hard (P3). In our tests the exact cover ILP fails on dense graphs from about 60 nodes, while heuristics are needed for hundreds of nodes.</dd>
+<dt>Q: Which paper was hardest to reproduce, and why?</dt>
+<dd>Paper 1: the triple order, edit costs and generator are unspecified, and the pseudocode has a likely typo. Paper 2: the cost rule and the random walk are described, but no code is given and k is never reported. We recorded every interpretation choice.</dd>
+</dl>
+
+<h3>Old-school checklist (what “studied it properly” looks like)</h3>
+<div class="box purple">
+<ol>
+<li>Print all four PDFs. Use one highlighter colour for <b>definitions</b>, another for <b>results</b>, and a pen for <b>critiques</b>.</li>
+<li>Work through the margin notes listed in the “Highlight these” section of each paper.</li>
+<li>Redo the two small worked examples by hand on the paper: the two-5-cliques split (P1) and the weight − n count (P3, Fig. 1). Compute one gap column of Li et al.’s Table I yourself.</li>
+<li>On the first page of each paper write a 3-line summary: <i>problem / method / main result</i>, plus one weakness.</li>
+<li>Bring the comparison matrix (previous page) as your one-page synthesis sheet.</li>
+</ol></div>
+
+<p class="small">Sources: the four PDFs (GHCEVS and Li et al. from papers/; 2CCEDVS arXiv 2412.02704v1; Firbas et al. arXiv 2309.00504v3). Numbers are copied from the papers’ tables; gaps and the worked examples are my own calculations. The “≈35% above best” and “12–330%” figures come from our own experiments (DECISIONS.md, D59 and the headroom results).</p>
+</body>
+</html>

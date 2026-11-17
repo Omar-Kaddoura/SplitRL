@@ -16,3 +16,10 @@ direct_conflict_rl/results/*
 direct_conflict_rl/checkpoints/
 direct_conflict_rl/runs/
 *.pt
+
+# Licensed papers and third-party material - keep local only
+Exam_Papers/*.pdf
+framwork/CSC689_*.pdf
+ghcevs_improvement/docs/examples/
+ghcevs_improvement/docs/presentation/claude_design_package/reference/
+ghcevs_improvement/docs/presentation/claude_design_package.zip

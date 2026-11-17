@@ -1,0 +1,897 @@
+% Learning Where to Split: Reinforcement-Learning-Guided Local Search for
+% Overlapping Clustering by Vertex Splitting.
+% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+\begin{filecontents*}[overwrite]{refs.bib}
+@article{bendor,
+  author = {Ben-Dor, Amir and Shamir, Ron and Yakhini, Zohar},
+  title = {{Clustering Gene Expression Patterns}},
+  year = {1999},
+  journal = {Journal of Computational Biology},
+  volume = {6},
+  number = {3-4},
+  pages = {281--297},
+  doi = {10.1089/106652799318274}
+}
+
+@article{shamir,
+  author = {Shamir, Ron and Sharan, Roded and Tsur, Dekel},
+  title = {{Cluster graph modification problems}},
+  year = {2004},
+  journal = {Discrete Applied Mathematics},
+  volume = {144},
+  number = {1-2},
+  pages = {173--182},
+  doi = {10.1016/j.dam.2004.01.007}
+}
+
+@article{bansal,
+  author = {Bansal, Nikhil and Blum, Avrim and Chawla, Shuchi},
+  title = {{Correlation Clustering}},
+  year = {2004},
+  journal = {Machine Learning},
+  volume = {56},
+  number = {1-3},
+  pages = {89--113},
+  doi = {10.1023/B:MACH.0000033116.57574.95}
+}
+
+@article{bocker,
+  author = {Böcker, Sebastian and Briesemeister, Sebastian and Klau, Gunnar W.},
+  title = {{Exact Algorithms for Cluster Editing: Evaluation and Experiments}},
+  year = {2011},
+  journal = {Algorithmica},
+  volume = {60},
+  number = {2},
+  pages = {316--334},
+  doi = {10.1007/s00453-009-9339-7}
+}
+
+@inproceedings{blasius,
+  author = {Bläsius, Thomas and Fischbeck, Philipp and Gottesbüren, Lars and Hamann, Michael and Heuer, Tobias and Spinner, Jonas and Weyand, Christopher and Wilhelm, Marcus},
+  title = {{A Branch-And-Bound Algorithm for Cluster Editing}},
+  year = {2022},
+  booktitle = {20th International Symposium on Experimental Algorithms (SEA 2022)},
+  series = {LIPIcs},
+  volume = {233},
+  pages = {13:1--13:19},
+  publisher = {Schloss Dagstuhl--Leibniz-Zentrum f{\"u}r Informatik},
+  doi = {10.4230/LIPIcs.SEA.2022.13}
+}
+
+@inproceedings{pace,
+  author = {Kellerhals, Leon and Koana, Tomohiro and Nichterlein, André and Zschoche, Philipp},
+  title = {{The PACE 2021 Parameterized Algorithms and Computational Experiments Challenge: Cluster Editing}},
+  year = {2021},
+  booktitle = {16th International Symposium on Parameterized and Exact Computation (IPEC 2021)},
+  series = {LIPIcs},
+  volume = {214},
+  pages = {26:1--26:18},
+  publisher = {Schloss Dagstuhl--Leibniz-Zentrum f{\"u}r Informatik},
+  doi = {10.4230/LIPIcs.IPEC.2021.26}
+}
+
+@article{fellows,
+  author = {Fellows, Michael R. and Guo, Jiong and Komusiewicz, Christian and Niedermeier, Rolf and Uhlmann, Johannes},
+  title = {{Graph-based data clustering with overlaps}},
+  year = {2011},
+  journal = {Discrete Optimization},
+  volume = {8},
+  number = {1},
+  pages = {2--17},
+  doi = {10.1016/j.disopt.2010.09.006}
+}
+
+@inproceedings{cevs,
+  author = {Abu-Khzam, Faisal N. and Egan, Judith and Gaspers, Serge and Shaw, Alexis and Shaw, Peter},
+  title = {{Cluster Editing with Vertex Splitting}},
+  year = {2018},
+  booktitle = {Combinatorial Optimization (ISCO 2018)},
+  series = {Lecture Notes in Computer Science},
+  pages = {1--13},
+  publisher = {Springer International Publishing},
+  doi = {10.1007/978-3-319-96151-4_1}
+}
+
+@inproceedings{ghcevs,
+  author = {Abu-Khzam, Faisal N. and Barr, Joseph R. and Fakhereldine, Amin and Shaw, Peter},
+  title = {{A Greedy Heuristic for Cluster Editing with Vertex Splitting}},
+  year = {2021},
+  booktitle = {2021 4th International Conference on Artificial Intelligence for Industries (AI4I)},
+  pages = {38--41},
+  publisher = {IEEE},
+  doi = {10.1109/AI4I51902.2021.00017}
+}
+
+@misc{twoclub,
+  author = {Abu-Khzam, Faisal N. and Isenmann, Lucas and Thoumi, Sergio},
+  title = {{Correlation Clustering with Overlap: a Heuristic Graph Editing Approach}},
+  year = {2024},
+  howpublished = {arXiv preprint arXiv:2412.02704},
+  doi = {10.48550/arXiv.2412.02704}
+}
+
+@inproceedings{firbas24,
+  author = {Firbas, Alexander and Dobler, Alexander and Holzer, Fabian and Schafellner, Jakob and Sorge, Manuel and Villedieu, Anaïs and Wißmann, Monika},
+  title = {{The Complexity of Cluster Vertex Splitting and Company}},
+  year = {2024},
+  booktitle = {SOFSEM 2024: Theory and Practice of Computer Science},
+  series = {Lecture Notes in Computer Science},
+  pages = {226--239},
+  publisher = {Springer Nature Switzerland},
+  doi = {10.1007/978-3-031-52113-3_16}
+}
+
+@inproceedings{nollenburg,
+  author = {Nöllenburg, Martin and Sorge, Manuel and Terziadis, Soeren and Villedieu, Anaïs and Wu, Hsiang-Yun and Wulms, Jules},
+  title = {{Planarizing Graphs and Their Drawings by Vertex Splitting}},
+  year = {2023},
+  booktitle = {Graph Drawing and Network Visualization (GD 2022)},
+  series = {Lecture Notes in Computer Science},
+  pages = {232--246},
+  publisher = {Springer International Publishing},
+  doi = {10.1007/978-3-031-22203-0_17}
+}
+
+@inproceedings{bentert,
+  author = {Bentert, Matthias and Crane, Alex and Drange, Pål Grønås and Reidl, Felix and Sullivan, Blair D.},
+  title = {{Correlation Clustering with Vertex Splitting}},
+  year = {2024},
+  booktitle = {19th Scandinavian Symposium and Workshops on Algorithm Theory (SWAT 2024)},
+  series = {LIPIcs},
+  volume = {294},
+  pages = {8:1--8:17},
+  publisher = {Schloss Dagstuhl--Leibniz-Zentrum f{\"u}r Informatik},
+  doi = {10.4230/LIPIcs.SWAT.2024.8}
+}
+
+@inproceedings{epasto17,
+  author = {Epasto, Alessandro and Lattanzi, Silvio and Paes Leme, Renato},
+  title = {{Ego-Splitting Framework: From Non-Overlapping to Overlapping Clusters}},
+  year = {2017},
+  booktitle = {Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  pages = {145--154},
+  publisher = {ACM},
+  doi = {10.1145/3097983.3098054}
+}
+
+@inproceedings{epasto19,
+  author = {Epasto, Alessandro and Perozzi, Bryan},
+  title = {{Is a Single Embedding Enough? Learning Node Representations that Capture Multiple Social Contexts}},
+  year = {2019},
+  booktitle = {The World Wide Web Conference},
+  pages = {394--404},
+  publisher = {ACM},
+  doi = {10.1145/3308558.3313660}
+}
+
+@article{netrepo,
+  author = {Rossi, Ryan and Ahmed, Nesreen},
+  title = {{The Network Data Repository with Interactive Graph Analytics and Visualization}},
+  year = {2015},
+  journal = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume = {29},
+  number = {1},
+  doi = {10.1609/aaai.v29i1.9277}
+}
+
+@article{gronemann,
+  author = {Gronemann, Martin and Nöllenburg, Martin and Villedieu, Anaïs},
+  title = {{Splitting Plane Graphs to Outerplanarity}},
+  year = {2024},
+  journal = {Journal of Graph Algorithms and Applications},
+  volume = {28},
+  number = {3},
+  pages = {31--48},
+  doi = {10.7155/jgaa.v28i3.2970}
+}
+
+@inproceedings{eades,
+  author = {Eades, P. and de Mendonça N, C. F. X.},
+  title = {{Vertex splitting and tension-free layout}},
+  year = {1996},
+  booktitle = {Graph Drawing (GD 1995)},
+  series = {Lecture Notes in Computer Science},
+  pages = {202--211},
+  publisher = {Springer Berlin Heidelberg},
+  doi = {10.1007/BFb0021804}
+}
+
+@inproceedings{ahmed22,
+  author = {Ahmed, Reyan and Kobourov, Stephen and Kryven, Myroslav},
+  title = {{An FPT Algorithm for Bipartite Vertex Splitting}},
+  year = {2023},
+  booktitle = {Graph Drawing and Network Visualization (GD 2022)},
+  series = {Lecture Notes in Computer Science},
+  pages = {261--268},
+  publisher = {Springer International Publishing},
+  doi = {10.1007/978-3-031-22203-0_19}
+}
+
+@article{ahmed23,
+  author = {Ahmed, Reyan and Angelini, Patrizio and Bekos, Michael A. and Battista, Giuseppe Di and Kaufmann, Michael and Kindermann, Philipp and Kobourov, Stephen and Nöllenburg, Martin and Symvonis, Antonios and Villedieu, Anaïs and Wallinger, Markus},
+  title = {{Splitting Vertices in 2-Layer Graph Drawings}},
+  year = {2023},
+  journal = {IEEE Computer Graphics and Applications},
+  volume = {43},
+  number = {3},
+  pages = {24--35},
+  doi = {10.1109/MCG.2023.3264244}
+}
+
+@article{paik,
+  author = {Paik, Doowon and Reddy, Sudhakar and Sahni, Sartaj},
+  title = {Vertex splitting in {DAGs} and applications to partial scan designs and lossy circuits},
+  year = {1998},
+  journal = {International Journal of Foundations of Computer Science},
+  volume = {09},
+  number = {04},
+  pages = {377--398},
+  doi = {10.1142/S0129054198000301}
+}
+
+@article{faria,
+  author = {Faria, L. and de Figueiredo, C.M.H. and Mendonça, C.F.X.},
+  title = {Splitting number is {NP}-complete},
+  year = {2001},
+  journal = {Discrete Applied Mathematics},
+  volume = {108},
+  number = {1-2},
+  pages = {65--83},
+  doi = {10.1016/S0166-218X(00)00220-1}
+}
+
+@inproceedings{firbassorge,
+  author = {Firbas, Alexander and Sorge, Manuel},
+  title = {{On the Complexity of Establishing Hereditary Graph Properties via Vertex Splitting}},
+  year = {2024},
+  booktitle = {35th International Symposium on Algorithms and Computation (ISAAC 2024)},
+  series = {LIPIcs},
+  volume = {322},
+  pages = {30:1--30:15},
+  publisher = {Schloss Dagstuhl--Leibniz-Zentrum f{\"u}r Informatik},
+  doi = {10.4230/LIPIcs.ISAAC.2024.30}
+}
+
+@article{li,
+  author = {Li, Zhenchen and Yang, Xu and Zhang, Yanchao and Zeng, Shaofeng and Yuan, Jingbin and Liu, Jiazheng and Liu, Zhiyong and Han, Hua},
+  title = {{Deep Graph Reinforcement Learning for Solving Multicut Problem}},
+  year = {2025},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  volume = {36},
+  number = {7},
+  pages = {12707--12720},
+  doi = {10.1109/TNNLS.2024.3443413}
+}
+
+@article{eco,
+  author = {Barrett, Thomas and Clements, William and Foerster, Jakob and Lvovsky, Alex},
+  title = {{Exploratory Combinatorial Optimization with Reinforcement Learning}},
+  year = {2020},
+  journal = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume = {34},
+  number = {04},
+  pages = {3243--3250},
+  doi = {10.1609/aaai.v34i04.5723}
+}
+
+@article{bonchi,
+  author = {Bonchi, Francesco and Gionis, Aristides and Ukkonen, Antti},
+  title = {{Overlapping correlation clustering}},
+  year = {2012},
+  journal = {Knowledge and Information Systems},
+  volume = {35},
+  number = {1},
+  pages = {1--32},
+  doi = {10.1007/s10115-012-0522-9}
+}
+
+@inproceedings{arrighi,
+  author = {Arrighi, Emmanuel and Bentert, Matthias and Drange, Pål Grønås and Sullivan, Blair D. and Wolf, Petra},
+  title = {{Cluster Editing with Overlapping Communities}},
+  year = {2023},
+  booktitle = {18th International Symposium on Parameterized and Exact Computation (IPEC 2023)},
+  series = {LIPIcs},
+  volume = {285},
+  pages = {2:1--2:12},
+  publisher = {Schloss Dagstuhl--Leibniz-Zentrum f{\"u}r Informatik},
+  doi = {10.4230/LIPIcs.IPEC.2023.2}
+}
+
+@inproceedings{bicluster,
+  author = {Abu-Khzam, Faisal N. and Isenmann, Lucas and Merchad, Zeina},
+  title = {{Bicluster Editing with Overlaps: A Vertex Splitting Approach}},
+  year = {2025},
+  booktitle = {Combinatorial Algorithms (IWOCA 2025)},
+  series = {Lecture Notes in Computer Science},
+  pages = {146--159},
+  publisher = {Springer Nature Switzerland},
+  doi = {10.1007/978-3-031-98740-3_11}
+}
+
+@inproceedings{uno,
+  author = {Uno, Takeaki and Maegawa, Hiroki and Nakahara, Takanobu and Hamuro, Yukinobu and Yoshinaka, Ryo and Tatsuta, Makoto},
+  title = {{Micro-clustering by data polishing}},
+  year = {2017},
+  booktitle = {2017 IEEE International Conference on Big Data (Big Data)},
+  pages = {1012--1018},
+  publisher = {IEEE},
+  doi = {10.1109/BigData.2017.8258024}
+}
+
+@article{lfr09,
+  author = {Lancichinetti, Andrea and Fortunato, Santo},
+  title = {{Benchmarks for testing community detection algorithms on directed and weighted graphs with overlapping communities}},
+  year = {2009},
+  journal = {Physical Review E},
+  volume = {80},
+  number = {1},
+  pages = {016118},
+  doi = {10.1103/PhysRevE.80.016118}
+}
+
+@article{clusterone,
+  author = {Nepusz, Tamás and Yu, Haiyuan and Paccanaro, Alberto},
+  title = {{Detecting overlapping protein complexes in protein-protein interaction networks}},
+  year = {2012},
+  journal = {Nature Methods},
+  volume = {9},
+  number = {5},
+  pages = {471--472},
+  doi = {10.1038/nmeth.1938}
+}
+
+@article{mcl,
+  author = {Enright, Anton J. and Van Dongen, Stijn and Ouzounis, Christos A.},
+  title = {{An efficient algorithm for large-scale detection of protein families}},
+  year = {2002},
+  journal = {Nucleic Acids Research},
+  volume = {30},
+  number = {7},
+  pages = {1575--1584},
+  doi = {10.1093/nar/30.7.1575}
+}
+
+@article{chagas,
+  author = {Chagas, Guilherme Oliveira and Lorena, Luiz Antonio Nogueira and dos Santos, Rafael Duarte Coelho},
+  title = {{A hybrid heuristic for the overlapping cluster editing problem}},
+  year = {2019},
+  journal = {Applied Soft Computing},
+  volume = {81},
+  pages = {105482},
+  doi = {10.1016/j.asoc.2019.105482}
+}
+
+@misc{gaikwad,
+  author = {Gaikwad, Ajinkya and Kumar, Hitendra and Padmapriya, S. and Patra, Praneet Kumar and Sanklecha, Harsh and Maity, Soumen},
+  title = {{Inclusive and Exclusive Vertex Splitting into Specific Graph Classes: NP Hardness and Algorithms}},
+  year = {2025},
+  howpublished = {arXiv preprint arXiv:2510.26938},
+  doi = {10.48550/arXiv.2510.26938}
+}
+
+@misc{jana,
+  author = {Jana, Satyabrata and Roy, Shivesh K. and Sandeep, R. B.},
+  title = {{Hardness of Vertex Splitting: Cographs, Chordal Graphs, and Beyond}},
+  year = {2026},
+  howpublished = {arXiv preprint arXiv:2607.13517},
+  doi = {10.48550/arXiv.2607.13517}
+}
+
+@misc{veldt,
+  author = {Veldt, Nate},
+  title = {{Correlation Clustering via Strong Triadic Closure Labeling: Fast Approximation Algorithms and Practical Lower Bounds}},
+  year = {2021},
+  howpublished = {arXiv preprint arXiv:2111.10699},
+  doi = {10.48550/arXiv.2111.10699}
+}
+
+@article{lfr08,
+  author = {Lancichinetti, Andrea and Fortunato, Santo and Radicchi, Filippo},
+  title = {{Benchmark graphs for testing community detection algorithms}},
+  year = {2008},
+  journal = {Physical Review E},
+  volume = {78},
+  number = {4},
+  pages = {046110},
+  doi = {10.1103/PhysRevE.78.046110}
+}
+
+@article{amigo,
+  author = {Amigó, Enrique and Gonzalo, Julio and Artiles, Javier and Verdejo, Felisa},
+  title = {{A comparison of extrinsic clustering evaluation metrics based on formal constraints}},
+  year = {2008},
+  journal = {Information Retrieval},
+  volume = {12},
+  number = {4},
+  pages = {461--486},
+  doi = {10.1007/s10791-008-9066-8}
+}
+
+@article{bengio,
+  author = {Bengio, Yoshua and Lodi, Andrea and Prouvost, Antoine},
+  title = {{Machine learning for combinatorial optimization: A methodological tour d’horizon}},
+  year = {2021},
+  journal = {European Journal of Operational Research},
+  volume = {290},
+  number = {2},
+  pages = {405--421},
+  doi = {10.1016/j.ejor.2020.07.063}
+}
+
+@article{cappart,
+  author = {Cappart, Quentin and Chételat, Didier and Khalil, Elias and Lodi, Andrea and Morris, Christopher and Veličković, Petar},
+  title = {{Combinatorial optimization and reasoning with graph neural networks}},
+  year = {2023},
+  journal = {Journal of Machine Learning Research},
+  volume = {24},
+  pages = {130:1--130:61},
+  doi = {10.48550/arXiv.2102.09544}
+}
+
+@inproceedings{dai,
+  author = {Dai, Hanjun and Khalil, Elias B. and Zhang, Yuyu and Dilkina, Bistra and Song, Le},
+  title = {{Learning Combinatorial Optimization Algorithms over Graphs}},
+  year = {2017},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS)},
+  doi = {10.48550/arXiv.1704.01665}
+}
+
+@article{mnih,
+  author = {Mnih, Volodymyr and Kavukcuoglu, Koray and Silver, David and Rusu, Andrei A. and Veness, Joel and Bellemare, Marc G. and Graves, Alex and Riedmiller, Martin and Fidjeland, Andreas K. and Ostrovski, Georg and Petersen, Stig and Beattie, Charles and Sadik, Amir and Antonoglou, Ioannis and King, Helen and Kumaran, Dharshan and Wierstra, Daan and Legg, Shane and Hassabis, Demis},
+  title = {{Human-level control through deep reinforcement learning}},
+  year = {2015},
+  journal = {Nature},
+  volume = {518},
+  number = {7540},
+  pages = {529--533},
+  doi = {10.1038/nature14236}
+}
+
+@inproceedings{kool,
+  author = {Kool, Wouter and van Hoof, Herke and Welling, Max},
+  title = {{Attention, Learn to Solve Routing Problems!}},
+  year = {2019},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  doi = {10.48550/arXiv.1803.08475}
+}
+
+@inproceedings{chen,
+  author = {Chen, Xinyun and Tian, Yuandong},
+  title = {{Learning to Perform Local Rewriting for Combinatorial Optimization}},
+  year = {2019},
+  booktitle = {Advances in Neural Information Processing Systems 32 (NeurIPS)},
+  doi = {10.48550/arXiv.1810.00337}
+}
+
+@article{wu,
+  author = {Wu, Yaoxin and Song, Wen and Cao, Zhiguang and Zhang, Jie and Lim, Andrew},
+  title = {{Learning Improvement Heuristics for Solving Routing Problems}},
+  year = {2022},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  volume = {33},
+  number = {9},
+  pages = {5057--5069},
+  doi = {10.1109/TNNLS.2021.3068828}
+}
+
+@inproceedings{ecord,
+  author = {Barrett, Thomas D. and Parsonson, Christopher W. F. and Laterre, Alexandre},
+  title = {{Learning to Solve Combinatorial Graph Partitioning Problems via Efficient Exploration}},
+  year = {2023},
+  booktitle = {Proceedings of the 40th International Conference on Machine Learning (ICML)},
+  doi = {10.48550/arXiv.2205.14105}
+}
+
+@article{ddqn,
+  author = {Van Hasselt, Hado and Guez, Arthur and Silver, David},
+  title = {{Deep Reinforcement Learning with Double Q-Learning}},
+  year = {2016},
+  journal = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume = {30},
+  number = {1},
+  doi = {10.1609/aaai.v30i1.10295}
+}
+
+@inproceedings{dueling,
+  author = {Wang, Ziyu and Schaul, Tom and Hessel, Matteo and van Hasselt, Hado and Lanctot, Marc and de Freitas, Nando},
+  title = {{Dueling Network Architectures for Deep Reinforcement Learning}},
+  year = {2016},
+  booktitle = {Proceedings of the 33rd International Conference on Machine Learning (ICML)},
+  doi = {10.48550/arXiv.1511.06581}
+}
+
+@article{angelini,
+  author = {Angelini, Maria Chiara and Ricci-Tersenghi, Federico},
+  title = {{Modern graph neural networks do worse than classical greedy algorithms in solving combinatorial optimization problems like maximum independent set}},
+  year = {2022},
+  journal = {Nature Machine Intelligence},
+  volume = {5},
+  number = {1},
+  pages = {29--31},
+  doi = {10.1038/s42256-022-00589-y}
+}
+
+@inproceedings{bother,
+  author = {Böther, Maximilian and Kißig, Otto and Taraz, Martin and Cohen, Sarel and Seidel, Karen and Friedrich, Tobias},
+  title = {{What's Wrong with Deep Learning in Tree Search for Combinatorial Optimization}},
+  year = {2022},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  doi = {10.48550/arXiv.2201.10494}
+}
+\end{filecontents*}
+
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2cm,columnsep=7mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,backgrounds,fit}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\title{Learning Where to Split: Reinforcement-Learning-Guided Local Search\\for Overlapping Clustering by Vertex Splitting}
+\author{Omar Kaddoura}
+\date{}
+
+\begin{document}
+\maketitle
+
+
+% ============================================================================
+\section{Introduction}\label{sec:intro}
+% ============================================================================
+
+Graph clustering looks for groups of vertices that are densely linked inside
+and sparsely linked to the rest of the graph. A classical combinatorial model
+is \emph{Cluster Editing}: add or delete as few edges as possible so that the
+graph becomes a \emph{cluster graph}, a disjoint union of
+cliques~\citep{bendor,shamir}. Cluster Editing is the unweighted form of
+correlation clustering~\citep{bansal}, and it has strong exact and heuristic
+solvers~\citep{bocker,blasius,pace}.
+
+Cluster Editing has one built-in limitation: every vertex ends in exactly one
+cluster. In many networks this is false. Proteins belong to several
+complexes, words have several senses, and people belong to several
+communities. Forcing such a vertex into a single cluster either breaks a true
+group or merges two groups into one. Fellows et al.~\citep{fellows} gave the
+first graph-editing model with overlap, and Abu-Khzam et al.~\citep{cevs}
+proposed a simpler and more general device: the \emph{vertex split}, which
+replaces a vertex by two copies that divide its neighbours between them
+(\cref{fig:split}). The resulting problem, \emph{Cluster Editing with Vertex
+Splitting} (CEVS), allows edge additions, edge deletions and vertex splits,
+each at unit cost.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  v/.style={circle,draw,thick,fill=white,minimum size=7mm,inner sep=0pt},
+  s/.style={v,fill=orange!75!red,text=white,font=\bfseries},
+  e/.style={very thick,black!65},
+  grpA/.style={rounded corners=6pt,fill=blue!10},
+  grpB/.style={rounded corners=6pt,fill=teal!12},
+  x=1cm,y=1cm]
+  % (a) input
+  \node[v] (a) at (0,2) {$a$};
+  \node[v] (u) at (0,0) {$u$};
+  \node[s] (v) at (2,1) {$v$};
+  \node[v] (b) at (4,2) {$b$};
+  \node[v] (w) at (4,0) {$w$};
+  \begin{scope}[on background layer]
+    \node[grpA,fit=(a)(u)(v),inner sep=4pt] {};
+    \node[grpB,fit=(b)(w)(v),inner sep=4pt,opacity=.8] {};
+  \end{scope}
+  \draw[e] (a)--(u) (a)--(v) (u)--(v) (b)--(w) (b)--(v) (w)--(v);
+  \draw[very thick,red!75!black,dashed] (u)--(w);
+  \node[font=\small] at (2,2.85) {(a) Input: $v$ belongs to two groups};
+  \node[font=\footnotesize,red!75!black] at (2,-0.75)
+    {conflict triple $(u,v,w)$: $uv,vw\in E$, $uw\notin E$};
+  % (b) after one split
+  \begin{scope}[xshift=6.6cm]
+    \node[v] (a2) at (0,2) {$a$};
+    \node[v] (u2) at (0,0) {$u$};
+    \node[s] (v1) at (1.5,1) {$v_1$};
+    \node[s] (v2) at (2.9,1) {$v_2$};
+    \node[v] (b2) at (4.4,2) {$b$};
+    \node[v] (w2) at (4.4,0) {$w$};
+    \begin{scope}[on background layer]
+      \node[grpA,fit=(a2)(u2)(v1),inner sep=4pt] {};
+      \node[grpB,fit=(b2)(w2)(v2),inner sep=4pt] {};
+    \end{scope}
+    \draw[e] (a2)--(u2) (a2)--(v1) (u2)--(v1) (b2)--(w2) (b2)--(v2) (w2)--(v2);
+    \node[font=\small] at (2.2,2.85) {(b) After one split: two disjoint cliques};
+    \node[font=\footnotesize,black!70] at (2.2,-0.75)
+      {cost $k=1$ (one split); without splitting $k=2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{One vertex split. (a)~Vertex $v$ belongs to the two groups
+$\{a,u,v\}$ and $\{v,w,b\}$, so $(u,v,w)$ is a conflict triple.
+(b)~Splitting $v$ into $v_1$ and $v_2$ yields a cluster graph with one
+operation. Without splitting, two edge deletions are needed and one of the
+true groups loses $v$.}
+\label{fig:split}
+\end{figure*}
+
+CEVS is one member of a family of \emph{vertex-splitting problems} that share
+the split operation but differ in the target graph class and in the allowed
+edits (\cref{tab:problems}): clustering into 2-clubs with deletions and
+splits~\citep{twoclub}, split-only clustering~\citep{firbas24}, and
+planarization by splitting~\citep{nollenburg}, among others~\citep{firbassorge}.
+These problems arise in several fields. In overlapping clustering and
+community detection, splitting turns overlap detection into graph editing
+with an exact objective and interpretable
+operations~\citep{cevs,twoclub,bentert}; ego-splitting~\citep{epasto17} and
+persona embeddings~\citep{epasto19} use the same idea at web scale. In
+computational biology, cluster editing was first used for gene-expression
+data~\citep{bendor}, and protein-interaction networks are a standard test bed
+for overlapping 2-club clustering~\citep{twoclub,netrepo}. In graph drawing,
+splitting removes crossings or reduces a drawing to a simpler
+class~\citep{nollenburg,gronemann,eades,ahmed22,ahmed23}, and in circuit
+design it limits path lengths in partial-scan designs~\citep{paik}.
+
+\begin{table*}[t]
+\centering
+\caption{Vertex-splitting problems. All use the same split operation; they
+differ in the target class and in the other edits allowed.}
+\label{tab:problems}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.6cm}>{\raggedright}p{3.0cm}>{\raggedright}p{2.4cm}X@{}}
+\toprule
+Problem & Target class & Operations & Published practical method \\
+\midrule
+CEVS~\citep{cevs} & disjoint cliques & add, delete, split & GHCEVS (greedy)~\citep{ghcevs} \\
+2-club clustering with splitting~\citep{twoclub} & disjoint 2-clubs (diameter $\le 2$) & delete, split & 2CCEDVS (heuristic)~\citep{twoclub} \\
+Cluster vertex splitting~\citep{firbas24} & disjoint cliques & split only & none (complexity results only) \\
+Planarization by splitting~\citep{nollenburg,faria} & planar graphs & split only & none for general graphs \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+All of these problems are NP-hard~\citep{cevs,faria,firbas24,firbassorge}, so
+practical use depends on heuristics, and here the field is thin. For CEVS the
+only practical algorithm is GHCEVS~\citep{ghcevs}, a short greedy heuristic
+without public code that was compared only with clustering methods that do
+not split vertices; for 2-club clustering with splitting the only method is
+the heuristic 2CCEDVS~\citep{twoclub}. Neither has been measured against
+optimal solutions, and each is designed for one problem.
+
+At the same time, reinforcement learning (RL) has produced strong results on
+the closest problem without overlap. Li et al.~\citep{li} solve multicut
+(correlation clustering) with a graph neural network trained by dueling
+double DQN and outperform greedy and local-search solvers, and
+ECO-DQN~\citep{eco} showed that an agent which \emph{improves} a solution with
+reversible moves beats agents that \emph{build} one. Li et al.\ list
+reversible actions and other partitioning problems as future
+work~\citep{li}. Their method, however, contracts edges, so the graph only
+shrinks and every vertex ends in exactly one cluster; a split makes the graph
+grow, and existing learned partitioning methods cannot express it. Learned
+solvers are also known to lose to simple classical heuristics when the
+comparison is fair~\citep{angelini,bother}, so any gain must be shown at
+equal budgets against the same search without learning.
+
+We ask whether an RL agent can learn better vertex-splitting decisions than
+hand-designed rules, with one design shared across the clustering problems
+of the family: CEVS, 2-club clustering with splitting, and split-only
+clustering. These three share a solution form, a set of possibly
+overlapping vertex groups, while differing in the target class and in the
+edits allowed. Planarization by splitting has no such form (a solution
+assigns the edges of each vertex to its copies) and is left for future
+work. Instead of editing the graph directly, our agent improves a
+\emph{cluster family}, a set of possibly overlapping vertex groups, with small
+reversible moves (add a vertex to a cluster, remove it, move it, merge two
+clusters). A vertex in $m$ clusters stands for $m-1$ splits, so overlap, and
+thus splitting, is part of the state rather than an operation that changes
+the graph's size. The agent learns \emph{where} the search should act: at
+each step it picks a vertex, and a fixed rule applies the best move for that
+vertex. Each splitting problem enters only as a plug-in that defines the cost
+and the legality of a move. The design follows the improvement setting of
+ECO-DQN~\citep{eco} and the bilevel graph network of Li et al.~\citep{li},
+and is trained with $n$-step dueling double DQN~\citep{mnih,ddqn,dueling}.
+
+Our contributions are as follows.
+\begin{enumerate}
+  \item \textbf{A learned method for vertex splitting.} To our knowledge,
+  this is the first learned method for any vertex-splitting problem. We cast
+  splitting as an improvement Markov decision process over overlapping
+  cluster families, which keeps the action space fixed while the underlying
+  graph grows through splits.
+  \item \textbf{One agent design for three clustering problems with
+  splitting.} The game, the network and the training procedure are
+  problem-independent; a problem is a plug-in that supplies move costs and
+  move legality. We instantiate it for CEVS, for 2-club clustering with
+  splitting and for split-only clustering.
+  \item \textbf{A fair evaluation.} We compare the learned search with the
+  same search without learning (a greedy rule picks the vertex), with
+  iterated local search, with the published heuristics and with exact
+  optima where these can be computed, at equal numbers of steps and at
+  equal wall-clock time, for single players ($H=1$) and teams ($H=10$).
+  \item \textbf{Findings.} On CEVS, the published heuristic GHCEVS is
+  12--330\% above the optimum or best known solution. On dense
+  graphs with 60--100 vertices, larger than those seen in training (20--40),
+  the learned team ends 0.44\% above the best known solution at
+  equal time, against 1.68\% for the same search without learning,
+  3.86\% for iterated local search and 96\% for GHCEVS.
+  On the real PACE~2021 instances~\citep{pace}, the learned search ties the
+  unguided search at equal steps but is slower per step, so the unguided
+  search is better at equal time. On 2-club clustering with splitting, a
+  single learned game reduces the gap of the published heuristic 2CCEDVS
+  from 35.4\% to 5.4\% above the best known solution and beats the
+  unguided search at equal steps (39 wins, 14 losses, $p=0.011$); at equal
+  time the two are tied. On split-only clustering, where the greedy start is
+  already within 1.21\% of the best known solution, the learned search
+  ends 0.24\% above it against 0.40\% for the unguided search at equal
+  steps (21 wins, 5 losses, $p=0.001$) and also wins at equal time
+  (12 wins, 3 losses, $p=0.012$); the gain comes from graphs larger than
+  those seen in training.
+\end{enumerate}
+
+The rest of the paper is organised as follows. \Cref{sec:related} reviews
+related work in four themes. Section~3 defines the splitting problems and
+the cluster-family formulation on which the method is built, Section~4
+presents the method, Section~5 describes the experimental setup, Section~6
+reports the results, and Section~7 concludes.
+
+% ============================================================================
+\section{Related Work}\label{sec:related}
+% ============================================================================
+We review four themes: clustering by editing and splitting
+(\cref{sec:rw-editing}), pure vertex splitting towards other target classes
+(\cref{sec:rw-splitting}), exact methods and benchmarks
+(\cref{sec:rw-exact}), and reinforcement learning for graph combinatorial
+optimization (\cref{sec:rw-rl}). \Cref{tab:closest} compares the closest
+works, and \cref{sec:rw-gap} states the gap that this paper addresses.
+
+% ----------------------------------------------------------------------------
+\subsection{Clustering by editing and splitting}\label{sec:rw-editing}
+Cluster Editing was introduced for gene-expression clustering~\citep{bendor}
+and shown NP-hard by Shamir et al.~\citep{shamir}; correlation
+clustering~\citep{bansal} is its weighted and approximation-oriented form.
+Fellows et al.~\citep{fellows} gave the first overlap model, which bounds how
+many clusters a vertex may join, and Bonchi et al.~\citep{bonchi} studied
+overlapping correlation clustering with local-search heuristics. Abu-Khzam
+et al.~\citep{cevs} introduced the vertex-splitting operation and CEVS and
+proved CEVS fixed-parameter tractable in the number of operations; the
+algorithm is of theoretical interest and not meant for practice. Arrighi et
+al.~\citep{arrighi} studied cluster editing with overlapping communities
+from a parameterized point of view, and Bentert et al.~\citep{bentert} gave
+a 7-approximation for correlation clustering with \emph{permissive} vertex
+splitting (copies may share neighbours), together with inapproximability
+results. Splitting has also been extended to bicluster
+editing~\citep{bicluster}.
+
+Only a few practical algorithms exist for editing with splitting or
+overlap. GHCEVS~\citep{ghcevs} first labels each vertex pair as
+\emph{permanent} or \emph{forbidden} from common-neighbour ratios, an idea
+taken from data polishing~\citep{uno}, and then repeatedly resolves a
+conflict triple: it splits the middle vertex if both edges are permanent and
+the third pair is forbidden, and otherwise applies the cheapest edge edit. It
+was compared only with cluster editing without splitting and with $k$-means.
+2CCEDVS~\citep{twoclub} targets disjoint 2-clubs with deletions and splits,
+grows clusters with random walks, and is evaluated on the LFR overlapping
+benchmark~\citep{lfr09} and biological networks~\citep{netrepo} against
+overlapping clustering tools such as ClusterONE~\citep{clusterone} and
+MCL~\citep{mcl}. Chagas et al.~\citep{chagas} proposed a hybrid
+metaheuristic for a different overlapping cluster-editing model. None of
+these methods learns, none has been compared with exact optima, and each is
+designed for a single problem.
+
+% ----------------------------------------------------------------------------
+\subsection{Vertex splitting towards other targets}\label{sec:rw-splitting}
+Vertex splitting without edge edits has a long history. The \emph{splitting
+number} of a graph, the fewest splits that make it planar, is NP-complete to
+compute~\citep{faria}. Firbas and Sorge~\citep{firbassorge} studied splitting
+towards any hereditary graph class, the most general framing of the topic,
+and Firbas et al.~\citep{firbas24} studied split-only clustering (Cluster
+Vertex Splitting). Recent work gives hardness results for splitting into
+cographs, chordal graphs and other classes~\citep{gaikwad,jana}. In graph
+drawing, splitting removes crossings~\citep{nollenburg}, reaches
+outerplanarity~\citep{gronemann}, solves bipartite drawing
+problems~\citep{ahmed22} and simplifies 2-layer drawings~\citep{ahmed23};
+Eades and de Mendon\c{c}a Neto~\citep{eades} added splitting to spring
+layouts. In circuit design, splitting limits path lengths in directed
+acyclic graphs~\citep{paik}. At web scale, ego-splitting~\citep{epasto17}
+and Splitter embeddings~\citep{epasto19} split nodes into personas. Every
+method in this theme is a complexity result, an exact or FPT algorithm, or a
+rule designed for one target; none is shared across targets, although the
+operation is.
+
+% ----------------------------------------------------------------------------
+\subsection{Exact methods, benchmarks and lower bounds}\label{sec:rw-exact}
+Judging a heuristic requires a reference. For Cluster Editing without
+splitting, exact ILP and branch-and-bound solvers handle graphs with up to
+about a thousand vertices~\citep{bocker,blasius}, and the PACE 2021
+challenge~\citep{pace} published exact-track instances (dense, up to a few
+hundred vertices) and heuristic-track instances with up to about two million
+vertices. When exact solutions are out of reach, practical lower
+bounds~\citep{veldt} and best known solutions~\citep{pace} are used. For
+overlapping clustering with ground truth, the LFR benchmark and its
+overlapping version~\citep{lfr08,lfr09} and the FBCubed
+measure~\citep{amigo} are standard, and the Network
+Repository~\citep{netrepo} provides real networks. No exact solver, lower
+bound or benchmark suite has been published for CEVS or any other splitting
+problem, which is why GHCEVS has never been evaluated against the optimum.
+In this work, exact optima are therefore computed with an integer linear
+program over cluster covers wherever this is tractable, and best known
+solutions are used elsewhere.
+
+% ----------------------------------------------------------------------------
+\subsection{Reinforcement learning for graph combinatorial optimization}\label{sec:rw-rl}
+Learning heuristics for combinatorial optimization is an active
+field~\citep{bengio,cappart}. Two families of methods exist.
+\emph{Construction} methods build a solution step by step: Dai et
+al.~\citep{dai} combined a structure2vec graph embedding with deep
+Q-learning, and Kool et al.~\citep{kool} used attention models for routing.
+\emph{Improvement} methods start from a solution and learn which local change
+to make: Chen and Tian~\citep{chen} learned local rewriting rules, Wu et
+al.~\citep{wu} learned improvement heuristics for routing, and
+ECO-DQN~\citep{eco} learned reversible vertex flips for Max-Cut, with rewards
+for new best solutions and features that support exploration; ECORD~\citep{ecord}
+made this approach faster on large graph-partitioning instances. Closest to
+our setting, Li et al.~\citep{li} formulated multicut as an
+edge-contraction Markov decision process, used a graph neural network over
+both the current contracted graph and the original graph (a bilevel
+design), trained it with 3-step dueling double DQN~\citep{mnih,ddqn,dueling},
+and used an ensemble of ten saved policies at test time. Their greedy
+baselines were only 2--4\% worse than optimal, and the learned method
+consistently closed part of this gap.
+
+Two limits of this line of work matter here. First, edge contraction only
+shrinks the graph, so every vertex ends in exactly one cluster; splitting
+makes the graph grow, and no learned method handles it. Second, several
+studies found that learned solvers lose to simple classical algorithms once
+the comparison is fair~\citep{angelini,bother}. A learned method is
+therefore convincing only when it is compared with strong heuristics under
+equal budgets, including the same search without learning; we follow this
+protocol.
+
+% ----------------------------------------------------------------------------
+\subsection{Comparison and research gap}\label{sec:rw-gap}
+\begin{table*}[t]
+\centering
+\caption{Closest works, compared on the properties needed for learned
+vertex splitting. CC: correlation clustering; B\&B: branch-and-bound.}
+\label{tab:closest}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright}X c >{\raggedright}X c c c@{}}
+\toprule
+Work & Problem & Overlap & Method & Learned & vs.\ optimum & Code \\
+\midrule
+GHCEVS~\citep{ghcevs} & CEVS & yes & greedy rules & no & no & no \\
+2CCEDVS~\citep{twoclub} & 2-club + split & yes & random-walk heuristic & no & no & no \\
+Bentert et al.~\citep{bentert} & CC + permissive split & yes & approximation & no & bound only & -- \\
+Bonchi et al.~\citep{bonchi} & overlapping CC & yes & local search & no & no & -- \\
+B\"ocker et al.~\citep{bocker} & cluster editing & no & exact ILP / B\&B & no & exact & yes \\
+ECO-DQN~\citep{eco} & Max-Cut & no & RL, improvement & yes & small graphs & yes \\
+Li et al.~\citep{li} & multicut & no & RL, construction & yes & yes & yes \\
+\midrule
+This work & CEVS, 2-club, split-only & yes & RL-guided local search & yes & yes & yes \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The four themes leave five open points (\cref{tab:closest}).
+(i)~No learned method exists for any vertex-splitting problem: the first two
+themes contain only complexity results, exact or FPT algorithms and
+hand-designed heuristics, while RL work targets partitioning without
+overlap. (ii)~The practical state of the art has not been measured against
+the optimum, because no exact reference exists for splitting problems.
+(iii)~On dense graphs, exact cluster-editing methods stop scaling, so fast
+heuristics matter most exactly where their quality is least known.
+(iv)~Methods are problem-specific; nothing is shared across splitting
+targets, although the operation is common to all of them. (v)~RL for graph
+partitioning cannot represent overlap, since edge contraction only shrinks
+the graph. This paper addresses these points with an RL agent that learns
+where a local search over overlapping cluster families should act, designed
+once and applied to three clustering problems with splitting.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

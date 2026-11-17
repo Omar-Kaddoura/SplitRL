@@ -1,0 +1,1758 @@
+{
+ "bendor": {
+  "doi": "10.1089/106652799318274",
+  "src": "crossref",
+  "title": "Clustering Gene Expression Patterns",
+  "container": [
+   "Journal of Computational Biology"
+  ],
+  "volume": "6",
+  "issue": "3-4",
+  "page": "281-297",
+  "year": 1999,
+  "authors": [
+   [
+    "Ben-Dor",
+    "Amir"
+   ],
+   [
+    "Shamir",
+    "Ron"
+   ],
+   [
+    "Yakhini",
+    "Zohar"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "SAGE Publications",
+  "article-number": null
+ },
+ "shamir": {
+  "doi": "10.1016/j.dam.2004.01.007",
+  "src": "crossref",
+  "title": "Cluster graph modification problems",
+  "container": [
+   "Discrete Applied Mathematics"
+  ],
+  "volume": "144",
+  "issue": "1-2",
+  "page": "173-182",
+  "year": 2004,
+  "authors": [
+   [
+    "Shamir",
+    "Ron"
+   ],
+   [
+    "Sharan",
+    "Roded"
+   ],
+   [
+    "Tsur",
+    "Dekel"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Elsevier BV",
+  "article-number": null
+ },
+ "bansal": {
+  "doi": "10.1023/B:MACH.0000033116.57574.95",
+  "src": "crossref",
+  "title": "Correlation Clustering",
+  "container": [
+   "Machine Learning"
+  ],
+  "volume": "56",
+  "issue": "1-3",
+  "page": "89-113",
+  "year": 2004,
+  "authors": [
+   [
+    "Bansal",
+    "Nikhil"
+   ],
+   [
+    "Blum",
+    "Avrim"
+   ],
+   [
+    "Chawla",
+    "Shuchi"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Springer Science and Business Media LLC",
+  "article-number": null
+ },
+ "bocker": {
+  "doi": "10.1007/s00453-009-9339-7",
+  "src": "crossref",
+  "title": "Exact Algorithms for Cluster Editing: Evaluation and Experiments",
+  "container": [
+   "Algorithmica"
+  ],
+  "volume": "60",
+  "issue": "2",
+  "page": "316-334",
+  "year": 2009,
+  "authors": [
+   [
+    "Böcker",
+    "Sebastian"
+   ],
+   [
+    "Briesemeister",
+    "Sebastian"
+   ],
+   [
+    "Klau",
+    "Gunnar W."
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Springer Science and Business Media LLC",
+  "article-number": null
+ },
+ "blasius": {
+  "doi": "10.4230/LIPIcs.SEA.2022.13",
+  "src": "datacite",
+  "title": "A Branch-And-Bound Algorithm for Cluster Editing",
+  "year": 2022,
+  "authors": [
+   [
+    "Bläsius",
+    "Thomas"
+   ],
+   [
+    "Fischbeck",
+    "Philipp"
+   ],
+   [
+    "Gottesbüren",
+    "Lars"
+   ],
+   [
+    "Hamann",
+    "Michael"
+   ],
+   [
+    "Heuer",
+    "Tobias"
+   ],
+   [
+    "Spinner",
+    "Jonas"
+   ],
+   [
+    "Weyand",
+    "Christopher"
+   ],
+   [
+    "Wilhelm",
+    "Marcus"
+   ]
+  ],
+  "container": {
+   "type": "Series",
+   "identifier": "10.4230/LIPIcs.SEA.2022",
+   "identifierType": "DOI",
+   "title": "LIPIcs, Volume 233, SEA 2022",
+   "volume": "233",
+   "number": "13",
+   "firstPage": "13:1",
+   "lastPage": "13:19"
+  },
+  "publisher": "Schloss Dagstuhl – Leibniz-Zentrum für Informatik",
+  "related": [
+   {
+    "relationType": "IsPartOf",
+    "relatedIdentifier": "10.4230/LIPIcs.SEA.2022",
+    "relatedIdentifierType": "DOI"
+   },
+   {
+    "relationType": "IsPartOf",
+    "relatedIdentifier": "978-3-95977-251-8",
+    "relatedIdentifierType": "ISBN"
+   }
+  ]
+ },
+ "pace": {
+  "doi": "10.4230/LIPIcs.IPEC.2021.26",
+  "src": "datacite",
+  "title": "The PACE 2021 Parameterized Algorithms and Computational Experiments Challenge: Cluster Editing",
+  "year": 2021,
+  "authors": [
+   [
+    "Kellerhals",
+    "Leon"
+   ],
+   [
+    "Koana",
+    "Tomohiro"
+   ],
+   [
+    "Nichterlein",
+    "André"
+   ],
+   [
+    "Zschoche",
+    "Philipp"
+   ]
+  ],
+  "container": {
+   "type": "Series",
+   "identifier": "10.4230/LIPIcs.IPEC.2021",
+   "identifierType": "DOI",
+   "title": "LIPIcs, Volume 214, IPEC 2021",
+   "volume": "214",
+   "number": "26",
+   "firstPage": "26:1",
+   "lastPage": "26:18"
+  },
+  "publisher": "Schloss Dagstuhl – Leibniz-Zentrum für Informatik",
+  "related": [
+   {
+    "relationType": "IsPartOf",
+    "relatedIdentifier": "10.4230/LIPIcs.IPEC.2021",
+    "relatedIdentifierType": "DOI"
+   },
+   {
+    "relationType": "IsPartOf",
+    "relatedIdentifier": "978-3-95977-216-7",
+    "relatedIdentifierType": "ISBN"
+   }
+  ]
+ },
+ "fellows": {
+  "doi": "10.1016/j.disopt.2010.09.006",
+  "src": "crossref",
+  "title": "Graph-based data clustering with overlaps",
+  "container": [
+   "Discrete Optimization"
+  ],
+  "volume": "8",
+  "issue": "1",
+  "page": "2-17",
+  "year": 2011,
+  "authors": [
+   [
+    "Fellows",
+    "Michael R."
+   ],
+   [
+    "Guo",
+    "Jiong"
+   ],
+   [
+    "Komusiewicz",
+    "Christian"
+   ],
+   [
+    "Niedermeier",
+    "Rolf"
+   ],
+   [
+    "Uhlmann",
+    "Johannes"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Elsevier BV",
+  "article-number": null
+ },
+ "cevs": {
+  "doi": "10.1007/978-3-319-96151-4_1",
+  "src": "crossref",
+  "title": "Cluster Editing with Vertex Splitting",
+  "container": [
+   "Lecture Notes in Computer Science",
+   "Combinatorial Optimization"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "1-13",
+  "year": 2018,
+  "authors": [
+   [
+    "Abu-Khzam",
+    "Faisal N."
+   ],
+   [
+    "Egan",
+    "Judith"
+   ],
+   [
+    "Gaspers",
+    "Serge"
+   ],
+   [
+    "Shaw",
+    "Alexis"
+   ],
+   [
+    "Shaw",
+    "Peter"
+   ]
+  ],
+  "type": "book-chapter",
+  "isbn": [
+   "9783319961507",
+   "9783319961514"
+  ],
+  "publisher": "Springer International Publishing",
+  "article-number": null
+ },
+ "ghcevs": {
+  "doi": "10.1109/AI4I51902.2021.00017",
+  "src": "crossref",
+  "title": "A Greedy Heuristic for Cluster Editing with Vertex Splitting",
+  "container": [
+   "2021 4th International Conference on Artificial Intelligence for Industries (AI4I)"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "38-41",
+  "year": 2021,
+  "authors": [
+   [
+    "Abu-Khzam",
+    "Faisal N."
+   ],
+   [
+    "Barr",
+    "Joseph R."
+   ],
+   [
+    "Fakhereldine",
+    "Amin"
+   ],
+   [
+    "Shaw",
+    "Peter"
+   ]
+  ],
+  "type": "proceedings-article",
+  "isbn": null,
+  "publisher": "IEEE",
+  "article-number": null
+ },
+ "twoclub": {
+  "doi": "10.48550/arXiv.2412.02704",
+  "src": "datacite",
+  "title": "Correlation Clustering with Overlap: a Heuristic Graph Editing Approach",
+  "year": 2024,
+  "authors": [
+   [
+    "Abu-Khzam",
+    "Faisal N."
+   ],
+   [
+    "Isenmann",
+    "Lucas"
+   ],
+   [
+    "Thoumi",
+    "Sergio"
+   ]
+  ],
+  "container": {},
+  "publisher": "arXiv",
+  "related": []
+ },
+ "firbas24": {
+  "doi": "10.1007/978-3-031-52113-3_16",
+  "src": "crossref",
+  "title": "The Complexity of Cluster Vertex Splitting and Company",
+  "container": [
+   "Lecture Notes in Computer Science",
+   "SOFSEM 2024: Theory and Practice of Computer Science"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "226-239",
+  "year": 2024,
+  "authors": [
+   [
+    "Firbas",
+    "Alexander"
+   ],
+   [
+    "Dobler",
+    "Alexander"
+   ],
+   [
+    "Holzer",
+    "Fabian"
+   ],
+   [
+    "Schafellner",
+    "Jakob"
+   ],
+   [
+    "Sorge",
+    "Manuel"
+   ],
+   [
+    "Villedieu",
+    "Anaïs"
+   ],
+   [
+    "Wißmann",
+    "Monika"
+   ]
+  ],
+  "type": "book-chapter",
+  "isbn": [
+   "9783031521126",
+   "9783031521133"
+  ],
+  "publisher": "Springer Nature Switzerland",
+  "article-number": null
+ },
+ "nollenburg": {
+  "doi": "10.1007/978-3-031-22203-0_17",
+  "src": "crossref",
+  "title": "Planarizing Graphs and Their Drawings by Vertex Splitting",
+  "container": [
+   "Lecture Notes in Computer Science",
+   "Graph Drawing and Network Visualization"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "232-246",
+  "year": 2023,
+  "authors": [
+   [
+    "Nöllenburg",
+    "Martin"
+   ],
+   [
+    "Sorge",
+    "Manuel"
+   ],
+   [
+    "Terziadis",
+    "Soeren"
+   ],
+   [
+    "Villedieu",
+    "Anaïs"
+   ],
+   [
+    "Wu",
+    "Hsiang-Yun"
+   ],
+   [
+    "Wulms",
+    "Jules"
+   ]
+  ],
+  "type": "book-chapter",
+  "isbn": [
+   "9783031222023",
+   "9783031222030"
+  ],
+  "publisher": "Springer International Publishing",
+  "article-number": null
+ },
+ "bentert": {
+  "doi": "10.4230/LIPIcs.SWAT.2024.8",
+  "src": "datacite",
+  "title": "Correlation Clustering with Vertex Splitting",
+  "year": 2024,
+  "authors": [
+   [
+    "Bentert",
+    "Matthias"
+   ],
+   [
+    "Crane",
+    "Alex"
+   ],
+   [
+    "Drange",
+    "Pål Grønås"
+   ],
+   [
+    "Reidl",
+    "Felix"
+   ],
+   [
+    "Sullivan",
+    "Blair D."
+   ]
+  ],
+  "container": {
+   "type": "Series",
+   "identifier": "10.4230/LIPIcs.SWAT.2024",
+   "identifierType": "DOI",
+   "title": "LIPIcs, Volume 294, SWAT 2024",
+   "volume": "294",
+   "number": "8",
+   "firstPage": "8:1",
+   "lastPage": "8:17"
+  },
+  "publisher": "Schloss Dagstuhl – Leibniz-Zentrum für Informatik",
+  "related": [
+   {
+    "relationType": "IsPartOf",
+    "relatedIdentifier": "10.4230/LIPIcs.SWAT.2024",
+    "relatedIdentifierType": "DOI"
+   },
+   {
+    "relationType": "IsPartOf",
+    "relatedIdentifier": "978-3-95977-318-8",
+    "relatedIdentifierType": "ISBN"
+   }
+  ]
+ },
+ "epasto17": {
+  "doi": "10.1145/3097983.3098054",
+  "src": "crossref",
+  "title": "Ego-Splitting Framework",
+  "container": [
+   "Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "145-154",
+  "year": 2017,
+  "authors": [
+   [
+    "Epasto",
+    "Alessandro"
+   ],
+   [
+    "Lattanzi",
+    "Silvio"
+   ],
+   [
+    "Paes Leme",
+    "Renato"
+   ]
+  ],
+  "type": "proceedings-article",
+  "isbn": null,
+  "publisher": "ACM",
+  "article-number": null
+ },
+ "epasto19": {
+  "doi": "10.1145/3308558.3313660",
+  "src": "crossref",
+  "title": "Is a Single Embedding Enough? Learning Node Representations that Capture Multiple Social Contexts",
+  "container": [
+   "The World Wide Web Conference"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "394-404",
+  "year": 2019,
+  "authors": [
+   [
+    "Epasto",
+    "Alessandro"
+   ],
+   [
+    "Perozzi",
+    "Bryan"
+   ]
+  ],
+  "type": "proceedings-article",
+  "isbn": null,
+  "publisher": "ACM",
+  "article-number": null
+ },
+ "netrepo": {
+  "doi": "10.1609/aaai.v29i1.9277",
+  "src": "crossref",
+  "title": "The Network Data Repository with Interactive Graph Analytics and Visualization",
+  "container": [
+   "Proceedings of the AAAI Conference on Artificial Intelligence"
+  ],
+  "volume": "29",
+  "issue": "1",
+  "page": null,
+  "year": 2015,
+  "authors": [
+   [
+    "Rossi",
+    "Ryan"
+   ],
+   [
+    "Ahmed",
+    "Nesreen"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+  "article-number": null
+ },
+ "gronemann": {
+  "doi": "10.7155/jgaa.v28i3.2970",
+  "src": "crossref",
+  "title": "Splitting Plane Graphs to Outerplanarity",
+  "container": [
+   "Journal of Graph Algorithms and Applications"
+  ],
+  "volume": "28",
+  "issue": "3",
+  "page": "31-48",
+  "year": 2024,
+  "authors": [
+   [
+    "Gronemann",
+    "Martin"
+   ],
+   [
+    "Nöllenburg",
+    "Martin"
+   ],
+   [
+    "Villedieu",
+    "Anaïs"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Journal of Graph Algorithms and Applications",
+  "article-number": null
+ },
+ "eades": {
+  "doi": "10.1007/BFb0021804",
+  "src": "crossref",
+  "title": "Vertex splitting and tension-free layout",
+  "container": [
+   "Lecture Notes in Computer Science",
+   "Graph Drawing"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "202-211",
+  "year": 1996,
+  "authors": [
+   [
+    "Eades",
+    "P."
+   ],
+   [
+    "de Mendonça N",
+    "C. F. X."
+   ]
+  ],
+  "type": "book-chapter",
+  "isbn": [
+   "9783540607236",
+   "9783540493518"
+  ],
+  "publisher": "Springer Berlin Heidelberg",
+  "article-number": null
+ },
+ "ahmed22": {
+  "doi": "10.1007/978-3-031-22203-0_19",
+  "src": "crossref",
+  "title": "An FPT Algorithm for Bipartite Vertex Splitting",
+  "container": [
+   "Lecture Notes in Computer Science",
+   "Graph Drawing and Network Visualization"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "261-268",
+  "year": 2023,
+  "authors": [
+   [
+    "Ahmed",
+    "Reyan"
+   ],
+   [
+    "Kobourov",
+    "Stephen"
+   ],
+   [
+    "Kryven",
+    "Myroslav"
+   ]
+  ],
+  "type": "book-chapter",
+  "isbn": [
+   "9783031222023",
+   "9783031222030"
+  ],
+  "publisher": "Springer International Publishing",
+  "article-number": null
+ },
+ "ahmed23": {
+  "doi": "10.1109/MCG.2023.3264244",
+  "src": "crossref",
+  "title": "Splitting Vertices in 2-Layer Graph Drawings",
+  "container": [
+   "IEEE Computer Graphics and Applications"
+  ],
+  "volume": "43",
+  "issue": "3",
+  "page": "24-35",
+  "year": 2023,
+  "authors": [
+   [
+    "Ahmed",
+    "Reyan"
+   ],
+   [
+    "Angelini",
+    "Patrizio"
+   ],
+   [
+    "Bekos",
+    "Michael A."
+   ],
+   [
+    "Battista",
+    "Giuseppe Di"
+   ],
+   [
+    "Kaufmann",
+    "Michael"
+   ],
+   [
+    "Kindermann",
+    "Philipp"
+   ],
+   [
+    "Kobourov",
+    "Stephen"
+   ],
+   [
+    "Nöllenburg",
+    "Martin"
+   ],
+   [
+    "Symvonis",
+    "Antonios"
+   ],
+   [
+    "Villedieu",
+    "Anaïs"
+   ],
+   [
+    "Wallinger",
+    "Markus"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "article-number": null
+ },
+ "paik": {
+  "doi": "10.1142/S0129054198000301",
+  "src": "crossref",
+  "title": "VERTEX SPLITTING IN DAGS AND APPLICATIONS TO PARTIAL SCAN DESIGNS AND LOSSY CIRCUITS",
+  "container": [
+   "International Journal of Foundations of Computer Science"
+  ],
+  "volume": "09",
+  "issue": "04",
+  "page": "377-398",
+  "year": 1998,
+  "authors": [
+   [
+    "PAIK",
+    "DOOWON"
+   ],
+   [
+    "REDDY",
+    "SUDHAKAR"
+   ],
+   [
+    "SAHNI",
+    "SARTAJ"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "World Scientific Pub Co Pte Lt",
+  "article-number": null
+ },
+ "faria": {
+  "doi": "10.1016/S0166-218X(00)00220-1",
+  "src": "crossref",
+  "title": "splitting number is NP-complete",
+  "container": [
+   "Discrete Applied Mathematics"
+  ],
+  "volume": "108",
+  "issue": "1-2",
+  "page": "65-83",
+  "year": 2001,
+  "authors": [
+   [
+    "Faria",
+    "L."
+   ],
+   [
+    "de Figueiredo",
+    "C.M.H."
+   ],
+   [
+    "Mendonça",
+    "C.F.X."
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Elsevier BV",
+  "article-number": null
+ },
+ "firbassorge": {
+  "doi": "10.4230/LIPIcs.ISAAC.2024.30",
+  "src": "datacite",
+  "title": "On the Complexity of Establishing Hereditary Graph Properties via Vertex Splitting",
+  "year": 2024,
+  "authors": [
+   [
+    "Firbas",
+    "Alexander"
+   ],
+   [
+    "Sorge",
+    "Manuel"
+   ]
+  ],
+  "container": {
+   "type": "Series",
+   "identifier": "10.4230/LIPIcs.ISAAC.2024",
+   "identifierType": "DOI",
+   "title": "LIPIcs, Volume 322, ISAAC 2024",
+   "volume": "322",
+   "number": "30",
+   "firstPage": "30:1",
+   "lastPage": "30:15"
+  },
+  "publisher": "Schloss Dagstuhl – Leibniz-Zentrum für Informatik",
+  "related": [
+   {
+    "relationType": "IsPartOf",
+    "relatedIdentifier": "10.4230/LIPIcs.ISAAC.2024",
+    "relatedIdentifierType": "DOI"
+   },
+   {
+    "relationType": "IsPartOf",
+    "relatedIdentifier": "978-3-95977-354-6",
+    "relatedIdentifierType": "ISBN"
+   }
+  ]
+ },
+ "li": {
+  "doi": "10.1109/TNNLS.2024.3443413",
+  "src": "crossref",
+  "title": "Deep Graph Reinforcement Learning for Solving Multicut Problem",
+  "container": [
+   "IEEE Transactions on Neural Networks and Learning Systems"
+  ],
+  "volume": "36",
+  "issue": "7",
+  "page": "12707-12720",
+  "year": 2025,
+  "authors": [
+   [
+    "Li",
+    "Zhenchen"
+   ],
+   [
+    "Yang",
+    "Xu"
+   ],
+   [
+    "Zhang",
+    "Yanchao"
+   ],
+   [
+    "Zeng",
+    "Shaofeng"
+   ],
+   [
+    "Yuan",
+    "Jingbin"
+   ],
+   [
+    "Liu",
+    "Jiazheng"
+   ],
+   [
+    "Liu",
+    "Zhiyong"
+   ],
+   [
+    "Han",
+    "Hua"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "article-number": null
+ },
+ "eco": {
+  "doi": "10.1609/aaai.v34i04.5723",
+  "src": "crossref",
+  "title": "Exploratory Combinatorial Optimization with Reinforcement Learning",
+  "container": [
+   "Proceedings of the AAAI Conference on Artificial Intelligence"
+  ],
+  "volume": "34",
+  "issue": "04",
+  "page": "3243-3250",
+  "year": 2020,
+  "authors": [
+   [
+    "Barrett",
+    "Thomas"
+   ],
+   [
+    "Clements",
+    "William"
+   ],
+   [
+    "Foerster",
+    "Jakob"
+   ],
+   [
+    "Lvovsky",
+    "Alex"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+  "article-number": null
+ },
+ "bonchi": {
+  "doi": "10.1007/s10115-012-0522-9",
+  "src": "crossref",
+  "title": "Overlapping correlation clustering",
+  "container": [
+   "Knowledge and Information Systems"
+  ],
+  "volume": "35",
+  "issue": "1",
+  "page": "1-32",
+  "year": 2012,
+  "authors": [
+   [
+    "Bonchi",
+    "Francesco"
+   ],
+   [
+    "Gionis",
+    "Aristides"
+   ],
+   [
+    "Ukkonen",
+    "Antti"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Springer Science and Business Media LLC",
+  "article-number": null
+ },
+ "arrighi": {
+  "doi": "10.4230/LIPIcs.IPEC.2023.2",
+  "src": "datacite",
+  "title": "Cluster Editing with Overlapping Communities",
+  "year": 2023,
+  "authors": [
+   [
+    "Arrighi",
+    "Emmanuel"
+   ],
+   [
+    "Bentert",
+    "Matthias"
+   ],
+   [
+    "Drange",
+    "Pål Grønås"
+   ],
+   [
+    "Sullivan",
+    "Blair D."
+   ],
+   [
+    "Wolf",
+    "Petra"
+   ]
+  ],
+  "container": {
+   "type": "Series",
+   "identifier": "10.4230/LIPIcs.IPEC.2023",
+   "identifierType": "DOI",
+   "title": "LIPIcs, Volume 285, IPEC 2023",
+   "volume": "285",
+   "number": "2",
+   "firstPage": "2:1",
+   "lastPage": "2:12"
+  },
+  "publisher": "Schloss Dagstuhl – Leibniz-Zentrum für Informatik",
+  "related": [
+   {
+    "relationType": "IsPartOf",
+    "relatedIdentifier": "10.4230/LIPIcs.IPEC.2023",
+    "relatedIdentifierType": "DOI"
+   },
+   {
+    "relationType": "IsPartOf",
+    "relatedIdentifier": "978-3-95977-305-8",
+    "relatedIdentifierType": "ISBN"
+   }
+  ]
+ },
+ "bicluster": {
+  "doi": "10.1007/978-3-031-98740-3_11",
+  "src": "crossref",
+  "title": "Bicluster Editing with Overlaps: A Vertex Splitting Approach",
+  "container": [
+   "Lecture Notes in Computer Science",
+   "Combinatorial Algorithms"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "146-159",
+  "year": 2025,
+  "authors": [
+   [
+    "Abu-Khzam",
+    "Faisal N."
+   ],
+   [
+    "Isenmann",
+    "Lucas"
+   ],
+   [
+    "Merchad",
+    "Zeina"
+   ]
+  ],
+  "type": "book-chapter",
+  "isbn": [
+   "9783031987397",
+   "9783031987403"
+  ],
+  "publisher": "Springer Nature Switzerland",
+  "article-number": null
+ },
+ "uno": {
+  "doi": "10.1109/BigData.2017.8258024",
+  "src": "crossref",
+  "title": "Micro-clustering by data polishing",
+  "container": [
+   "2017 IEEE International Conference on Big Data (Big Data)"
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "1012-1018",
+  "year": 2017,
+  "authors": [
+   [
+    "Uno",
+    "Takeaki"
+   ],
+   [
+    "Maegawa",
+    "Hiroki"
+   ],
+   [
+    "Nakahara",
+    "Takanobu"
+   ],
+   [
+    "Hamuro",
+    "Yukinobu"
+   ],
+   [
+    "Yoshinaka",
+    "Ryo"
+   ],
+   [
+    "Tatsuta",
+    "Makoto"
+   ]
+  ],
+  "type": "proceedings-article",
+  "isbn": null,
+  "publisher": "IEEE",
+  "article-number": null
+ },
+ "lfr09": {
+  "doi": "10.1103/PhysRevE.80.016118",
+  "src": "crossref",
+  "title": "Benchmarks for testing community detection algorithms on directed and weighted graphs with overlapping communities",
+  "container": [
+   "Physical Review E"
+  ],
+  "volume": "80",
+  "issue": "1",
+  "page": null,
+  "year": 2009,
+  "authors": [
+   [
+    "Lancichinetti",
+    "Andrea"
+   ],
+   [
+    "Fortunato",
+    "Santo"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "American Physical Society (APS)",
+  "article-number": "016118"
+ },
+ "clusterone": {
+  "doi": "10.1038/nmeth.1938",
+  "src": "crossref",
+  "title": "Detecting overlapping protein complexes in protein-protein interaction networks",
+  "container": [
+   "Nature Methods"
+  ],
+  "volume": "9",
+  "issue": "5",
+  "page": "471-472",
+  "year": 2012,
+  "authors": [
+   [
+    "Nepusz",
+    "Tamás"
+   ],
+   [
+    "Yu",
+    "Haiyuan"
+   ],
+   [
+    "Paccanaro",
+    "Alberto"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Springer Science and Business Media LLC",
+  "article-number": null
+ },
+ "mcl": {
+  "doi": "10.1093/nar/30.7.1575",
+  "src": "crossref",
+  "title": "An efficient algorithm for large-scale detection of protein families",
+  "container": [
+   "Nucleic Acids Research"
+  ],
+  "volume": "30",
+  "issue": "7",
+  "page": "1575-1584",
+  "year": 2002,
+  "authors": [
+   [
+    "Enright",
+    "A. J."
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Oxford University Press (OUP)",
+  "article-number": null
+ },
+ "chagas": {
+  "doi": "10.1016/j.asoc.2019.105482",
+  "src": "crossref",
+  "title": "A hybrid heuristic for the overlapping cluster editing problem",
+  "container": [
+   "Applied Soft Computing"
+  ],
+  "volume": "81",
+  "issue": null,
+  "page": "105482",
+  "year": 2019,
+  "authors": [
+   [
+    "Chagas",
+    "Guilherme Oliveira"
+   ],
+   [
+    "Lorena",
+    "Luiz Antonio Nogueira"
+   ],
+   [
+    "dos Santos",
+    "Rafael Duarte Coelho"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Elsevier BV",
+  "article-number": "105482"
+ },
+ "gaikwad": {
+  "doi": "10.48550/arXiv.2510.26938",
+  "src": "datacite",
+  "title": "Inclusive and Exclusive Vertex Splitting into Specific Graph Classes: NP Hardness and Algorithms",
+  "year": 2025,
+  "authors": [
+   [
+    "Gaikwad",
+    "Ajinkya"
+   ],
+   [
+    "Kumar",
+    "Hitendra"
+   ],
+   [
+    "Padmapriya",
+    "S."
+   ],
+   [
+    "Patra",
+    "Praneet Kumar"
+   ],
+   [
+    "Sanklecha",
+    "Harsh"
+   ],
+   [
+    "Maity",
+    "Soumen"
+   ]
+  ],
+  "container": {},
+  "publisher": "arXiv",
+  "related": []
+ },
+ "jana": {
+  "doi": "10.48550/arXiv.2607.13517",
+  "src": "datacite",
+  "title": "Hardness of Vertex Splitting: Cographs, Chordal Graphs, and Beyond",
+  "year": 2026,
+  "authors": [
+   [
+    "Jana",
+    "Satyabrata"
+   ],
+   [
+    "Roy",
+    "Shivesh K."
+   ],
+   [
+    "Sandeep",
+    "R. B."
+   ]
+  ],
+  "container": {},
+  "publisher": "arXiv",
+  "related": []
+ },
+ "veldt": {
+  "doi": "10.48550/arXiv.2111.10699",
+  "src": "datacite",
+  "title": "Correlation Clustering via Strong Triadic Closure Labeling: Fast Approximation Algorithms and Practical Lower Bounds",
+  "year": 2021,
+  "authors": [
+   [
+    "Veldt",
+    "Nate"
+   ]
+  ],
+  "container": {},
+  "publisher": "arXiv",
+  "related": []
+ },
+ "lfr08": {
+  "doi": "10.1103/PhysRevE.78.046110",
+  "src": "crossref",
+  "title": "Benchmark graphs for testing community detection algorithms",
+  "container": [
+   "Physical Review E"
+  ],
+  "volume": "78",
+  "issue": "4",
+  "page": null,
+  "year": 2008,
+  "authors": [
+   [
+    "Lancichinetti",
+    "Andrea"
+   ],
+   [
+    "Fortunato",
+    "Santo"
+   ],
+   [
+    "Radicchi",
+    "Filippo"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "American Physical Society (APS)",
+  "article-number": "046110"
+ },
+ "amigo": {
+  "doi": "10.1007/s10791-008-9066-8",
+  "src": "crossref",
+  "title": "A comparison of extrinsic clustering evaluation metrics based on formal constraints",
+  "container": [
+   "Information Retrieval"
+  ],
+  "volume": "12",
+  "issue": "4",
+  "page": "461-486",
+  "year": 2008,
+  "authors": [
+   [
+    "Amigó",
+    "Enrique"
+   ],
+   [
+    "Gonzalo",
+    "Julio"
+   ],
+   [
+    "Artiles",
+    "Javier"
+   ],
+   [
+    "Verdejo",
+    "Felisa"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Springer Science and Business Media LLC",
+  "article-number": null
+ },
+ "bengio": {
+  "doi": "10.1016/j.ejor.2020.07.063",
+  "src": "crossref",
+  "title": "Machine learning for combinatorial optimization: A methodological tour d’horizon",
+  "container": [
+   "European Journal of Operational Research"
+  ],
+  "volume": "290",
+  "issue": "2",
+  "page": "405-421",
+  "year": 2021,
+  "authors": [
+   [
+    "Bengio",
+    "Yoshua"
+   ],
+   [
+    "Lodi",
+    "Andrea"
+   ],
+   [
+    "Prouvost",
+    "Antoine"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Elsevier BV",
+  "article-number": null
+ },
+ "cappart": {
+  "doi": "10.48550/arXiv.2102.09544",
+  "src": "datacite",
+  "title": "Combinatorial optimization and reasoning with graph neural networks",
+  "year": 2021,
+  "authors": [
+   [
+    "Cappart",
+    "Quentin"
+   ],
+   [
+    "Chételat",
+    "Didier"
+   ],
+   [
+    "Khalil",
+    "Elias"
+   ],
+   [
+    "Lodi",
+    "Andrea"
+   ],
+   [
+    "Morris",
+    "Christopher"
+   ],
+   [
+    "Veličković",
+    "Petar"
+   ]
+  ],
+  "container": {},
+  "publisher": "arXiv",
+  "related": []
+ },
+ "dai": {
+  "doi": "10.48550/arXiv.1704.01665",
+  "src": "datacite",
+  "title": "Learning Combinatorial Optimization Algorithms over Graphs",
+  "year": 2017,
+  "authors": [
+   [
+    "Dai",
+    "Hanjun"
+   ],
+   [
+    "Khalil",
+    "Elias B."
+   ],
+   [
+    "Zhang",
+    "Yuyu"
+   ],
+   [
+    "Dilkina",
+    "Bistra"
+   ],
+   [
+    "Song",
+    "Le"
+   ]
+  ],
+  "container": {},
+  "publisher": "arXiv",
+  "related": []
+ },
+ "mnih": {
+  "doi": "10.1038/nature14236",
+  "src": "crossref",
+  "title": "Human-level control through deep reinforcement learning",
+  "container": [
+   "Nature"
+  ],
+  "volume": "518",
+  "issue": "7540",
+  "page": "529-533",
+  "year": 2015,
+  "authors": [
+   [
+    "Mnih",
+    "Volodymyr"
+   ],
+   [
+    "Kavukcuoglu",
+    "Koray"
+   ],
+   [
+    "Silver",
+    "David"
+   ],
+   [
+    "Rusu",
+    "Andrei A."
+   ],
+   [
+    "Veness",
+    "Joel"
+   ],
+   [
+    "Bellemare",
+    "Marc G."
+   ],
+   [
+    "Graves",
+    "Alex"
+   ],
+   [
+    "Riedmiller",
+    "Martin"
+   ],
+   [
+    "Fidjeland",
+    "Andreas K."
+   ],
+   [
+    "Ostrovski",
+    "Georg"
+   ],
+   [
+    "Petersen",
+    "Stig"
+   ],
+   [
+    "Beattie",
+    "Charles"
+   ],
+   [
+    "Sadik",
+    "Amir"
+   ],
+   [
+    "Antonoglou",
+    "Ioannis"
+   ],
+   [
+    "King",
+    "Helen"
+   ],
+   [
+    "Kumaran",
+    "Dharshan"
+   ],
+   [
+    "Wierstra",
+    "Daan"
+   ],
+   [
+    "Legg",
+    "Shane"
+   ],
+   [
+    "Hassabis",
+    "Demis"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Springer Science and Business Media LLC",
+  "article-number": null
+ },
+ "kool": {
+  "doi": "10.48550/arXiv.1803.08475",
+  "src": "datacite",
+  "title": "Attention, Learn to Solve Routing Problems!",
+  "year": 2018,
+  "authors": [
+   [
+    "Kool",
+    "Wouter"
+   ],
+   [
+    "van Hoof",
+    "Herke"
+   ],
+   [
+    "Welling",
+    "Max"
+   ]
+  ],
+  "container": {},
+  "publisher": "arXiv",
+  "related": []
+ },
+ "chen": {
+  "doi": "10.48550/arXiv.1810.00337",
+  "src": "datacite",
+  "title": "Learning to Perform Local Rewriting for Combinatorial Optimization",
+  "year": 2018,
+  "authors": [
+   [
+    "Chen",
+    "Xinyun"
+   ],
+   [
+    "Tian",
+    "Yuandong"
+   ]
+  ],
+  "container": {},
+  "publisher": "arXiv",
+  "related": []
+ },
+ "wu": {
+  "doi": "10.1109/TNNLS.2021.3068828",
+  "src": "crossref",
+  "title": "Learning Improvement Heuristics for Solving Routing Problems",
+  "container": [
+   "IEEE Transactions on Neural Networks and Learning Systems"
+  ],
+  "volume": "33",
+  "issue": "9",
+  "page": "5057-5069",
+  "year": 2022,
+  "authors": [
+   [
+    "Wu",
+    "Yaoxin"
+   ],
+   [
+    "Song",
+    "Wen"
+   ],
+   [
+    "Cao",
+    "Zhiguang"
+   ],
+   [
+    "Zhang",
+    "Jie"
+   ],
+   [
+    "Lim",
+    "Andrew"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "article-number": null
+ },
+ "ecord": {
+  "doi": "10.48550/arXiv.2205.14105",
+  "src": "datacite",
+  "title": "Learning to Solve Combinatorial Graph Partitioning Problems via Efficient Exploration",
+  "year": 2022,
+  "authors": [
+   [
+    "Barrett",
+    "Thomas D."
+   ],
+   [
+    "Parsonson",
+    "Christopher W. F."
+   ],
+   [
+    "Laterre",
+    "Alexandre"
+   ]
+  ],
+  "container": {},
+  "publisher": "arXiv",
+  "related": []
+ },
+ "ddqn": {
+  "doi": "10.1609/aaai.v30i1.10295",
+  "src": "crossref",
+  "title": "Deep Reinforcement Learning with Double Q-Learning",
+  "container": [
+   "Proceedings of the AAAI Conference on Artificial Intelligence"
+  ],
+  "volume": "30",
+  "issue": "1",
+  "page": null,
+  "year": 2016,
+  "authors": [
+   [
+    "Van Hasselt",
+    "Hado"
+   ],
+   [
+    "Guez",
+    "Arthur"
+   ],
+   [
+    "Silver",
+    "David"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+  "article-number": null
+ },
+ "dueling": {
+  "doi": "10.48550/arXiv.1511.06581",
+  "src": "datacite",
+  "title": "Dueling Network Architectures for Deep Reinforcement Learning",
+  "year": 2015,
+  "authors": [
+   [
+    "Wang",
+    "Ziyu"
+   ],
+   [
+    "Schaul",
+    "Tom"
+   ],
+   [
+    "Hessel",
+    "Matteo"
+   ],
+   [
+    "van Hasselt",
+    "Hado"
+   ],
+   [
+    "Lanctot",
+    "Marc"
+   ],
+   [
+    "de Freitas",
+    "Nando"
+   ]
+  ],
+  "container": {},
+  "publisher": "arXiv",
+  "related": []
+ },
+ "angelini": {
+  "doi": "10.1038/s42256-022-00589-y",
+  "src": "crossref",
+  "title": "Modern graph neural networks do worse than classical greedy algorithms in solving combinatorial optimization problems like maximum independent set",
+  "container": [
+   "Nature Machine Intelligence"
+  ],
+  "volume": "5",
+  "issue": "1",
+  "page": "29-31",
+  "year": 2022,
+  "authors": [
+   [
+    "Angelini",
+    "Maria Chiara"
+   ],
+   [
+    "Ricci-Tersenghi",
+    "Federico"
+   ]
+  ],
+  "type": "journal-article",
+  "isbn": null,
+  "publisher": "Springer Science and Business Media LLC",
+  "article-number": null
+ },
+ "bother": {
+  "doi": "10.48550/arXiv.2201.10494",
+  "src": "datacite",
+  "title": "What's Wrong with Deep Learning in Tree Search for Combinatorial Optimization",
+  "year": 2022,
+  "authors": [
+   [
+    "Böther",
+    "Maximilian"
+   ],
+   [
+    "Kißig",
+    "Otto"
+   ],
+   [
+    "Taraz",
+    "Martin"
+   ],
+   [
+    "Cohen",
+    "Sarel"
+   ],
+   [
+    "Seidel",
+    "Karen"
+   ],
+   [
+    "Friedrich",
+    "Tobias"
+   ]
+  ],
+  "container": {},
+  "publisher": "arXiv",
+  "related": []
+ }
+}

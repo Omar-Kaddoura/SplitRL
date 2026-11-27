@@ -1,0 +1,146 @@
+== [12:03] check + tests ==
+torch 2.14.1+cu126 cuda True
+ok test_all_candidate_changes_match
+ok test_best_play_on_known_graphs
+ok test_budget_rule
+ok test_cluster_graphs_need_nothing
+ok test_every_step_matches_slow_recount
+ok test_key_ignores_copy_names
+ok test_locks_and_copies_apart
+ok test_p3_candidates
+ok test_return_equals_cost_for_all_players
+ok test_split_follows_the_anchor
+all 10 tests passed
+ok test_act_and_play_batch_give_valid_episodes
+ok test_batch_equals_single
+ok test_learning_fits_terminal_targets
+ok test_nstep_returns
+ok test_relabelling_does_not_change_q
+ok test_seg_argmax
+ok test_training_step_with_live_transitions_and_checkpoint
+all 7 tests passed
+== [12:03] smoke runs (fresh, warm, zero-shot; tiny sets, 5 s ILP) ==
+[12:03:44] m2_smoke_fresh: device=cuda config={"_comment": "Checkpoint M2 (experiments/train.py, decision N17): go / no-go at 20-40 vertices. Same graph families, network and training settings as M1; only the size, the training time and the ILP limits change. Run twice on the same graphs for the same time: random weights (m2_fresh) and --init-from checkpoints/m1/best.pt (m2_warm); plus --test-only checkpoints/m1/best.pt (m2_zeroshot). scripts/m2.sh does all three.", "name": "m2_smoke_fresh", "milestone": "M2", "n_min": 20, "n_max": 40, "families": [{"family": "er", "p": [0.2, 0.6]}, {"family": "planted", "smin": 3, "smax": 6, "overlap": 0.2, "om": 2, "p_del": [0.0, 0.15], "p_add": [0.0, 0.1]}, {"family": "ba", "m": [2, 3]}, {"family": "ws", "k": 4, "p": [0.05, 0.3]}], "budget_factor": 1.0, "envs": 16, "batch_size": 64, "replay": 100000, "warmup": 300, "learn_every": 1, "lr": 0.0003, "gamma": 1.0, "n_step": 3, "target_every": 1000, "grad_clip": 10.0, "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5, "hidden": 64, "rounds": 3, "val_graphs": 4, "test_graphs": 4, "eval_every_minutes": 1.0, "minutes": 2.0, "exact_seconds": 5.0, "exact_max_candidates": 1000000, "set_workers": 4, "device": "auto", "threads": 4, "seed": 0}
+[12:04:41] validation set: 4 graphs, optimum proven for 3 (57 s); greedy gap 8.88% (best of 6: 4.47%), random 233.3%
+[12:04:41] start: random weights
+[12:04:43] 0.0 min | steps 0 eps 0.30 loss  train cost/m  | VAL gap 148.19% at-reference 0/4 trunc 3 (greedy 8.885%)
+[12:05:44] 1.0 min | steps 18128 eps 0.05 loss 0.01002 train cost/m 1.721 | VAL gap 86.90% at-reference 0/4 trunc 3 (greedy 8.885%)
+[12:06:45] 2.0 min | steps 33824 eps 0.05 loss 0.00562 train cost/m 1.375 | VAL gap 128.73% at-reference 0/4 trunc 4 (greedy 8.885%)
+[12:06:45] training done (33824 steps, 325 episodes); best val gap 86.90%
+[12:06:45] testing the best checkpoint
+[12:07:02] TEST name=m2_smoke_fresh start=random weights graphs=4 proven_optimal=3 learned_seconds_per_graph=1.0255 learned_gap=88.381 greedy_gap=7.99 greedy_best6_gap=1.891 random_mean_gap=216.829 random_best6_gap=186.319 ghcevs_gap=38.009 learned_gap_proven=99.807 greedy_gap_proven=8.399 greedy_best6_gap_proven=2.521 ghcevs_gap_proven=40.695 learned_at_ref=0 greedy_at_ref=0 vs_greedy=0/0/4 vs_greedy_p=0.125 vs_greedy_best6=0/0/4 vs_greedy_best6_p=0.125 vs_random_mean=4/0/0 vs_random_mean_p=0.125 vs_ghcevs=0/0/4 vs_ghcevs_p=0.125 M2_pass=False
+[12:07:02] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[12:07:02]   ba: graphs=1 proven=1 learned 82.05% greedy 2.56% greedy_best6 2.56% ghcevs 30.8%
+[12:07:02]   er: graphs=1 proven=0 learned 54.11% greedy 6.76% greedy_best6 0.00% ghcevs 30.0%
+[12:07:02]   ws: graphs=2 proven=2 learned 108.68% greedy 11.32% greedy_best6 2.50% ghcevs 45.7%
+[12:07:02] M2 NOT PASSED (m2_smoke_fresh)
+[12:07:05] m2_smoke_warm: device=cuda config={"_comment": "Checkpoint M2 (experiments/train.py, decision N17): go / no-go at 20-40 vertices. Same graph families, network and training settings as M1; only the size, the training time and the ILP limits change. Run twice on the same graphs for the same time: random weights (m2_fresh) and --init-from checkpoints/m1/best.pt (m2_warm); plus --test-only checkpoints/m1/best.pt (m2_zeroshot). scripts/m2.sh does all three.", "name": "m2_smoke_warm", "milestone": "M2", "n_min": 20, "n_max": 40, "families": [{"family": "er", "p": [0.2, 0.6]}, {"family": "planted", "smin": 3, "smax": 6, "overlap": 0.2, "om": 2, "p_del": [0.0, 0.15], "p_add": [0.0, 0.1]}, {"family": "ba", "m": [2, 3]}, {"family": "ws", "k": 4, "p": [0.05, 0.3]}], "budget_factor": 1.0, "envs": 16, "batch_size": 64, "replay": 100000, "warmup": 300, "learn_every": 1, "lr": 0.0003, "gamma": 1.0, "n_step": 3, "target_every": 1000, "grad_clip": 10.0, "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5, "hidden": 64, "rounds": 3, "val_graphs": 4, "test_graphs": 4, "eval_every_minutes": 1.0, "minutes": 2.0, "exact_seconds": 5.0, "exact_max_candidates": 1000000, "set_workers": 4, "device": "auto", "threads": 4, "seed": 0, "init_from": "checkpoints/m1/best.pt"}
+[12:07:10] validation set: 4 graphs, optimum proven for 3 (3 s); greedy gap 8.88% (best of 6: 4.47%), random 233.3%
+[12:07:10] start: network weights from checkpoints/m1/best.pt (fresh optimizer and replay)
+[12:07:11] 0.0 min | steps 0 eps 0.30 loss  train cost/m  | VAL gap 1.35% at-reference 1/4 trunc 0 (greedy 8.885%)
+[12:08:11] 1.0 min | steps 20192 eps 0.05 loss 0.00018 train cost/m 0.717 | VAL gap 3.59% at-reference 0/4 trunc 0 (greedy 8.885%)
+[12:09:12] 2.0 min | steps 38896 eps 0.05 loss 8e-05 train cost/m 0.594 | VAL gap 1.57% at-reference 2/4 trunc 0 (greedy 8.885%)
+[12:09:12] training done (38896 steps, 552 episodes); best val gap 1.35%
+[12:09:12] testing the best checkpoint
+[12:09:19] TEST name=m2_smoke_warm start=warm checkpoints/m1/best.pt graphs=4 proven_optimal=3 learned_seconds_per_graph=0.296 learned_gap=7.395 greedy_gap=7.99 greedy_best6_gap=1.891 random_mean_gap=216.829 random_best6_gap=186.319 ghcevs_gap=38.009 learned_gap_proven=3.419 greedy_gap_proven=8.399 greedy_best6_gap_proven=2.521 ghcevs_gap_proven=40.695 learned_at_ref=2 greedy_at_ref=0 vs_greedy=2/0/2 vs_greedy_p=1.0 vs_greedy_best6=1/1/2 vs_greedy_best6_p=1.0 vs_random_mean=4/0/0 vs_random_mean_p=0.125 vs_ghcevs=4/0/0 vs_ghcevs_p=0.125 M2_pass=False
+[12:09:19] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[12:09:19]   ba: graphs=1 proven=1 learned 10.26% greedy 2.56% greedy_best6 2.56% ghcevs 30.8%
+[12:09:19]   er: graphs=1 proven=0 learned 19.32% greedy 6.76% greedy_best6 0.00% ghcevs 30.0%
+[12:09:19]   ws: graphs=2 proven=2 learned 0.00% greedy 11.32% greedy_best6 2.50% ghcevs 45.7%
+[12:09:19] M2 NOT PASSED (m2_smoke_warm)
+[12:09:22] m2_smoke_zero: device=cuda config={"_comment": "Checkpoint M2 (experiments/train.py, decision N17): go / no-go at 20-40 vertices. Same graph families, network and training settings as M1; only the size, the training time and the ILP limits change. Run twice on the same graphs for the same time: random weights (m2_fresh) and --init-from checkpoints/m1/best.pt (m2_warm); plus --test-only checkpoints/m1/best.pt (m2_zeroshot). scripts/m2.sh does all three.", "name": "m2_smoke_zero", "milestone": "M2", "n_min": 20, "n_max": 40, "families": [{"family": "er", "p": [0.2, 0.6]}, {"family": "planted", "smin": 3, "smax": 6, "overlap": 0.2, "om": 2, "p_del": [0.0, 0.15], "p_add": [0.0, 0.1]}, {"family": "ba", "m": [2, 3]}, {"family": "ws", "k": 4, "p": [0.05, 0.3]}], "budget_factor": 1.0, "envs": 16, "batch_size": 64, "replay": 100000, "warmup": 300, "learn_every": 1, "lr": 0.0003, "gamma": 1.0, "n_step": 3, "target_every": 1000, "grad_clip": 10.0, "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5, "hidden": 64, "rounds": 3, "val_graphs": 4, "test_graphs": 4, "eval_every_minutes": 1.0, "minutes": 2.0, "exact_seconds": 5.0, "exact_max_candidates": 1000000, "set_workers": 4, "device": "auto", "threads": 4, "seed": 0}
+[12:09:23] test only: checkpoints/m1/best.pt as it is (no training)
+[12:09:29] TEST name=m2_smoke_zero start=zero-shot checkpoints/m1/best.pt graphs=4 proven_optimal=3 learned_seconds_per_graph=0.3061 learned_gap=7.395 greedy_gap=7.99 greedy_best6_gap=1.891 random_mean_gap=216.829 random_best6_gap=186.319 ghcevs_gap=38.009 learned_gap_proven=3.419 greedy_gap_proven=8.399 greedy_best6_gap_proven=2.521 ghcevs_gap_proven=40.695 learned_at_ref=2 greedy_at_ref=0 vs_greedy=2/0/2 vs_greedy_p=1.0 vs_greedy_best6=1/1/2 vs_greedy_best6_p=1.0 vs_random_mean=4/0/0 vs_random_mean_p=0.125 vs_ghcevs=4/0/0 vs_ghcevs_p=0.125 M2_pass=False
+[12:09:29] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[12:09:29]   ba: graphs=1 proven=1 learned 10.26% greedy 2.56% greedy_best6 2.56% ghcevs 30.8%
+[12:09:29]   er: graphs=1 proven=0 learned 19.32% greedy 6.76% greedy_best6 0.00% ghcevs 30.0%
+[12:09:29]   ws: graphs=2 proven=2 learned 0.00% greedy 11.32% greedy_best6 2.50% ghcevs 45.7%
+[12:09:29] M2 NOT PASSED (m2_smoke_zero)
+SMOKE PASSED
+== [12:09] zero-shot: M1 network on the M2 test set (builds + caches the test set) ==
+[12:09:32] test only: checkpoints/m1/best.pt as it is (no training)
+[12:51:52] TEST name=m2_zeroshot start=zero-shot checkpoints/m1/best.pt graphs=100 proven_optimal=88 learned_seconds_per_graph=0.0498 learned_gap=5.119 greedy_gap=8.558 greedy_best6_gap=5.554 random_mean_gap=313.559 random_best6_gap=284.208 ghcevs_gap=55.655 learned_gap_proven=4.12 greedy_gap_proven=8.177 greedy_best6_gap_proven=5.688 ghcevs_gap_proven=56.375 learned_at_ref=44 greedy_at_ref=8 vs_greedy=65/10/25 vs_greedy_p=3e-05 vs_greedy_best6=45/21/34 vs_greedy_best6_p=0.26043 vs_random_mean=100/0/0 vs_random_mean_p=0.0 vs_ghcevs=99/0/1 vs_ghcevs_p=0.0 M2_pass=True
+[12:51:52] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[12:51:52]   ba: graphs=19 proven=19 learned 7.26% greedy 7.54% greedy_best6 6.22% ghcevs 28.6%
+[12:51:52]   er: graphs=24 proven=12 learned 11.20% greedy 11.43% greedy_best6 6.92% ghcevs 46.6%
+[12:51:52]   planted: graphs=29 proven=29 learned 1.73% greedy 8.53% greedy_best6 7.59% ghcevs 82.8%
+[12:51:52]   ws: graphs=28 proven=28 learned 1.96% greedy 6.81% greedy_best6 1.82% ghcevs 53.6%
+[12:51:52] M2 PASSED (m2_zeroshot)
+== [12:51] fresh: random weights, 180 min (log results/m2_fresh.log) ==
+[16:08:03] testing the best checkpoint
+[16:09:31] TEST name=m2_fresh start=random weights graphs=100 proven_optimal=88 learned_seconds_per_graph=0.1276 learned_gap=8.009 greedy_gap=8.41 greedy_best6_gap=5.414 random_mean_gap=313.11 random_best6_gap=283.771 ghcevs_gap=55.44 learned_gap_proven=4.141 greedy_gap_proven=8.177 greedy_best6_gap_proven=5.688 ghcevs_gap_proven=56.375 learned_at_ref=30 greedy_at_ref=8 vs_greedy=65/10/25 vs_greedy_p=3e-05 vs_greedy_best6=47/17/36 vs_greedy_best6_p=0.27227 vs_random_mean=100/0/0 vs_random_mean_p=0.0 vs_ghcevs=97/0/3 vs_ghcevs_p=0.0 M2_pass=True
+[16:09:31] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[16:09:31]   ba: graphs=19 proven=19 learned 4.41% greedy 7.54% greedy_best6 6.22% ghcevs 28.6%
+[16:09:31]   er: graphs=24 proven=12 learned 22.10% greedy 10.82% greedy_best6 6.34% ghcevs 45.7%
+[16:09:31]   planted: graphs=29 proven=29 learned 2.78% greedy 8.53% greedy_best6 7.59% ghcevs 82.8%
+[16:09:31]   ws: graphs=28 proven=28 learned 3.78% greedy 6.81% greedy_best6 1.82% ghcevs 53.6%
+[16:09:31] M2 PASSED (m2_fresh)
+== [16:09] warm: from the M1 weights, 180 min (log results/m2_warm.log) ==
+[19:11:46] testing the best checkpoint
+[19:13:14] TEST name=m2_warm start=warm checkpoints/m1/best.pt graphs=100 proven_optimal=88 learned_seconds_per_graph=0.0462 learned_gap=1.398 greedy_gap=9.717 greedy_best6_gap=6.638 random_mean_gap=316.728 random_best6_gap=287.274 ghcevs_gap=57.197 learned_gap_proven=1.44 greedy_gap_proven=8.177 greedy_best6_gap_proven=5.688 ghcevs_gap_proven=56.375 learned_at_ref=73 greedy_at_ref=7 vs_greedy=87/11/2 vs_greedy_p=0.0 vs_greedy_best6=70/27/3 vs_greedy_best6_p=0.0 vs_random_mean=100/0/0 vs_random_mean_p=0.0 vs_ghcevs=100/0/0 vs_ghcevs_p=0.0 M2_pass=True
+[19:13:14] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[19:13:14]   ba: graphs=19 proven=19 learned 0.72% greedy 7.54% greedy_best6 6.22% ghcevs 28.6%
+[19:13:14]   er: graphs=24 proven=12 learned 2.46% greedy 16.26% greedy_best6 11.44% ghcevs 53.0%
+[19:13:14]   planted: graphs=29 proven=29 learned 1.82% greedy 8.53% greedy_best6 7.59% ghcevs 82.8%
+[19:13:14]   ws: graphs=28 proven=28 learned 0.51% greedy 6.81% greedy_best6 1.82% ghcevs 53.6%
+[19:13:14] M2 PASSED (m2_warm)
+== [19:13] comparison ==
+# M2: fresh start vs start from M1 (N17)
+
+## Validation gap during training (%, lower is better)
+
+| minute | fresh | warm (from M1) | greedy |
+|---|---|---|---|
+| 0.0 | 119.062 | 5.578 | 7.953 |
+| 10.0 | 125.796 | 3.545 | 7.953 |
+| 20.0 | 107.623 | 2.409 | 7.953 |
+| 30.0 | 67.113 | 3.627 | 7.953 |
+| 40.0 | 50.688 | 0.899 | 7.953 |
+| 50.0 | 38.018 | 1.787 | 7.953 |
+| 60.0 | 25.256 | 1.049 | 7.953 |
+| 70.0 | 18.046 | 0.156 | 7.953 |
+| 80.0 | 12.224 | 0.755 | 7.953 |
+| 90.0 | 8.225 | -0.3 | 7.953 |
+| 100.0 | 9.076 | -0.282 | 7.953 |
+| 110.0 | 8.098 | -0.134 | 7.953 |
+| 120.0 | 13.067 | -0.834 | 7.953 |
+| 130.0 | 11.631 | 0.161 | 7.953 |
+| 140.0 | 12.008 | -0.256 | 7.953 |
+| 150.0 | 10.218 | 0.347 | 7.953 |
+| 160.0 | 5.937 | -0.336 | 7.953 |
+| 170.0 | 4.986 | 3.939 | 7.953 |
+| 180.0 | 5.043 | -0.287 | 7.953 |
+
+- **fresh**: matches greedy on validation at 160.0 min; best val gap 4.986% at 170.0 min
+- **warm**: matches greedy on validation at 0.0 min; best val gap -0.834% at 120.0 min
+
+## Test (100 graphs, 20-40 vertices)
+
+| arm | start | learned gap | greedy gap | greedy best-6 gap | GHCEVS gap | vs greedy W/T/L (p) | vs greedy best-6 | vs GHCEVS | proven optima | M2 pass |
+|---|---|---|---|---|---|---|---|---|---|---|
+| fresh | random weights | 8.009 | 8.41 | 5.414 | 55.44 | 65/10/25 (3e-05) | 47/17/36 | 97/0/3 | 88 | True |
+| warm | warm checkpoints/m1/best.pt | 1.398 | 9.717 | 6.638 | 57.197 | 87/11/2 (0.0) | 70/27/3 | 100/0/0 | 88 | True |
+| zeroshot | zero-shot checkpoints/m1/best.pt | 5.119 | 8.558 | 5.554 | 55.655 | 65/10/25 (3e-05) | 45/21/34 | 99/0/1 | 88 | True |
+
+## Paired per test graph (W/T/L of the first arm; lower cost wins)
+
+- warm vs fresh: 64/29/7 (p=0.0000)
+- fresh vs zeroshot: 34/26/40 (p=0.5614)
+- warm vs zeroshot: 52/38/10 (p=0.0000)
+
+[19:13:17] wrote results/m2_compare.md
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <omarkadd@HPZ4-01.localdomain>) not allowed
+[19:13] nothing new to commit
+ALL DONE [19:13]

@@ -1,0 +1,2 @@
+name,start,graphs,proven_optimal,learned_seconds_per_graph,learned_gap,greedy_gap,greedy_best6_gap,random_mean_gap,random_best6_gap,ghcevs_gap,learned_gap_proven,greedy_gap_proven,greedy_best6_gap_proven,ghcevs_gap_proven,learned_at_ref,greedy_at_ref,vs_greedy,vs_greedy_p,vs_greedy_best6,vs_greedy_best6_p,vs_random_mean,vs_random_mean_p,vs_ghcevs,vs_ghcevs_p,M2_pass
+m2_warm,warm checkpoints/m1/best.pt,100,88,0.0462,1.398,9.717,6.638,316.728,287.274,57.197,1.44,8.177,5.688,56.375,73,7,87/11/2,0.0,70/27/3,0.0,100/0/0,0.0,100/0/0,0.0,True

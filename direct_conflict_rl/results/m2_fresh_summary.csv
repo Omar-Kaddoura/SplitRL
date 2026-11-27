@@ -1,0 +1,2 @@
+name,start,graphs,proven_optimal,learned_seconds_per_graph,learned_gap,greedy_gap,greedy_best6_gap,random_mean_gap,random_best6_gap,ghcevs_gap,learned_gap_proven,greedy_gap_proven,greedy_best6_gap_proven,ghcevs_gap_proven,learned_at_ref,greedy_at_ref,vs_greedy,vs_greedy_p,vs_greedy_best6,vs_greedy_best6_p,vs_random_mean,vs_random_mean_p,vs_ghcevs,vs_ghcevs_p,M2_pass
+m2_fresh,random weights,100,88,0.1276,8.009,8.41,5.414,313.11,283.771,55.44,4.141,8.177,5.688,56.375,30,8,65/10/25,3e-05,47/17/36,0.27227,100/0/0,0.0,97/0/3,0.0,True

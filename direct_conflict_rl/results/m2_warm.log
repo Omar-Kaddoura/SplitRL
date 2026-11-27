@@ -1,0 +1,31 @@
+[16:09:34] m2_warm: device=cuda config={"_comment": "Checkpoint M2 (experiments/train.py, decision N17): go / no-go at 20-40 vertices. Same graph families, network and training settings as M1; only the size, the training time and the ILP limits change. Run twice on the same graphs for the same time: random weights (m2_fresh) and --init-from checkpoints/m1/best.pt (m2_warm); plus --test-only checkpoints/m1/best.pt (m2_zeroshot). scripts/m2.sh does all three.", "name": "m2_warm", "milestone": "M2", "n_min": 20, "n_max": 40, "families": [{"family": "er", "p": [0.2, 0.6]}, {"family": "planted", "smin": 3, "smax": 6, "overlap": 0.2, "om": 2, "p_del": [0.0, 0.15], "p_add": [0.0, 0.1]}, {"family": "ba", "m": [2, 3]}, {"family": "ws", "k": 4, "p": [0.05, 0.3]}], "budget_factor": 1.0, "envs": 16, "batch_size": 64, "replay": 100000, "warmup": 2000, "learn_every": 1, "lr": 0.0003, "gamma": 1.0, "n_step": 3, "target_every": 1000, "grad_clip": 10.0, "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5, "hidden": 64, "rounds": 3, "val_graphs": 60, "test_graphs": 100, "eval_every_minutes": 10, "minutes": 180, "exact_seconds": 60, "exact_max_candidates": 1000000, "set_workers": 4, "device": "auto", "threads": 4, "seed": 0, "init_from": "checkpoints/m1/best.pt"}
+[16:10:24] validation set: 60 graphs, optimum proven for 49 (50 s); greedy gap 7.95% (best of 6: 4.93%), random 335.6%
+[16:10:24] start: network weights from checkpoints/m1/best.pt (fresh optimizer and replay)
+[16:10:30] 0.0 min | steps 0 eps 0.30 loss  train cost/m  | VAL gap 5.58% at-reference 22/60 trunc 1 (greedy 7.953%)
+[16:20:34] 10.0 min | steps 184656 eps 0.27 loss 0.00014 train cost/m 0.802 | VAL gap 3.55% at-reference 30/60 trunc 0 (greedy 7.953%)
+[16:30:39] 20.0 min | steps 357824 eps 0.24 loss 0.00011 train cost/m 0.756 | VAL gap 2.41% at-reference 31/60 trunc 0 (greedy 7.953%)
+[16:40:43] 30.0 min | steps 521376 eps 0.22 loss 0.0001 train cost/m 0.72 | VAL gap 3.63% at-reference 20/60 trunc 0 (greedy 7.953%)
+[16:50:48] 40.0 min | steps 690864 eps 0.19 loss 9e-05 train cost/m 0.693 | VAL gap 0.90% at-reference 39/60 trunc 0 (greedy 7.953%)
+[17:00:53] 50.0 min | steps 866336 eps 0.16 loss 8e-05 train cost/m 0.669 | VAL gap 1.79% at-reference 33/60 trunc 0 (greedy 7.953%)
+[17:10:57] 60.0 min | steps 1044656 eps 0.13 loss 7e-05 train cost/m 0.637 | VAL gap 1.05% at-reference 38/60 trunc 0 (greedy 7.953%)
+[17:21:02] 70.0 min | steps 1221888 eps 0.11 loss 6e-05 train cost/m 0.613 | VAL gap 0.16% at-reference 40/60 trunc 0 (greedy 7.953%)
+[17:31:07] 80.0 min | steps 1400016 eps 0.08 loss 5e-05 train cost/m 0.6 | VAL gap 0.75% at-reference 35/60 trunc 0 (greedy 7.953%)
+[17:41:11] 90.0 min | steps 1581040 eps 0.05 loss 4e-05 train cost/m 0.576 | VAL gap -0.30% at-reference 45/60 trunc 0 (greedy 7.953%)
+[17:51:15] 100.0 min | steps 1763440 eps 0.05 loss 4e-05 train cost/m 0.568 | VAL gap -0.28% at-reference 44/60 trunc 0 (greedy 7.953%)
+[18:01:19] 110.0 min | steps 1941984 eps 0.05 loss 4e-05 train cost/m 0.567 | VAL gap -0.13% at-reference 46/60 trunc 0 (greedy 7.953%)
+[18:11:23] 120.0 min | steps 2131968 eps 0.05 loss 4e-05 train cost/m 0.568 | VAL gap -0.83% at-reference 48/60 trunc 0 (greedy 7.953%)
+[18:21:26] 130.0 min | steps 2328816 eps 0.05 loss 4e-05 train cost/m 0.57 | VAL gap 0.16% at-reference 43/60 trunc 0 (greedy 7.953%)
+[18:31:30] 140.0 min | steps 2532640 eps 0.05 loss 4e-05 train cost/m 0.568 | VAL gap -0.26% at-reference 43/60 trunc 0 (greedy 7.953%)
+[18:41:33] 150.0 min | steps 2734512 eps 0.05 loss 4e-05 train cost/m 0.566 | VAL gap 0.35% at-reference 40/60 trunc 0 (greedy 7.953%)
+[18:51:37] 160.0 min | steps 2919280 eps 0.05 loss 4e-05 train cost/m 0.565 | VAL gap -0.34% at-reference 42/60 trunc 0 (greedy 7.953%)
+[19:01:40] 170.0 min | steps 3114768 eps 0.05 loss 4e-05 train cost/m 0.573 | VAL gap 3.94% at-reference 36/60 trunc 0 (greedy 7.953%)
+[19:11:45] 180.0 min | steps 3305328 eps 0.05 loss 4e-05 train cost/m 0.568 | VAL gap -0.29% at-reference 43/60 trunc 0 (greedy 7.953%)
+[19:11:45] training done (3305328 steps, 50685 episodes); best val gap -0.83%
+[19:11:46] testing the best checkpoint
+[19:13:14] TEST name=m2_warm start=warm checkpoints/m1/best.pt graphs=100 proven_optimal=88 learned_seconds_per_graph=0.0462 learned_gap=1.398 greedy_gap=9.717 greedy_best6_gap=6.638 random_mean_gap=316.728 random_best6_gap=287.274 ghcevs_gap=57.197 learned_gap_proven=1.44 greedy_gap_proven=8.177 greedy_best6_gap_proven=5.688 ghcevs_gap_proven=56.375 learned_at_ref=73 greedy_at_ref=7 vs_greedy=87/11/2 vs_greedy_p=0.0 vs_greedy_best6=70/27/3 vs_greedy_best6_p=0.0 vs_random_mean=100/0/0 vs_random_mean_p=0.0 vs_ghcevs=100/0/0 vs_ghcevs_p=0.0 M2_pass=True
+[19:13:14] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[19:13:14]   ba: graphs=19 proven=19 learned 0.72% greedy 7.54% greedy_best6 6.22% ghcevs 28.6%
+[19:13:14]   er: graphs=24 proven=12 learned 2.46% greedy 16.26% greedy_best6 11.44% ghcevs 53.0%
+[19:13:14]   planted: graphs=29 proven=29 learned 1.82% greedy 8.53% greedy_best6 7.59% ghcevs 82.8%
+[19:13:14]   ws: graphs=28 proven=28 learned 0.51% greedy 6.81% greedy_best6 1.82% ghcevs 53.6%
+[19:13:14] M2 PASSED (m2_warm)

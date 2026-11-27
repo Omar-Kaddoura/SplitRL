@@ -11,10 +11,11 @@ run separately as an end-to-end baseline on the same input graphs.
 
 ## Status (2026-11-27)
 
-M0 passed (N15). M1 passed (N16 result: 0.63% above the optimum, 57 wins / 0
-losses vs greedy). M2 code is ready (N17: fresh vs from-M1 vs zero-shot at
-20-40 vertices): run `nohup bash scripts/m2.sh > results/m2_run.log 2>&1 &` on
-the PC (needs `checkpoints/m1/best.pt` there).
+One RL framework for three vertex-splitting problems (N18): CEVS, split-only
+clustering and 2-club clustering share the game core, network and training;
+only a plug-in changes (`src/direct_conflict_rl/problems.py`). CEVS: M0, M1,
+M2 passed (N15-N17; warm start from M1 is much better than fresh). New
+plug-ins: run `nohup bash scripts/n18.sh > results/n18_run.log 2>&1 &` on the PC.
 
 ## Layout
 
@@ -22,13 +23,15 @@ the PC (needs `checkpoints/m1/best.pt` there).
 |---|---|
 | `METHODOLOGY.md` | Current research and game specification |
 | `DECISIONS.md` | Decisions specific to this approach |
-| `src/direct_conflict_rl/env.py` | The game (state, candidates, step, budget rule) |
+| `src/direct_conflict_rl/game.py` | Shared game core for every problem (state, candidates, features, step, budget rule) |
+| `src/direct_conflict_rl/env.py`, `problems.py` | Problem plug-ins: CEVS; split-only and 2-club; registry, baselines, exact solvers |
+| `src/direct_conflict_rl/verify.py` | Independent checker of finished episodes for every plug-in |
 | `src/direct_conflict_rl/replay.py` | Independent checker of episodes + cost formula |
 | `src/direct_conflict_rl/policies.py` | Random and greedy conflict players |
 | `src/direct_conflict_rl/mdp_search.py` | Best possible play on tiny graphs |
 | `src/direct_conflict_rl/model.py`, `dqn.py` | Q-network and DQN agent |
 | `src/direct_conflict_rl/reused/` | GHCEVS, exact solver, generators copied from the old project |
-| `tests/` | `python3 -m tests.test_env` |
+| `tests/` | `python3 -m tests.test_env`, `tests.test_problems`, `tests.test_agent` |
 | `experiments/`, `configs/`, `scripts/` | Runs per checkpoint: `scripts/m0.sh`, `m1.sh`, `m2.sh` (each starts with how to run it) |
 | `results/` | CSV and log files of runs |
 

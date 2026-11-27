@@ -1,10 +1,12 @@
-"""Train and test the DQN agent of the direct game (checkpoints M1 = N16, M2 = N17).
+"""Train and test the DQN agent of the vertex-splitting game (M1 = N16, M2 = N17;
+any problem plug-in by the config key "problem": cevs / splitonly / twoclub, N18).
 
 Trains on fresh random graphs drawn from the config. Every few minutes it plays
 the fixed validation graphs without exploration and logs the gap to the
 reference cost next to the greedy player. At the end the best checkpoint
 (lowest validation gap) plays a separate test set, paired per graph against the
-greedy player (one run and best of 6), the random player and GHCEVS.
+greedy player (one run and best of 6), the random player and the problem's
+baseline heuristic (GHCEVS / greedy clique cover / 2CCEDVS).
 
 Reference cost per graph (N17): the exact optimum when the ILP proves it within
 `exact_seconds`; otherwise the best cost known (ILP incumbent, every player on
@@ -47,12 +49,11 @@ import torch
 
 from experiments import ROOT, append_row, log
 from direct_conflict_rl.dqn import Agent, NStepBuffer, Replay, play_batch
-from direct_conflict_rl.env import ConflictEnv
 from direct_conflict_rl.model import compact
 from direct_conflict_rl.policies import GreedyPolicy, RandomPolicy, run_episode
-from direct_conflict_rl.reused.exact.cover_ilp import solve_cover
 from direct_conflict_rl.reused.generators import make
-from direct_conflict_rl.reused.heuristics.ghcevs import ghcevs
+from direct_conflict_rl.problems import BASELINE_NAME, baseline, make_game
+from direct_conflict_rl.problems import exact as exact_solve
 
 
 def draw(rng, v):
@@ -72,32 +73,31 @@ def sample_graph(rng, cfg):
         params = {k: draw(rng, v) for k, v in spec.items() if k != "family"}
         n = int(rng.integers(cfg["n_min"], cfg["n_max"] + 1))
         G = make(spec["family"], int(rng.integers(1 << 30)), n=n, **params).graph
-        if not ConflictEnv(G).done:
+        if not make_game(cfg.get("problem", "cevs"), G).done:
             return spec["family"], G
 
 
 def exact(args):
-    """ILP on one graph: (k or None, proven, seconds). The time limit covers the cluster listing."""
-    G, seconds, max_cand = args
+    """Exact method of the problem on one graph: (k or None, proven, seconds)."""
+    G, seconds, max_cand, problem = args
     t0 = time.perf_counter()
-    try:
-        r = solve_cover(G, time_limit=seconds, max_candidates=max_cand)
-        return r.k, bool(r.optimal), round(time.perf_counter() - t0, 1)
-    except RuntimeError:          # candidate listing hit the time or size limit
-        return None, False, round(time.perf_counter() - t0, 1)
+    k, proven = exact_solve(problem, G, seconds, max_cand)     # (None, False) if no exact method / not solved
+    return k, proven, round(time.perf_counter() - t0, 1)
 
 
 def fixed_set(cfg, seed, count):
     """Fixed graphs + ILP result, cached on disk (same graph config -> same graphs)."""
+    problem = cfg.get("problem", "cevs")
     key = json.dumps({k: cfg.get(k) for k in ("n_min", "n_max", "families", "exact_seconds",
-                                              "exact_max_candidates")} | {"seed": seed, "count": count},
+                                              "exact_max_candidates")} | {"seed": seed, "count": count}
+                     | ({"problem": problem} if problem != "cevs" else {}),        # CEVS keys unchanged (M2 cache)
                      sort_keys=True)
     path = ROOT / "checkpoints" / "sets" / f"{hashlib.sha1(key.encode()).hexdigest()[:16]}.pkl"
     if path.exists():
         return pickle.loads(path.read_bytes())
     rng = np.random.default_rng(seed)
     out = [dict(zip(("family", "G"), sample_graph(rng, cfg))) for _ in range(count)]
-    jobs = [(g["G"], cfg.get("exact_seconds", 120), cfg.get("exact_max_candidates")) for g in out]
+    jobs = [(g["G"], cfg.get("exact_seconds", 120), cfg.get("exact_max_candidates"), problem) for g in out]
     workers = cfg.get("set_workers", 1)
     if workers > 1:
         with ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("spawn")) as ex:  # CUDA may be up
@@ -119,31 +119,36 @@ def set_reference(g, keys):
         g["opt"] = min([g[k] for k in keys] + ([g["ilp"]] if g["ilp"] is not None else []))
 
 
+def game(cfg, G):
+    """A new game of the configured problem (plug-in) on G."""
+    return make_game(cfg.get("problem", "cevs"), G, cfg["budget_factor"])
+
+
 def gap(k, opt):
     return 100.0 * (k - opt) / opt
 
 
 def eval_learned(agent, graphs, cfg):
-    envs = play_batch(agent, [ConflictEnv(g["G"], cfg["budget_factor"]) for g in graphs])
+    envs = play_batch(agent, [game(cfg, g["G"]) for g in graphs])
     return [e.summary() for e in envs]
 
 
 def references(graphs, cfg):
     """Greedy (1 run, best of 6 seeded runs) and random (best of 6) per graph."""
     for g in graphs:
-        G, bf = g["G"], cfg["budget_factor"]
-        env = ConflictEnv(G, bf)
+        G = g["G"]
+        env = game(cfg, G)
         run_episode(env, GreedyPolicy())
         g["greedy"] = env.k
         ks = [env.k]
         for s in range(5):
-            e = ConflictEnv(G, bf)
+            e = game(cfg, G)
             run_episode(e, GreedyPolicy(seed=s))
             ks.append(e.k)
         g["greedy_best6"] = min(ks)
         rk = []
         for s in range(6):
-            e = ConflictEnv(G, bf)
+            e = game(cfg, G)
             run_episode(e, RandomPolicy(seed=s))
             rk.append(e.k)
         g["random_mean"], g["random_best6"] = st.mean(rk), min(rk)
@@ -188,7 +193,7 @@ def train(cfg, agent, val, ckdir, device):
 
     def new_slot():
         _, G = sample_graph(rng, cfg)
-        env = ConflictEnv(G, cfg["budget_factor"])
+        env = game(cfg, G)
         return {"env": env, "obs": compact(env.observe()), "buf": NStepBuffer(cfg["n_step"], cfg["gamma"]),
                 "scale": 1.0 / max(1, env.m0)}
 
@@ -261,8 +266,8 @@ def test(cfg, agent, origin):
     sec = (time.perf_counter() - t1) / len(test)
     for g, r in zip(test, res):
         g["learned"], g["learned_splits"], g["learned_truncated"] = r["k"], r["n_split"], int(r["truncated"])
-        g["ghcevs"] = ghcevs(g["G"]).k
-        set_reference(g, ("learned", "greedy", "greedy_best6", "random_best6", "ghcevs"))
+        g["baseline"] = baseline(cfg.get("problem", "cevs"), g["G"])
+        set_reference(g, ("learned", "greedy", "greedy_best6", "random_best6", "baseline"))
     out = ROOT / "results" / f"{name}_test.csv"
     out.unlink(missing_ok=True)
     for g in test:
@@ -271,7 +276,7 @@ def test(cfg, agent, origin):
                          "learned": g["learned"], "learned_splits": g["learned_splits"],
                          "learned_truncated": g["learned_truncated"], "greedy": g["greedy"],
                          "greedy_best6": g["greedy_best6"], "random_mean": round(g["random_mean"], 2),
-                         "random_best6": g["random_best6"], "ghcevs": g["ghcevs"]})
+                         "random_best6": g["random_best6"], "baseline": g["baseline"]})
 
     def compare(other):
         w = sum(g["learned"] < g[other] for g in test)
@@ -279,15 +284,17 @@ def test(cfg, agent, origin):
         return w, len(test) - w - l, l, sign_test(w, l)
 
     proven = [g for g in test if g["proven"]]
-    summ = {"name": name, "start": origin, "graphs": len(test), "proven_optimal": len(proven),
+    summ = {"name": name, "problem": cfg.get("problem", "cevs"),
+            "baseline": BASELINE_NAME[cfg.get("problem", "cevs")], "start": origin,
+            "graphs": len(test), "proven_optimal": len(proven),
             "learned_seconds_per_graph": round(sec, 4)}
-    for key in ("learned", "greedy", "greedy_best6", "random_mean", "random_best6", "ghcevs"):
+    for key in ("learned", "greedy", "greedy_best6", "random_mean", "random_best6", "baseline"):
         summ[f"{key}_gap"] = round(st.mean(gap(g[key], g["opt"]) for g in test), 3)
-    for key in ("learned", "greedy", "greedy_best6", "ghcevs"):
+    for key in ("learned", "greedy", "greedy_best6", "baseline"):
         summ[f"{key}_gap_proven"] = round(st.mean(gap(g[key], g["opt"]) for g in proven), 3) if proven else ""
     summ["learned_at_ref"] = sum(g["learned"] == g["opt"] for g in test)
     summ["greedy_at_ref"] = sum(g["greedy"] == g["opt"] for g in test)
-    for other in ("greedy", "greedy_best6", "random_mean", "ghcevs"):
+    for other in ("greedy", "greedy_best6", "random_mean", "baseline"):
         w, t, l, p = compare(other)
         summ[f"vs_{other}"] = f"{w}/{t}/{l}"
         summ[f"vs_{other}_p"] = round(p, 5)
@@ -309,7 +316,7 @@ def test(cfg, agent, origin):
             f"learned {st.mean(gap(g['learned'], g['opt']) for g in gs):.2f}% "
             f"greedy {st.mean(gap(g['greedy'], g['opt']) for g in gs):.2f}% "
             f"greedy_best6 {st.mean(gap(g['greedy_best6'], g['opt']) for g in gs):.2f}% "
-            f"ghcevs {st.mean(gap(g['ghcevs'], g['opt']) for g in gs):.1f}%")
+            f"baseline {st.mean(gap(g['baseline'], g['opt']) for g in gs):.1f}%")
     log(f"{milestone} {'PASSED' if passed else 'NOT PASSED'} ({name})")
     return passed
 

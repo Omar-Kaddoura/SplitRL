@@ -221,3 +221,56 @@ also had M1's 60 min and took more steps in its 180 min (3.3M vs 2.3M,
 shorter episodes). Fairer check: fresh for 240+ min, or compare at equal
 steps. The PC had no git identity, so the run's own push failed; the results
 were committed by hand (8a8d3ed).
+
+**N18. One RL framework for three vertex-splitting problems (2026-11-27, user
+decision).** Scope and selling point: one agent design (game core, network,
+DQN, training settings) that solves CEVS, split-only clustering and 2-club
+clustering, where only a small problem plug-in changes. It is the mirror image
+of Li et al. 2025 (IEEE TNNLS, multicut by edge contraction, the graph
+shrinks): here the graph grows by vertex splitting. Planarization stays future
+work (old D62); this replaces old D62's "overlapping clustering only" with the
+same three problems, now in the direct game.
+*Design.* `game.py` = shared core (state with copies, step, budget rule,
+candidates and their 10 features, network input). A plug-in (`env.py` for
+CEVS, `problems.py` for the others) defines only: the operation types, what a
+conflict is, which operations are candidates (always conflict-local), how a
+split divides the neighbours, and how the budget rule completes a solution.
+
+| plug-in | target | operations | conflict | budget rule | baseline / exact |
+|---|---|---|---|---|---|
+| cevs | disjoint cliques | add, del, split (exclusive) | induced path u-v-w | delete non-clique parts | GHCEVS / cover ILP |
+| splitonly | disjoint cliques (clique cover) | split (inclusive) | induced path u-v-w | greedy clique cover | greedy clique cover / clique ILP |
+| twoclub | disjoint 2-clubs | del, split (exclusive) | pair at distance exactly 3 | delete non-2-club parts | 2CCEDVS / none (best known) |
+
+The CEVS plug-in is identical to the game before the refactor (test against a
+frozen copy, `tests/legacy_cevs_env.py`), so M1 / M2 networks stay valid.
+Changes in conflicts per candidate: closed form for CEVS, exact batched
+recount for the others (both tested against the actual step).
+*Found while building (Mac, tiny graphs only, user allowed):*
+(a) Split-only with one inclusive rule (neighbours on u's side that touch
+the other side stay with both copies) lost optimality (game 6, optimum 5 on a
+7-vertex graph). Fix: two split rules per (v, u), exclusive and shared
+(`SPLIT_VARIANTS`, the rule is candidate feature 9). After the fix best play =
+clique-ILP optimum on 37/37 tiny graphs.
+(b) 2-club: first every edge of a non-2-club component was a delete
+candidate; restricted to edges on a shortest path of a conflict pair and
+splits of vertices inside such a path (conflict-local, as CEVS). Best play =
+brute-force optimum on 160/160 tiny graphs (both split rules tried, reach 1
+kept = the CEVS rule; only 2 of the optimal solutions use a split on such
+small graphs).
+(c) The in-game greedy is weak for 2-club (about 226% above the best known on
+10-15 vertices; 2CCEDVS 2.5%) and counting all far pairs is worse (270%):
+fixing a 2-club conflict usually needs a few moves that first make distances
+worse, which a one-step rule cannot see. So for 2-club the meaningful test is
+learned vs 2CCEDVS; learned vs greedy is only the ablation.
+(d) Split-only: the in-game greedy is about 39% above the optimum while the
+greedy clique cover is near-optimal on tiny graphs (0.3%); the optimum is often
+about 0.9 x edges on sparse graphs, so the split-only budget is 2 x edges
+(1 x cut greedy games short at 40 vertices).
+*Runs (`scripts/n18.sh`, PC, about 5 h):* M0 for both new plug-ins (150 tiny
+graphs: best play vs exact; validity of 1,000+ episodes incl. the budget rule);
+M1 split-only and M1 2-club with exactly the CEVS M1 settings (10-15 vertices,
+same families, network, 60 min; only problem and budget factor differ), from
+random weights and from the CEVS M1 network (transfer between problems).
+Pass per problem = the M1 rule (N16). Reported also vs the baseline heuristic.
+Results: `results/n18_compare.md`.

@@ -13,3 +13,11 @@ interpretation choices are the old decisions D1-D21.
 | `generators/` | `src/generators/` | planted, ER, BA, WS graphs |
 
 Not copied: the old RL environment, network, checkpoints and results.
+
+Added on 2026-11-27 for the split-only and 2-club plug-ins (N18), import paths only changed:
+
+| File | Source | Used for |
+|---|---|---|
+| `heuristics/clique_cover.py` | `src/heuristics/clique_cover.py` | greedy clique cover (split-only baseline, budget rule) |
+| `heuristics/twoclub.py` | `src/heuristics/twoclub.py` | 2CCEDVS (2-club baseline, old D29-D34) |
+| `exact/clique_ilp.py` | adapted from `src/cluster_vertex_splitting.py` (`exact`) | split-only optimum (time limit, clique cap added) |

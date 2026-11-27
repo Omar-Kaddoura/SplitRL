@@ -53,6 +53,8 @@ def main():
     for a in ARMS:
         s = summ[a]
         if s:
+            s.setdefault("ghcevs_gap", s.get("baseline_gap"))
+            s.setdefault("vs_ghcevs", s.get("vs_baseline"))
             out.append(f"| {a} | {s['start']} | {s['learned_gap']} | {s['greedy_gap']} | {s['greedy_best6_gap']} "
                        f"| {s['ghcevs_gap']} | {s['vs_greedy']} ({s['vs_greedy_p']}) | {s['vs_greedy_best6']} "
                        f"| {s['vs_ghcevs']} | {s['proven_optimal']} | {s['M2_pass']} |")

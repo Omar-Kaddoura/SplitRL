@@ -90,7 +90,7 @@ number of remaining operations; it is learned by temporal-difference updates.
 
 ## Policy network and training (checkpoint M1, N16)
 
-Code: `src/direct_conflict_rl/model.py`, `dqn.py`, `experiments/train_m1.py`.
+Code: `src/direct_conflict_rl/model.py`, `dqn.py`, `experiments/train.py`.
 
 1. **Vertex encoder:** the 6 vertex features go through one linear layer
    (64 numbers per vertex).
@@ -124,8 +124,11 @@ graphs every episode.
 - **M1 – it learns at all.** Tiny graphs (10-15 vertices, optimum known): the
   learned player beats the random player clearly and is at least as good as the
   greedy conflict player.
-- **M2 – go / no-go.** 20-40 vertices: learned vs GHCEVS, paired per graph. If
-  it is not better, stop and rethink.
+- **M2 – go / no-go.** 20-40 vertices: learned vs the greedy conflict player,
+  paired per graph (N17; GHCEVS reported). If it is not better, stop and
+  rethink. Run from random weights and, separately, from the M1 network, plus
+  the M1 network untrained (zero-shot), to learn whether training small and
+  fine-tuning larger is the way to scale.
 - **M3 – generalisation.** Larger and unseen graph types.
 
 ## Evaluation

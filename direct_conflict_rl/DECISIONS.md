@@ -129,3 +129,68 @@ Pass: learned gap < half of random's, learned gap <= greedy's, and per graph
 wins >= losses against greedy. Endpoint features of add/delete candidates are
 put in min/max order, because a < b depends on vertex ids (found by the
 relabelling test).
+
+**N16 result (2026-11-16; `results/m1_*`, PC, 60 min). M1 PASSED.** Test (100
+graphs, 10-15 vertices, all optima proven): learned 0.63% above the optimum,
+94 optimal; greedy 7.18% (41 optimal), best of 6 greedy 3.11%, GHCEVS 69.1%.
+Per graph vs greedy 57 wins / 43 ties / 0 losses; vs best of 6 greedy
+27 / 71 / 2. ER is the hardest family (2.25%); BA and planted 0.00%. 4 ms per
+graph. Validation flat at 0.3-0.4% after about 35 min.
+
+**What "from scratch" means here (2026-11-27, noted for the paper).** Training
+is tabula rasa model-free RL: random initial weights, epsilon-random
+exploration, no demonstrations, no greedy / GHCEVS / ILP data in the loss, and
+every episode starts from the original graph. Domain knowledge enters through
+(1) the game rules (only conflict-local candidates, locks N6, budget N8) and
+(2) hand-made candidate features, among them `dconf` (change in conflict
+triples), the greedy player's own signal. The ILP optimum is used only to pick
+the checkpoint on a separate validation set. Wording for the paper: "deep RL
+from random initialisation, with no demonstrations or heuristic initial
+solutions, in a conflict-restricted action space." A later ablation without
+the heuristic features would show how much `dconf` carries.
+
+**N17. M2 setup (2026-11-27, user decision, before any run).**
+(a) **Main test changed: learned vs greedy, not vs GHCEVS.** METHODOLOGY's
+M2 said "learned vs GHCEVS"; that predates N15, which showed the game's greedy
+player alone beats GHCEVS by far. Following N14 the go / no-go test is the
+learned player vs the greedy player in the same game, paired per graph. Pass:
+learned gap <= greedy's, wins > losses vs greedy, sign test p < 0.05. Best of 6
+greedy and GHCEVS are reported, not required.
+(b) **Fresh start vs start from M1: run both, keep them apart (flagged by the
+user as possibly decisive later).** Three arms on the same validation and test
+graphs:
+- `m2_zeroshot`: the M1 network as it is, no training (pure size transfer
+  10-15 -> 20-40 vertices; first evidence for claim 4 of N14).
+- `m2_fresh`: random weights, 180 min. This is the clean "RL from scratch at
+  this size" result and the arm the go / no-go decision rests on.
+- `m2_warm`: the M1 network weights (fresh optimizer, fresh replay, same
+  epsilon schedule and settings), 180 min. Only the starting point differs
+  from `m2_fresh`. Its compute is 180 min + the 60 min of M1; report it so.
+Why it matters: if warm reaches fresh's quality much sooner (or ends better),
+training small then fine-tuning larger is a cheap way to scale to big graphs
+(a size curriculum), which changes how M3 and any larger runs are done. If it
+is no better, larger sizes need their own training and the cost grows with
+size. If zero-shot already beats greedy, the network transfers without
+retraining. The decision for M3 is made from `results/m2_compare.md`
+(curves side by side, minutes until each arm matches greedy, paired
+warm vs fresh per test graph). Go / no-go is decided on `m2_fresh`; if only
+`m2_warm` passes, M2 counts as passed with warm start as part of the method,
+and the paper says so.
+(c) **Gaps where the optimum is not proven.** At 20-40 vertices the ILP may not
+finish (M0 only solved up to 20). ILP limit 60 s per graph (listing included),
+1M candidate clusters. Reference cost = the proven optimum, else the best cost
+known (ILP incumbent and every player on that graph, the learned one included
+on the test set; on validation the ILP incumbent and the best of the greedy and
+random runs). The number of proven graphs and gaps on the proven subset are
+reported separately. The pass test (a) uses per-graph costs only, so it does
+not depend on the reference.
+(d) **Everything else as M1:** same four families and parameter ranges (only
+n changes, 20-40), same network and DQN settings; 60 validation graphs (seed
+10000), 100 test graphs (seed 20000), evaluation every 10 min, best checkpoint
+by validation gap. Evaluation time no longer counts as training time (it is
+larger at 40 vertices and would otherwise differ between arms), and a
+minute-0 evaluation is logged so the warm arm's starting point is on the curve.
+Code: `experiments/train.py` (was `train_m1.py`; M1 behaviour unchanged apart
+from the two timing points above), `configs/m2.json`,
+`experiments/m2_compare.py`, `scripts/m2.sh` (about 7-8 h, GPU; graph sets
+cached in `checkpoints/sets/`).

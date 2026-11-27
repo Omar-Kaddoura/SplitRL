@@ -9,11 +9,12 @@ Research question:
 This project does **not** start from a clustering produced by GHCEVS. GHCEVS is
 run separately as an end-to-end baseline on the same input graphs.
 
-## Status (2026-11-16)
+## Status (2026-11-27)
 
-M0 passed (N15): the game is valid and reaches the optimum on all tiny graphs
-checked. M1 code is ready (network, DQN, training, N16): run
-`nohup bash scripts/m1.sh > results/m1_run.log 2>&1 &` on the PC.
+M0 passed (N15). M1 passed (N16 result: 0.63% above the optimum, 57 wins / 0
+losses vs greedy). M2 code is ready (N17: fresh vs from-M1 vs zero-shot at
+20-40 vertices): run `nohup bash scripts/m2.sh > results/m2_run.log 2>&1 &` on
+the PC (needs `checkpoints/m1/best.pt` there).
 
 ## Layout
 
@@ -28,7 +29,7 @@ checked. M1 code is ready (network, DQN, training, N16): run
 | `src/direct_conflict_rl/model.py`, `dqn.py` | Q-network and DQN agent |
 | `src/direct_conflict_rl/reused/` | GHCEVS, exact solver, generators copied from the old project |
 | `tests/` | `python3 -m tests.test_env` |
-| `experiments/`, `configs/`, `scripts/` | M0 runs: `nohup bash scripts/m0.sh > results/m0_run.log 2>&1 &` |
+| `experiments/`, `configs/`, `scripts/` | Runs per checkpoint: `scripts/m0.sh`, `m1.sh`, `m2.sh` (each starts with how to run it) |
 | `results/` | CSV and log files of runs |
 
 ## Boundary with the previous project

@@ -1,5 +1,5 @@
 {
-  "_comment": "Checkpoint M1 (experiments/train_m1.py, decision N16): does the agent learn at all? Tiny graphs, optimum known. Lists [lo, hi] are drawn uniformly per graph.",
+  "_comment": "Checkpoint M1 (experiments/train.py, decision N16): does the agent learn at all? Tiny graphs, optimum known. Lists [lo, hi] are drawn uniformly per graph.",
   "name": "m1",
   "n_min": 10, "n_max": 15,
   "families": [

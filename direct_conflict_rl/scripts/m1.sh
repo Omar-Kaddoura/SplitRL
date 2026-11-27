@@ -24,13 +24,13 @@ $PY -m tests.test_env || fail "game tests"
 $PY -m tests.test_agent || fail "agent tests"
 
 echo "== [$(stamp)] smoke run =="
-$PY -u -m experiments.train_m1 --name m1_smoke --minutes 2 --eval-every 1 --warmup 300 --val 8 --test 8 --fresh \
+$PY -u -m experiments.train --name m1_smoke --minutes 2 --eval-every 1 --warmup 300 --val 8 --test 8 --fresh \
   || fail "smoke run"
 rm -rf checkpoints/m1_smoke results/m1_smoke_*
 echo "SMOKE PASSED"
 
 echo "== [$(stamp)] training + test (log results/m1_train.log) =="
-$PY -u -m experiments.train_m1 >> results/m1_train.log 2>&1 || fail "training"
+$PY -u -m experiments.train >> results/m1_train.log 2>&1 || fail "training"
 tail -20 results/m1_train.log
 
 push_results

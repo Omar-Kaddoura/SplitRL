@@ -194,3 +194,30 @@ Code: `experiments/train.py` (was `train_m1.py`; M1 behaviour unchanged apart
 from the two timing points above), `configs/m2.json`,
 `experiments/m2_compare.py`, `scripts/m2.sh` (about 7-8 h, GPU; graph sets
 cached in `checkpoints/sets/`).
+
+**N17 result (2026-11-27; `results/m2_*`, `results/m2_compare.md`, PC, 7.2 h). M2
+PASSED, and warm start is decisively better.** Test: 100 graphs, 20-40
+vertices, optimum proven for 88. Gaps on the proven 88 (same reference for
+every arm): warm 1.44%, zero-shot 4.12%, fresh 4.14%, greedy 8.18%, best of 6
+greedy 5.69%, GHCEVS 56.4%. Per graph:
+- vs greedy: fresh 65/10/25 (p 3e-5, passes), zero-shot 65/10/25, warm 87/11/2.
+- vs best of 6 greedy: fresh 47/17/36 (p 0.27, not significant), zero-shot
+  45/21/34 (p 0.26), warm 70/27/3 (p < 1e-4).
+- vs GHCEVS: fresh 97/0/3, zero-shot 99/0/1, warm 100/0/0.
+- warm vs fresh 64/29/7 (p < 1e-4); fresh vs zero-shot 34/26/40 (p 0.56);
+  warm vs zero-shot 52/38/10.
+Validation: fresh starts at 119%, matches greedy only at 160 min, best 4.99%
+at 170 min, noisy (13% at 120 min) and still falling at the end; it sometimes
+hits the budget rule (trunc 1-3 of 60). Warm starts at 5.6% (already below
+greedy's 7.95% at minute 0), about 0% from 90 min (best -0.83%: below the
+ILP incumbent on unproven graphs), never truncated. Fresh is weak on ER
+(22.1% vs greedy 10.8%, test, best-known reference); warm is best on every
+family (BA 0.72%, ER 2.46%, planted 1.82%, WS 0.51%).
+Conclusions: (1) Go for M3. (2) The M1 network transfers in size without
+retraining (zero-shot = 180 min of fresh training). (3) A size curriculum
+(train small, fine-tune larger) is the scaling plan unless shown otherwise.
+Open: whether fresh catches up with more time (curve not converged); warm
+also had M1's 60 min and took more steps in its 180 min (3.3M vs 2.3M,
+shorter episodes). Fairer check: fresh for 240+ min, or compare at equal
+steps. The PC had no git identity, so the run's own push failed; the results
+were committed by hand (8a8d3ed).

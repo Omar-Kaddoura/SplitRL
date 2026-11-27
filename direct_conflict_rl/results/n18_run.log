@@ -1,0 +1,160 @@
+== [21:09] tests ==
+torch 2.14.1+cu126 cuda True
+ok test_all_candidate_changes_match
+ok test_best_play_on_known_graphs
+ok test_budget_rule
+ok test_cluster_graphs_need_nothing
+ok test_every_step_matches_slow_recount
+ok test_key_ignores_copy_names
+ok test_locks_and_copies_apart
+ok test_p3_candidates
+ok test_return_equals_cost_for_all_players
+ok test_split_follows_the_anchor
+all 10 tests passed
+ok test_baselines_run (0.0 s)
+ok test_cevs_closed_form_equals_recount (0.2 s)
+ok test_cevs_identical_to_frozen_copy (0.3 s)
+ok test_conflict_counts (0.0 s)
+ok test_dconf_matches_the_step (0.1 s)
+ok test_every_episode_is_valid (0.9 s)
+ok test_inclusive_split_keeps_shared_neighbours (0.0 s)
+ok test_one_network_plays_every_problem (4.0 s)
+ok test_operations_respect_the_plugin (0.1 s)
+ok test_split_only_completeness_tiny (6.8 s)
+ok test_target_graphs_need_nothing (0.0 s)
+ok test_twoclub_completeness_tiny (0.0 s)
+all 12 tests passed
+ok test_act_and_play_batch_give_valid_episodes
+ok test_batch_equals_single
+ok test_learning_fits_terminal_targets
+ok test_nstep_returns
+ok test_relabelling_does_not_change_q
+ok test_seg_argmax
+ok test_training_step_with_live_transitions_and_checkpoint
+all 7 tests passed
+== [21:09] M0 for the new plug-ins (log results/m0_plugins.log) ==
+[21:20:45] splitonly: {'checked': 141, 'optimal': 141, 'above': 0, 'below': 0, 'limit': 9, 'with_split': 120} (649 s)
+[21:20:47] splitonly: 360 episodes on 10-15 vertices, invalid 0
+[21:20:47] M0 splitonly PASSED
+[21:20:48] twoclub: {'checked': 150, 'optimal': 150, 'above': 0, 'below': 0, 'limit': 0, 'with_split': 3} (0 s)
+[21:20:49] twoclub: 360 episodes on 10-15 vertices, invalid 0
+[21:20:49] M0 twoclub PASSED
+== [21:20] smoke runs ==
+[21:20:50] m1_smoke_splitonly: device=cuda config={"_comment": "Checkpoint M1 for the splitonly plug-in (experiments/train.py, decision N18): identical to configs/m1.json (CEVS) except 'problem', 'name' and 'budget_factor'. Split-only (Cluster Vertex Splitting, inclusive splits). Budget 2 x edges: the optimum is often about 0.9 x edges on sparse graphs, so 1 x edges cut games short.", "name": "m1_smoke_splitonly", "problem": "splitonly", "milestone": "M1", "n_min": 10, "n_max": 15, "families": [{"family": "er", "p": [0.2, 0.6]}, {"family": "planted", "smin": 3, "smax": 6, "overlap": 0.2, "om": 2, "p_del": [0.0, 0.15], "p_add": [0.0, 0.1]}, {"family": "ba", "m": [2, 3]}, {"family": "ws", "k": 4, "p": [0.05, 0.3]}], "budget_factor": 2.0, "envs": 16, "batch_size": 64, "replay": 100000, "warmup": 200, "learn_every": 1, "lr": 0.0003, "gamma": 1.0, "n_step": 3, "target_every": 1000, "grad_clip": 10.0, "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5, "hidden": 64, "rounds": 3, "val_graphs": 4, "test_graphs": 4, "eval_every_minutes": 0.5, "minutes": 1.0, "device": "auto", "threads": 4, "seed": 0, "exact_seconds": 5.0, "set_workers": 4}
+[21:20:54] validation set: 4 graphs, optimum proven for 4 (3 s); greedy gap 17.52% (best of 6: 13.11%), random 28.9%
+[21:20:54] start: random weights
+[21:20:54] 0.0 min | steps 0 eps 0.30 loss  train cost/m  | VAL gap 21.04% at-reference 0/4 trunc 0 (greedy 17.518%)
+[21:21:25] 0.5 min | steps 10048 eps 0.05 loss 0.00089 train cost/m 0.903 | VAL gap 32.27% at-reference 0/4 trunc 0 (greedy 17.518%)
+[21:21:55] 1.0 min | steps 18256 eps 0.05 loss 0.00127 train cost/m 0.963 | VAL gap 24.45% at-reference 0/4 trunc 0 (greedy 17.518%)
+[21:21:55] training done (18256 steps, 666 episodes); best val gap 21.04%
+[21:21:55] testing the best checkpoint
+[21:21:58] TEST name=m1_smoke_splitonly problem=splitonly baseline=greedy clique cover start=random weights graphs=4 proven_optimal=4 learned_seconds_per_graph=0.0668 learned_gap=34.643 greedy_gap=19.375 greedy_best6_gap=17.031 random_mean_gap=30.426 random_best6_gap=17.479 baseline_gap=0.781 learned_gap_proven=34.643 greedy_gap_proven=19.375 greedy_best6_gap_proven=17.031 baseline_gap_proven=0.781 learned_at_ref=0 greedy_at_ref=0 vs_greedy=2/0/2 vs_greedy_p=1.0 vs_greedy_best6=2/0/2 vs_greedy_best6_p=1.0 vs_random_mean=3/0/1 vs_random_mean_p=0.625 vs_baseline=0/0/4 vs_baseline_p=0.125 M1_pass=False
+[21:21:58] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[21:21:58]   ba: graphs=1 proven=1 learned 5.26% greedy 15.79% greedy_best6 15.79% baseline 0.0%
+[21:21:58]   er: graphs=1 proven=1 learned 93.75% greedy 46.88% greedy_best6 37.50% baseline 3.1%
+[21:21:58]   ws: graphs=2 proven=2 learned 19.78% greedy 7.42% greedy_best6 7.42% baseline 0.0%
+[21:21:58] M1 NOT PASSED (m1_smoke_splitonly)
+[21:22:00] m1_smoke_twoclub: device=cuda config={"_comment": "Checkpoint M1 for the twoclub plug-in (experiments/train.py, decision N18): identical to configs/m1.json (CEVS) except 'problem', 'name' and 'budget_factor'. 2-club cluster editing with vertex splitting (deletions + exclusive splits). No exact method: reference = best cost known (2CCEDVS included).", "name": "m1_smoke_twoclub", "problem": "twoclub", "milestone": "M1", "n_min": 10, "n_max": 15, "families": [{"family": "er", "p": [0.2, 0.6]}, {"family": "planted", "smin": 3, "smax": 6, "overlap": 0.2, "om": 2, "p_del": [0.0, 0.15], "p_add": [0.0, 0.1]}, {"family": "ba", "m": [2, 3]}, {"family": "ws", "k": 4, "p": [0.05, 0.3]}], "budget_factor": 1.0, "envs": 16, "batch_size": 64, "replay": 100000, "warmup": 200, "learn_every": 1, "lr": 0.0003, "gamma": 1.0, "n_step": 3, "target_every": 1000, "grad_clip": 10.0, "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5, "hidden": 64, "rounds": 3, "val_graphs": 4, "test_graphs": 4, "eval_every_minutes": 0.5, "minutes": 1.0, "device": "auto", "threads": 4, "seed": 0, "exact_seconds": 5.0, "set_workers": 4}
+[21:22:02] validation set: 4 graphs, optimum proven for 0 (2 s); greedy gap 7.50% (best of 6: 0.00%), random 511.1%
+[21:22:02] start: random weights
+[21:22:03] 0.0 min | steps 0 eps 0.30 loss  train cost/m  | VAL gap 84.96% at-reference 1/4 trunc 2 (greedy 7.5%)
+[21:22:33] 0.5 min | steps 13568 eps 0.05 loss 0.02719 train cost/m 0.915 | VAL gap 977.70% at-reference 0/4 trunc 3 (greedy 7.5%)
+[21:23:03] 1.0 min | steps 27072 eps 0.05 loss 0.04736 train cost/m 0.915 | VAL gap 965.63% at-reference 0/4 trunc 2 (greedy 7.5%)
+[21:23:03] training done (27072 steps, 1185 episodes); best val gap 84.96%
+[21:23:03] testing the best checkpoint
+[21:23:06] TEST name=m1_smoke_twoclub problem=twoclub baseline=2CCEDVS start=random weights graphs=4 proven_optimal=0 learned_seconds_per_graph=0.044 learned_gap=176.201 greedy_gap=103.799 greedy_best6_gap=88.312 random_mean_gap=165.206 random_best6_gap=110.26 baseline_gap=0.0 learned_gap_proven= greedy_gap_proven= greedy_best6_gap_proven= baseline_gap_proven= learned_at_ref=0 greedy_at_ref=0 vs_greedy=0/0/4 vs_greedy_p=0.125 vs_greedy_best6=0/0/4 vs_greedy_best6_p=0.125 vs_random_mean=2/0/2 vs_random_mean_p=1.0 vs_baseline=0/0/4 vs_baseline_p=0.125 M1_pass=False
+[21:23:06] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[21:23:06]   ba: graphs=1 proven=0 learned 128.57% greedy 28.57% greedy_best6 28.57% baseline 0.0%
+[21:23:06]   er: graphs=1 proven=0 learned 209.09% greedy 190.91% greedy_best6 181.82% baseline 0.0%
+[21:23:06]   ws: graphs=2 proven=0 learned 183.57% greedy 97.86% greedy_best6 71.43% baseline 0.0%
+[21:23:06] M1 NOT PASSED (m1_smoke_twoclub)
+SMOKE PASSED
+== [21:23] M1 splitonly from random weights, 60 min (log results/m1_splitonly.log) ==
+[22:23:33] testing the best checkpoint
+[22:23:52] TEST name=m1_splitonly problem=splitonly baseline=greedy clique cover start=random weights graphs=100 proven_optimal=100 learned_seconds_per_graph=0.0093 learned_gap=4.383 greedy_gap=32.251 greedy_best6_gap=29.263 random_mean_gap=53.484 random_best6_gap=27.388 baseline_gap=1.048 learned_gap_proven=4.383 greedy_gap_proven=32.251 greedy_best6_gap_proven=29.263 baseline_gap_proven=1.048 learned_at_ref=64 greedy_at_ref=15 vs_greedy=81/16/3 vs_greedy_p=0.0 vs_greedy_best6=76/19/5 vs_greedy_best6_p=0.0 vs_random_mean=95/5/0 vs_random_mean_p=0.0 vs_baseline=5/59/36 vs_baseline_p=0.0 M1_pass=True
+[22:23:52] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[22:23:52]   ba: graphs=19 proven=19 learned 1.79% greedy 13.78% greedy_best6 11.27% baseline 0.2%
+[22:23:52]   er: graphs=24 proven=24 learned 5.31% greedy 26.61% greedy_best6 21.30% baseline 2.1%
+[22:23:52]   planted: graphs=29 proven=29 learned 7.50% greedy 70.35% greedy_best6 69.02% baseline 1.2%
+[22:23:52]   ws: graphs=28 proven=28 learned 2.12% greedy 10.16% greedy_best6 7.12% baseline 0.5%
+[22:23:52] M1 PASSED (m1_splitonly)
+== [22:23] M1 twoclub from random weights, 60 min (log results/m1_twoclub.log) ==
+[23:24:04] testing the best checkpoint
+[23:24:16] TEST name=m1_twoclub problem=twoclub baseline=2CCEDVS start=random weights graphs=100 proven_optimal=0 learned_seconds_per_graph=0.0032 learned_gap=3.573 greedy_gap=205.708 greedy_best6_gap=146.71 random_mean_gap=438.329 random_best6_gap=249.788 baseline_gap=20.732 learned_gap_proven= greedy_gap_proven= greedy_best6_gap_proven= baseline_gap_proven= learned_at_ref=90 greedy_at_ref=7 vs_greedy=93/7/0 vs_greedy_p=0.0 vs_greedy_best6=90/10/0 vs_greedy_best6_p=0.0 vs_random_mean=100/0/0 vs_random_mean_p=0.0 vs_baseline=46/44/10 vs_baseline_p=0.0 M1_pass=True
+[23:24:16] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[23:24:16]   ba: graphs=26 proven=0 learned 2.02% greedy 139.36% greedy_best6 96.43% baseline 26.9%
+[23:24:16]   er: graphs=21 proven=0 learned 9.14% greedy 254.92% greedy_best6 177.88% baseline 17.0%
+[23:24:16]   planted: graphs=18 proven=0 learned 0.00% greedy 310.74% greedy_best6 190.74% baseline 15.7%
+[23:24:16]   ws: graphs=35 proven=0 learned 3.23% greedy 171.45% greedy_best6 142.71% baseline 20.9%
+[23:24:16] M1 PASSED (m1_twoclub)
+== [23:24] M1 splitonly from the CEVS network, 60 min (log results/m1_splitonly_fromcevs.log) ==
+[00:24:35] testing the best checkpoint
+[00:24:51] TEST name=m1_splitonly_fromcevs problem=splitonly baseline=greedy clique cover start=warm checkpoints/m1/best.pt graphs=100 proven_optimal=100 learned_seconds_per_graph=0.0101 learned_gap=2.796 greedy_gap=32.251 greedy_best6_gap=29.263 random_mean_gap=53.484 random_best6_gap=27.388 baseline_gap=1.048 learned_gap_proven=2.796 greedy_gap_proven=32.251 greedy_best6_gap_proven=29.263 baseline_gap_proven=1.048 learned_at_ref=69 greedy_at_ref=15 vs_greedy=81/19/0 vs_greedy_p=0.0 vs_greedy_best6=78/21/1 vs_greedy_best6_p=0.0 vs_random_mean=95/5/0 vs_random_mean_p=0.0 vs_baseline=4/68/28 vs_baseline_p=2e-05 M1_pass=True
+[00:24:51] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[00:24:51]   ba: graphs=19 proven=19 learned 1.82% greedy 13.78% greedy_best6 11.27% baseline 0.2%
+[00:24:51]   er: graphs=24 proven=24 learned 4.27% greedy 26.61% greedy_best6 21.30% baseline 2.1%
+[00:24:51]   planted: graphs=29 proven=29 learned 4.00% greedy 70.35% greedy_best6 69.02% baseline 1.2%
+[00:24:51]   ws: graphs=28 proven=28 learned 0.94% greedy 10.16% greedy_best6 7.12% baseline 0.5%
+[00:24:51] M1 PASSED (m1_splitonly_fromcevs)
+== [00:24] M1 twoclub from the CEVS network, 60 min (log results/m1_twoclub_fromcevs.log) ==
+[01:25:01] testing the best checkpoint
+[01:25:10] TEST name=m1_twoclub_fromcevs problem=twoclub baseline=2CCEDVS start=warm checkpoints/m1/best.pt graphs=100 proven_optimal=0 learned_seconds_per_graph=0.0029 learned_gap=2.833 greedy_gap=207.191 greedy_best6_gap=147.886 random_mean_gap=441.095 random_best6_gap=251.544 baseline_gap=21.047 learned_gap_proven= greedy_gap_proven= greedy_best6_gap_proven= baseline_gap_proven= learned_at_ref=90 greedy_at_ref=7 vs_greedy=93/7/0 vs_greedy_p=0.0 vs_greedy_best6=91/9/0 vs_greedy_best6_p=0.0 vs_random_mean=100/0/0 vs_random_mean_p=0.0 vs_baseline=55/35/10 vs_baseline_p=0.0 M1_pass=True
+[01:25:10] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[01:25:10]   ba: graphs=26 proven=0 learned 6.44% greedy 141.38% greedy_best6 97.81% baseline 27.3%
+[01:25:10]   er: graphs=21 proven=0 learned 1.72% greedy 256.97% greedy_best6 180.68% baseline 17.6%
+[01:25:10]   planted: graphs=18 proven=0 learned 2.50% greedy 312.69% greedy_best6 192.41% baseline 17.1%
+[01:25:10]   ws: graphs=35 proven=0 learned 0.99% greedy 171.95% greedy_best6 142.51% baseline 20.5%
+[01:25:10] M1 PASSED (m1_twoclub_fromcevs)
+== [01:25] comparison ==
+# One agent design, three problems (N18)
+
+Gaps: % above the proven optimum, else above the best cost known. W/T/L: learned vs the other player per test graph.
+
+| problem | start | learned | greedy | greedy best-6 | baseline | vs greedy W/T/L (p) | vs best-6 | vs baseline | proven | pass |
+|---|---|---|---|---|---|---|---|---|---|---|
+| cevs | random weights | 0.63 | 7.177 | 3.106 | 69.12 (GHCEVS) | 57/43/0 (0.0) | 27/71/2 | 98/2/0 | 100 | True |
+| splitonly | random weights | 4.383 | 32.251 | 29.263 | 1.048 (greedy clique cover) | 81/16/3 (0.0) | 76/19/5 | 5/59/36 | 100 | True |
+| splitonly | CEVS network | 2.796 | 32.251 | 29.263 | 1.048 (greedy clique cover) | 81/19/0 (0.0) | 78/21/1 | 4/68/28 | 100 | True |
+| twoclub | random weights | 3.573 | 205.708 | 146.71 | 20.732 (2CCEDVS) | 93/7/0 (0.0) | 90/10/0 | 46/44/10 | 0 | True |
+| twoclub | CEVS network | 2.833 | 207.191 | 147.886 | 21.047 (2CCEDVS) | 93/7/0 (0.0) | 91/9/0 | 55/35/10 | 0 | True |
+
+## splitonly: validation gap (%) during training
+
+| minute | random weights | from CEVS | greedy |
+|---|---|---|---|
+| 0.0 | 29.377 | 30.467 | 33.568 |
+| 5.0 | 57.726 | 5.77 | 33.568 |
+| 10.0 | 25.592 | 4.617 | 33.568 |
+| 15.0 | 25.821 | 3.749 | 33.568 |
+| 20.0 | 8.556 | 3.174 | 33.568 |
+| 25.0 | 7.771 | 3.999 | 33.568 |
+| 30.0 | 6.086 | 3.282 | 33.568 |
+| 35.0 | 4.476 | 3.246 | 33.568 |
+| 40.0 | 3.82 | 2.715 | 33.568 |
+| 45.0 | 4.254 | 3.442 | 33.568 |
+| 50.0 | 3.405 | 2.666 | 33.568 |
+| 55.0 | 3.157 | 2.027 | 33.568 |
+| 60.0 | 3.199 | 2.327 | 33.568 |
+
+From CEVS vs random weights, per test graph: 24/61/15 (p=0.1996)
+
+## twoclub: validation gap (%) during training
+
+| minute | random weights | from CEVS | greedy |
+|---|---|---|---|
+| 0.0 | 126.129 | 38.587 | 41.879 |
+| 5.0 | 37.496 | -37.135 | 41.879 |
+| 10.0 | -29.325 | -38.048 | 41.879 |
+| 15.0 | -36.772 | -39.623 | 41.879 |
+| 20.0 | -39.673 | -40.56 | 41.879 |
+| 25.0 | -39.857 | -41.86 | 41.879 |
+| 30.0 | -40.898 | -42.371 | 41.879 |
+| 35.0 | -40.744 | -43.152 | 41.879 |
+| 40.0 | -39.087 | -42.414 | 41.879 |
+| 45.0 | -40.517 | -42.383 | 41.879 |
+| 50.0 | -43.165 | -43.949 | 41.879 |
+| 55.0 | -43.957 | -44.239 | 41.879 |
+| 60.0 | -40.843 | -43.059 | 41.879 |
+
+From CEVS vs random weights, per test graph: 15/69/16 (p=1.0000)
+

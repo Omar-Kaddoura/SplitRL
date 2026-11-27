@@ -1,0 +1,2 @@
+name,problem,baseline,start,graphs,proven_optimal,learned_seconds_per_graph,learned_gap,greedy_gap,greedy_best6_gap,random_mean_gap,random_best6_gap,baseline_gap,learned_gap_proven,greedy_gap_proven,greedy_best6_gap_proven,baseline_gap_proven,learned_at_ref,greedy_at_ref,vs_greedy,vs_greedy_p,vs_greedy_best6,vs_greedy_best6_p,vs_random_mean,vs_random_mean_p,vs_baseline,vs_baseline_p,M1_pass
+m1_twoclub_fromcevs,twoclub,2CCEDVS,warm checkpoints/m1/best.pt,100,0,0.0029,2.833,207.191,147.886,441.095,251.544,21.047,,,,,90,7,93/7/0,0.0,91/9/0,0.0,100/0/0,0.0,55/35/10,0.0,True

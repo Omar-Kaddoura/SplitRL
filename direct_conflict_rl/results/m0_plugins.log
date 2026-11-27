@@ -1,0 +1,6 @@
+[21:20:45] splitonly: {'checked': 141, 'optimal': 141, 'above': 0, 'below': 0, 'limit': 9, 'with_split': 120} (649 s)
+[21:20:47] splitonly: 360 episodes on 10-15 vertices, invalid 0
+[21:20:47] M0 splitonly PASSED
+[21:20:48] twoclub: {'checked': 150, 'optimal': 150, 'above': 0, 'below': 0, 'limit': 0, 'with_split': 3} (0 s)
+[21:20:49] twoclub: 360 episodes on 10-15 vertices, invalid 0
+[21:20:49] M0 twoclub PASSED

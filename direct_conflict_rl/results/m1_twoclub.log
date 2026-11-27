@@ -1,0 +1,25 @@
+[22:23:54] m1_twoclub: device=cuda config={"_comment": "Checkpoint M1 for the twoclub plug-in (experiments/train.py, decision N18): identical to configs/m1.json (CEVS) except 'problem', 'name' and 'budget_factor'. 2-club cluster editing with vertex splitting (deletions + exclusive splits). No exact method: reference = best cost known (2CCEDVS included).", "name": "m1_twoclub", "problem": "twoclub", "milestone": "M1", "n_min": 10, "n_max": 15, "families": [{"family": "er", "p": [0.2, 0.6]}, {"family": "planted", "smin": 3, "smax": 6, "overlap": 0.2, "om": 2, "p_del": [0.0, 0.15], "p_add": [0.0, 0.1]}, {"family": "ba", "m": [2, 3]}, {"family": "ws", "k": 4, "p": [0.05, 0.3]}], "budget_factor": 1.0, "envs": 16, "batch_size": 64, "replay": 100000, "warmup": 2000, "learn_every": 1, "lr": 0.0003, "gamma": 1.0, "n_step": 3, "target_every": 1000, "grad_clip": 10.0, "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5, "hidden": 64, "rounds": 3, "val_graphs": 60, "test_graphs": 100, "eval_every_minutes": 5, "minutes": 60, "device": "auto", "threads": 4, "seed": 0, "exact_seconds": 60, "set_workers": 4}
+[22:24:01] validation set: 60 graphs, optimum proven for 0 (6 s); greedy gap 41.88% (best of 6: 4.50%), random 277.7%
+[22:24:01] start: random weights
+[22:24:01] 0.0 min | steps 0 eps 0.30 loss  train cost/m  | VAL gap 126.13% at-reference 8/60 trunc 11 (greedy 41.879%)
+[22:29:02] 5.0 min | steps 141664 eps 0.26 loss 0.03282 train cost/m 0.577 | VAL gap 37.50% at-reference 45/60 trunc 0 (greedy 41.879%)
+[22:34:02] 10.0 min | steps 282448 eps 0.22 loss 0.01575 train cost/m 0.367 | VAL gap -29.32% at-reference 54/60 trunc 0 (greedy 41.879%)
+[22:39:02] 15.0 min | steps 426688 eps 0.17 loss 0.00185 train cost/m 0.298 | VAL gap -36.77% at-reference 58/60 trunc 0 (greedy 41.879%)
+[22:44:02] 20.0 min | steps 575360 eps 0.13 loss 0.00121 train cost/m 0.262 | VAL gap -39.67% at-reference 58/60 trunc 0 (greedy 41.879%)
+[22:49:03] 25.0 min | steps 714368 eps 0.09 loss 0.00101 train cost/m 0.243 | VAL gap -39.86% at-reference 59/60 trunc 0 (greedy 41.879%)
+[22:54:03] 30.0 min | steps 865648 eps 0.05 loss 0.00076 train cost/m 0.225 | VAL gap -40.90% at-reference 60/60 trunc 0 (greedy 41.879%)
+[22:59:03] 35.0 min | steps 996624 eps 0.05 loss 0.00062 train cost/m 0.213 | VAL gap -40.74% at-reference 59/60 trunc 0 (greedy 41.879%)
+[23:04:03] 40.0 min | steps 1122800 eps 0.05 loss 0.00055 train cost/m 0.213 | VAL gap -39.09% at-reference 59/60 trunc 0 (greedy 41.879%)
+[23:09:03] 45.0 min | steps 1251024 eps 0.05 loss 0.00054 train cost/m 0.209 | VAL gap -40.52% at-reference 59/60 trunc 0 (greedy 41.879%)
+[23:14:04] 50.0 min | steps 1377504 eps 0.05 loss 0.00053 train cost/m 0.209 | VAL gap -43.16% at-reference 59/60 trunc 0 (greedy 41.879%)
+[23:19:04] 55.0 min | steps 1503472 eps 0.05 loss 0.00051 train cost/m 0.208 | VAL gap -43.96% at-reference 60/60 trunc 0 (greedy 41.879%)
+[23:24:04] 60.0 min | steps 1633392 eps 0.05 loss 0.00049 train cost/m 0.207 | VAL gap -40.84% at-reference 59/60 trunc 0 (greedy 41.879%)
+[23:24:04] training done (1633392 steps, 256710 episodes); best val gap -43.96%
+[23:24:04] testing the best checkpoint
+[23:24:16] TEST name=m1_twoclub problem=twoclub baseline=2CCEDVS start=random weights graphs=100 proven_optimal=0 learned_seconds_per_graph=0.0032 learned_gap=3.573 greedy_gap=205.708 greedy_best6_gap=146.71 random_mean_gap=438.329 random_best6_gap=249.788 baseline_gap=20.732 learned_gap_proven= greedy_gap_proven= greedy_best6_gap_proven= baseline_gap_proven= learned_at_ref=90 greedy_at_ref=7 vs_greedy=93/7/0 vs_greedy_p=0.0 vs_greedy_best6=90/10/0 vs_greedy_best6_p=0.0 vs_random_mean=100/0/0 vs_random_mean_p=0.0 vs_baseline=46/44/10 vs_baseline_p=0.0 M1_pass=True
+[23:24:16] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[23:24:16]   ba: graphs=26 proven=0 learned 2.02% greedy 139.36% greedy_best6 96.43% baseline 26.9%
+[23:24:16]   er: graphs=21 proven=0 learned 9.14% greedy 254.92% greedy_best6 177.88% baseline 17.0%
+[23:24:16]   planted: graphs=18 proven=0 learned 0.00% greedy 310.74% greedy_best6 190.74% baseline 15.7%
+[23:24:16]   ws: graphs=35 proven=0 learned 3.23% greedy 171.45% greedy_best6 142.71% baseline 20.9%
+[23:24:16] M1 PASSED (m1_twoclub)

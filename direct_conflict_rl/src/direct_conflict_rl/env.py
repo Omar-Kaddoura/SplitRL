@@ -27,7 +27,7 @@ from __future__ import annotations
 import numpy as np
 
 from direct_conflict_rl.game import (ADD, DEL, KINDS, N_CAND_FEATURES, N_GLOBAL, N_NODE_FEATURES,  # noqa: F401
-                                     SPLIT, Candidates, SplitGame, p3_counts, p3_vertex_counts)
+                                     SPLIT, Candidates, SplitGame, imm, p3_counts, p3_vertex_counts)
 
 
 def clique_sides(A, v, u):
@@ -66,7 +66,7 @@ class ConflictEnv(SplitGame):
         # add(u, w): common neighbour, different originals [N6, N7]
         onehot = np.zeros((n, n0), dtype=np.int32)
         onehot[np.arange(n), o] = 1
-        has = ((A @ onehot) > 0)[:, o]          # has[i, j]: i has a neighbour that is a copy of origin(j)
+        has = (imm(A, onehot) > 0)[:, o]          # has[i, j]: i has a neighbour that is a copy of origin(j)
         add_mask = (nonadj & upper & (CN > 0) & (o[:, None] != o[None, :])
                     & (lock != -1) & ~has & ~has.T)
         # split(v, u): N(v) - N[u] is not empty, so some w there conflicts with u

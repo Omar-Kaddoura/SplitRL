@@ -1,0 +1,75 @@
+{
+  "_comment": "M3 zero-shot test for cevs at 100-200 vertices: the fine-tuned m3_cevs network as it is (--test-only checkpoints/m3_cevs/best.pt), 40 graphs, 1 reference game per player (greedy best-2 = greedy here), ER sparser still.",
+  "name": "m3_cevs_large",
+  "milestone": "M3",
+  "n_min": 100,
+  "n_max": 200,
+  "families": [
+    {
+      "family": "er",
+      "p": [
+        0.03,
+        0.08
+      ]
+    },
+    {
+      "family": "planted",
+      "smin": 3,
+      "smax": 6,
+      "overlap": 0.2,
+      "om": 2,
+      "p_del": [
+        0.0,
+        0.15
+      ],
+      "p_add": [
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "family": "ba",
+      "m": [
+        2,
+        3
+      ]
+    },
+    {
+      "family": "ws",
+      "k": 4,
+      "p": [
+        0.05,
+        0.3
+      ]
+    }
+  ],
+  "budget_factor": 1.0,
+  "envs": 16,
+  "batch_size": 64,
+  "replay": 20000,
+  "warmup": 2000,
+  "learn_every": 1,
+  "lr": 0.0003,
+  "gamma": 1.0,
+  "n_step": 3,
+  "target_every": 1000,
+  "grad_clip": 10.0,
+  "eps_start": 0.3,
+  "eps_end": 0.05,
+  "eps_frac": 0.5,
+  "hidden": 64,
+  "rounds": 3,
+  "val_graphs": 40,
+  "test_graphs": 40,
+  "eval_every_minutes": 10,
+  "minutes": 75,
+  "exact_seconds": 30,
+  "exact_max_candidates": 200000,
+  "set_workers": 3,
+  "device": "auto",
+  "threads": 4,
+  "seed": 0,
+  "problem": "cevs",
+  "reference_runs": 1,
+  "val_ref_baseline": true
+}

@@ -274,3 +274,53 @@ same families, network, 60 min; only problem and budget factor differ), from
 random weights and from the CEVS M1 network (transfer between problems).
 Pass per problem = the M1 rule (N16). Reported also vs the baseline heuristic.
 Results: `results/n18_compare.md`.
+
+*N18 result (2026-11-28, PC, commit 38274d5, `results/n18_compare.md`):* M0
+passed for both plug-ins (split-only: best play = optimum on all 141 graphs the
+ILP solved, 9 hit the limit; 2-club: 150/150; 360 episodes each on 10-15
+vertices, none invalid). M1 passed for both, from both starts (100 test graphs,
+10-15 vertices; gap to the best cost known):
+
+| problem | start | learned | in-game greedy | baseline | learned vs baseline W/T/L |
+|---|---|---|---|---|---|
+| CEVS (N16) | random | 0.63% | 7.2% | GHCEVS 69% | 98/2/0 |
+| split-only | random | 4.38% | 32.3% | greedy clique cover 1.05% | 5/59/36 |
+| split-only | CEVS net | 2.80% | 32.3% | 1.05% | 4/68/28 |
+| 2-club | random | 3.57% | 206% | 2CCEDVS 20.7% | 46/44/10 |
+| 2-club | CEVS net | 2.83% | 207% | 21.0% | 55/35/10 |
+
+Every run beats the in-game greedy (p < 0.001). 2-club beats its published
+heuristic; split-only does not (the greedy clique cover is near-optimal at
+this size). 2-club has no exact method: no proven optima. Starting from the
+CEVS network learns much faster (split-only validation 5.8% after 5 min vs 58%
+from random weights) and ends slightly better, but the per-graph difference at
+60 min is not significant (split-only 24/61/15, p = 0.20; 2-club 15/69/16).
+
+## N19: M3, the three problems on bigger graphs (2026-11-29, user decision)
+The claim to test: where exact methods stop working, the framework beats the
+problems' heuristics. User has about a week, so one fine-tune step instead of a
+size ladder, and the three problems in parallel on the PC:
+- start from the best network so far (CEVS: `m2_warm`; split-only and 2-club:
+  the N18 from-CEVS runs); fine-tune 75 min at 50-100 vertices; test there
+  (60 graphs); then that network as it is at 100-200 vertices (40 graphs).
+- pass = the M2 rule; reported also vs the baseline, on the graphs without a
+  proven optimum separately, and seconds per graph (learned vs baseline).
+- changed for size (configs `m3_*.json`): ER p 0.05-0.15 (50-100) and 0.03-0.08
+  (100-200) so the average degree stays about 4-15 (p 0.2-0.6 would give
+  thousands of edges); replay 20,000 (memory: about 50 KB per state at 100
+  vertices, three runs on 16 GB); 2 reference games per player (1 at 100-200);
+  ILP 30 s, at most 200,000 cliques; the validation reference includes the
+  baseline (2-club has no exact method).
+*Speed fixes found while building (Mac, seconds-long checks, results identical
+— all 31 tests pass, incl. CEVS identical to the frozen copy):* (a) integer
+matrix products went through numpy's non-BLAS path; now float32 BLAS and
+rounded back (exact below 2^24): split-only greedy game on 60 vertices 16 s ->
+0.5 s, CEVS on 100 vertices 3.9 s -> 0.4 s. (b) split-only change in conflicts
+by a closed form (only paths through the split vertex change; tested against
+the recount on 20,292 candidates, 6,227 with the shared rule). (c) 2-club's
+distance-3 recount on the GPU for big batches (same counts; tested on the CPU
+path): one greedy game on 152 vertices took 18 s on the Mac CPU.
+*Note:* on sparse graphs the CEVS ILP still proves optima at 150 vertices
+(dry run: a 152-vertex graph in 3 s). Size alone does not make a graph
+unsolvable; the claim must be stated on the graphs the ILP did not solve.
+Run: `scripts/m3.sh`; results `results/m3_compare.md`.

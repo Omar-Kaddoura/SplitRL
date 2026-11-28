@@ -23,6 +23,8 @@ The validation and test sets (graphs + ILP results) are cached under
 checkpoints/sets/, so every run with the same graph config uses the same graphs
 and the ILP runs once.
 
+M3 (N19): the M2 rule, at 50-100 vertices (fine-tuned) and 100-200 (zero-shot).
+
 Pass rules: M1 (N16) learned gap < half of random's, <= greedy's, wins >= losses
 vs greedy. M2 (N17) learned gap <= greedy's, wins > losses vs greedy, sign test
 p < 0.05.
@@ -134,20 +136,26 @@ def eval_learned(agent, graphs, cfg):
 
 
 def references(graphs, cfg):
-    """Greedy (1 run, best of 6 seeded runs) and random (best of 6) per graph."""
+    """Greedy (1 run, best of R seeded runs) and random (best of R) per graph, and
+    the problem's baseline. R = cfg "reference_runs" (6; M3 uses fewer because
+    games on 50-200 vertices are long). The keys keep the name *_best6."""
+    R = cfg.get("reference_runs", 6)
     for g in graphs:
         G = g["G"]
+        t0 = time.perf_counter()
+        g["baseline"] = baseline(cfg.get("problem", "cevs"), G)
+        g["baseline_seconds"] = time.perf_counter() - t0
         env = game(cfg, G)
         run_episode(env, GreedyPolicy())
         g["greedy"] = env.k
         ks = [env.k]
-        for s in range(5):
+        for s in range(R - 1):
             e = game(cfg, G)
             run_episode(e, GreedyPolicy(seed=s))
             ks.append(e.k)
         g["greedy_best6"] = min(ks)
         rk = []
-        for s in range(6):
+        for s in range(R):
             e = game(cfg, G)
             run_episode(e, RandomPolicy(seed=s))
             rk.append(e.k)
@@ -266,7 +274,6 @@ def test(cfg, agent, origin):
     sec = (time.perf_counter() - t1) / len(test)
     for g, r in zip(test, res):
         g["learned"], g["learned_splits"], g["learned_truncated"] = r["k"], r["n_split"], int(r["truncated"])
-        g["baseline"] = baseline(cfg.get("problem", "cevs"), g["G"])
         set_reference(g, ("learned", "greedy", "greedy_best6", "random_best6", "baseline"))
     out = ROOT / "results" / f"{name}_test.csv"
     out.unlink(missing_ok=True)
@@ -287,7 +294,10 @@ def test(cfg, agent, origin):
     summ = {"name": name, "problem": cfg.get("problem", "cevs"),
             "baseline": BASELINE_NAME[cfg.get("problem", "cevs")], "start": origin,
             "graphs": len(test), "proven_optimal": len(proven),
-            "learned_seconds_per_graph": round(sec, 4)}
+            "learned_seconds_per_graph": round(sec, 4),
+            "baseline_seconds_per_graph": round(st.mean(g["baseline_seconds"] for g in test), 4),
+            "n_mean": round(st.mean(g["G"].number_of_nodes() for g in test), 1),
+            "m_mean": round(st.mean(g["G"].number_of_edges() for g in test), 1)}
     for key in ("learned", "greedy", "greedy_best6", "random_mean", "random_best6", "baseline"):
         summ[f"{key}_gap"] = round(st.mean(gap(g[key], g["opt"]) for g in test), 3)
     for key in ("learned", "greedy", "greedy_best6", "baseline"):
@@ -302,7 +312,7 @@ def test(cfg, agent, origin):
     if milestone == "M1":
         passed = (summ["learned_gap"] < summ["random_mean_gap"] / 2
                   and summ["learned_gap"] <= summ["greedy_gap"] and w >= l)
-    else:
+    else:                                                   # M2 and M3
         passed = summ["learned_gap"] <= summ["greedy_gap"] and w > l and p < 0.05
     summ[f"{milestone}_pass"] = passed
     (ROOT / "results" / f"{name}_summary.csv").unlink(missing_ok=True)
@@ -364,7 +374,7 @@ def main():
     val = fixed_set(cfg, 10_000 + cfg["seed"], cfg["val_graphs"])
     references(val, cfg)
     for g in val:
-        set_reference(g, ("greedy_best6", "random_best6"))
+        set_reference(g, ("greedy_best6", "random_best6") + (("baseline",) if cfg.get("val_ref_baseline") else ()))
     log(f"validation set: {len(val)} graphs, optimum proven for {sum(g['proven'] for g in val)} "
         f"({time.perf_counter() - t0:.0f} s); greedy gap {st.mean(gap(g['greedy'], g['opt']) for g in val):.2f}% "
         f"(best of 6: {st.mean(gap(g['greedy_best6'], g['opt']) for g in val):.2f}%), "

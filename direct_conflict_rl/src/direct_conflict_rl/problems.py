@@ -26,7 +26,7 @@ import networkx as nx
 import numpy as np
 
 from direct_conflict_rl.env import ConflictEnv, clique_sides
-from direct_conflict_rl.game import DEL, SPLIT, SplitGame
+from direct_conflict_rl.game import DEL, SPLIT, SplitGame, imm
 
 
 # ================================================================ split-only
@@ -36,7 +36,7 @@ def inclusive_sides(A, v, u):
     (x stays with both copies)."""
     S1, rest = clique_sides(A, v, u)
     n = A.shape[0]
-    touch = (rest.astype(np.int32) @ A) > 0
+    touch = imm(rest, A) > 0
     S2 = rest | (S1 & touch & (np.arange(n)[None, :] != u[:, None]))
     return S1, S2
 
@@ -62,7 +62,32 @@ class SplitOnlyGame(ConflictEnv):
         return inclusive_sides(self._an[0], v, u)
 
     def candidate_dconf(self, kind, a, b, S1, S2, n1, n2, e):
-        return self.dconf_recount(kind, a, b, S1, S2)
+        """Closed form (checked against the recount in the tests; the recount was
+        too slow beyond ~40 vertices). Only induced paths through v change when v
+        becomes copies v1 (keeps S1) and v2 (keeps S2):
+          change = P(v1) + P(v2) - |S1 & S2| - P(v)
+        P(x) = paths with x at the centre or at an end; the |S1 & S2| paths
+        v1-y-v2 are counted in both P(v1) and P(v2).
+          centre of v1 = non-adjacent pairs inside S1
+          end of v1    = sum over y in S1 of |N(y) - v - S1|, plus 1 per y in S1 & S2 (y-v2)"""
+        A, deg, CN, X, nonadj = self._an
+        out = np.zeros(len(kind), dtype=np.int64)
+        sp = np.flatnonzero(kind == SPLIT)
+        if len(sp) == 0:
+            return out
+        centre, endpoint = self.vertex_conflicts()
+        v = a[sp]
+        inter = (S1 & S2).sum(1)
+
+        def P(S, size):
+            AS = imm(S, A)                              # AS[k, y] = |N(y) & S_k|
+            inside = (AS * S).sum(1) // 2               # edges inside S
+            c = size * (size - 1) // 2 - inside
+            end = ((deg[None, :] - 1 - AS) * S).sum(1)
+            return c + end + inter
+
+        out[sp] = P(S1, n1) + P(S2, n2) - inter - (centre[v] + endpoint[v])
+        return out
 
     def _new_copy(self, x) -> int:
         if self.n == self.A.shape[0]:
@@ -114,6 +139,44 @@ class SplitOnlyGame(ConflictEnv):
 
 
 # ==================================================================== 2-club
+_FAR_DEVICE = "unset"
+GPU_MIN_WORK = 2e7          # K * N^3 above which the GPU pays for the copy
+
+
+def far_device():
+    """Device for the batched distance-3 count: env DCRL_FAR_DEVICE (cpu / cuda /
+    none; tests use cpu to check the torch path), else cuda if available, else none."""
+    global _FAR_DEVICE
+    if _FAR_DEVICE == "unset":
+        import os
+        d = os.environ.get("DCRL_FAR_DEVICE")
+        if d is None:
+            try:
+                import torch
+                d = "cuda" if torch.cuda.is_available() else "none"
+            except ImportError:
+                d = "none"
+        _FAR_DEVICE = None if d == "none" else d
+    return _FAR_DEVICE
+
+
+def far_pair_counts(As):
+    """[K] number of pairs at distance exactly 3 per graph. On the GPU for big
+    batches (M3: 100-200 vertices). Exact on both paths: only zero / non-zero
+    of walk counts (< 2**24) is used."""
+    K, N = As.shape[0], As.shape[1]
+    dev = far_device()
+    if dev is None or K * N ** 3 < GPU_MIN_WORK:
+        return far_pairs(As).sum((1, 2)) // 2
+    import torch
+    A = torch.from_numpy(np.ascontiguousarray(As > 0)).to(dev).float()
+    A2 = torch.bmm(A, A)
+    A3 = torch.bmm(A2, A)
+    eye = torch.eye(N, dtype=torch.bool, device=dev)[None]
+    far = (A3 > 0) & ~((A > 0) | (A2 > 0) | eye)
+    return (far.sum((1, 2)) // 2).cpu().numpy()
+
+
 def far_pairs(As):
     """[K, N, N] bool: pairs at distance exactly 3."""
     with np.errstate(all="ignore"):           # numpy 2 + Apple Accelerate: false matmul warnings
@@ -142,14 +205,14 @@ class TwoClubGame(SplitGame):
         self._far = (F3, D1, D2)
 
     def count_conflicts(self, As):
-        return far_pairs(As).sum((1, 2)) // 2
+        return far_pair_counts(As)
 
     def conflicts_now(self):
         return int(self._far[0].sum()) // 2
 
     def vertex_conflicts(self):
         F3, D1, D2 = self._far
-        centre = ((D1.astype(np.int32) @ F3.astype(np.int32)) * D2).sum(1)   # inner vertex next to one end
+        centre = (imm(D1, F3) * D2).sum(1)   # inner vertex next to one end
         return centre, F3.sum(1)
 
     def _close(self):
@@ -165,16 +228,15 @@ class TwoClubGame(SplitGame):
         path of a conflict pair; split a vertex that is inside such a path."""
         A, deg, CN, X, nonadj = self._an
         n = self.n
-        F3, D1, D2 = (m.astype(np.int32) for m in self._far)
-        I = np.eye(n, dtype=np.int32)
+        F3, D1, D2 = self._far
         # on[p, q] > 0: some conflict pair (x, y) has d(x, p) + 1 + d(q, y) = 3
-        on = I @ F3 @ D2 + D1 @ F3 @ D1 + D2 @ F3 @ I
+        on = imm(F3, D2) + imm(imm(D1, F3), D1) + imm(D2, F3)
         on = (on + on.T) > 0
         edge = A == 1
         upper = np.triu(np.ones((n, n), dtype=bool), 1)
         del_mask = edge & upper & on
         inner = self.vertex_conflicts()[0] > 0
-        far_side = A @ (~self._close()).astype(np.int32).T       # [v, u] = |N(v) not on u's side|
+        far_side = imm(A, (~self._close()).T)       # [v, u] = |N(v) not on u's side|
         split_mask = edge & inner[:, None] & (far_side > 0)
         return np.zeros_like(edge), del_mask, split_mask
 
@@ -187,7 +249,7 @@ class TwoClubGame(SplitGame):
         """Budget rule: delete every edge of every component that is not a 2-club."""
         def two_club(sub):
             s = sub.astype(np.int32)
-            return bool(((s + s @ s + np.eye(len(s), dtype=np.int32)) > 0).all())
+            return bool(((s + imm(s, s) + np.eye(len(s), dtype=np.int32)) > 0).all())
         return self.dissolve(two_club)
 
 

@@ -57,6 +57,40 @@ def test_cevs_closed_form_equals_recount():
             env.step(int(rng.integers(len(c))))
 
 
+def test_splitonly_closed_form_equals_recount():
+    for G in graphs(15, seed=4):
+        env = make_game("splitonly", G)
+        rng = np.random.default_rng(0)
+        while not env.done:
+            c = env.candidates()
+            sp = c.kind == SPLIT
+            S1 = np.zeros((int(sp.sum()), env.n), dtype=bool)
+            S2 = S1.copy()
+            for var in np.unique(c.var[sp]):
+                m = c.var[sp] == var
+                S1[m], S2[m] = env.split_sides_batch(c.a[sp][m], c.b[sp][m], int(var))
+            assert np.array_equal(c.dconf, env.dconf_recount(c.kind, c.a, c.b, S1, S2))
+            env.step(int(rng.integers(len(c))))
+
+
+def test_far_pair_counts_torch_path():
+    """The torch (GPU) path of the 2-club count = the numpy path (run here on the CPU)."""
+    import direct_conflict_rl.problems as P
+    rng = np.random.default_rng(5)
+    As = (rng.random((40, 30, 30)) < 0.12).astype(np.float32)
+    As = np.triu(As, 1)
+    As = As + As.transpose(0, 2, 1)
+    ref = far_pairs(As).sum((1, 2)) // 2
+    old = (P._FAR_DEVICE, P.GPU_MIN_WORK)
+    try:
+        P._FAR_DEVICE, P.GPU_MIN_WORK = "cpu", 0
+        got = P.far_pair_counts(As)
+    finally:
+        P._FAR_DEVICE, P.GPU_MIN_WORK = old
+    assert np.array_equal(np.asarray(got, dtype=np.int64), np.asarray(ref, dtype=np.int64))
+    assert ref.sum() > 0
+
+
 def test_dconf_matches_the_step():
     """For every problem: the change in conflicts of each candidate = the change after taking it."""
     for name in ALL:

@@ -1,0 +1,76 @@
+{
+  "_comment": "Checkpoint M3 (decision N19) for splitonly: fine-tune at 50-100 vertices, starting from checkpoints/m1_splitonly_fromcevs/best.pt (best network so far). Same network and DQN settings as M1/M2. Changed for size: sparser ER (average degree stays ~5-15 instead of growing with n), replay 20000 (memory: three runs in parallel on 16 GB), 2 reference games per player instead of 6, 40 validation / 60 test graphs, ILP 30 s. The 2-club val reference includes 2CCEDVS (no exact method).",
+  "name": "m3_splitonly",
+  "milestone": "M3",
+  "n_min": 50,
+  "n_max": 100,
+  "families": [
+    {
+      "family": "er",
+      "p": [
+        0.05,
+        0.15
+      ]
+    },
+    {
+      "family": "planted",
+      "smin": 3,
+      "smax": 6,
+      "overlap": 0.2,
+      "om": 2,
+      "p_del": [
+        0.0,
+        0.15
+      ],
+      "p_add": [
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "family": "ba",
+      "m": [
+        2,
+        3
+      ]
+    },
+    {
+      "family": "ws",
+      "k": 4,
+      "p": [
+        0.05,
+        0.3
+      ]
+    }
+  ],
+  "budget_factor": 2.0,
+  "envs": 16,
+  "batch_size": 64,
+  "replay": 20000,
+  "warmup": 2000,
+  "learn_every": 1,
+  "lr": 0.0003,
+  "gamma": 1.0,
+  "n_step": 3,
+  "target_every": 1000,
+  "grad_clip": 10.0,
+  "eps_start": 0.3,
+  "eps_end": 0.05,
+  "eps_frac": 0.5,
+  "hidden": 64,
+  "rounds": 3,
+  "val_graphs": 40,
+  "test_graphs": 60,
+  "eval_every_minutes": 10,
+  "minutes": 75,
+  "exact_seconds": 30,
+  "exact_max_candidates": 200000,
+  "set_workers": 3,
+  "device": "auto",
+  "threads": 4,
+  "seed": 0,
+  "problem": "splitonly",
+  "reference_runs": 2,
+  "val_ref_baseline": true,
+  "init_from": "checkpoints/m1_splitonly_fromcevs/best.pt"
+}

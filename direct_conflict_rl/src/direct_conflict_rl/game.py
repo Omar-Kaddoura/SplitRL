@@ -140,7 +140,7 @@ class SplitGame:
         n = self.n
         A = self.A[:n, :n].astype(np.int32)
         deg = A.sum(1)
-        CN = A @ A                              # common neighbours
+        CN = imm(A, A)                          # common neighbours
         X = deg[:, None] - CN - A               # X[i, j] = |N(i) - N[j]|
         nonadj = A == 0
         np.fill_diagonal(nonadj, False)
@@ -231,7 +231,7 @@ class SplitGame:
         var_all = np.concatenate([np.zeros(len(au) + len(du), dtype=np.int64), svar])
         n1, n2 = S1.sum(1), S2.sum(1)
         only1, only2 = S1 & ~S2, S2 & ~S1
-        e = ((only1.astype(np.int32) @ A) * only2).sum(1)      # edges between the two sides
+        e = (imm(only1, A) * only2).sum(1)                     # edges between the two sides
         dconf = np.asarray(self.candidate_dconf(kind, a, b, S1, S2, n1, n2, e), dtype=np.int64)
 
         lock = self.lock[o[:, None], o[None, :]]
@@ -420,6 +420,18 @@ class SplitGame:
         xs, ys = np.nonzero(np.triu(A, 1))
         edges = tuple(sorted(tuple(sorted((rank[int(x)], rank[int(y)]))) for x, y in zip(xs, ys)))
         return edges, self.lock.tobytes()
+
+
+def imm(X: np.ndarray, Y: np.ndarray) -> np.ndarray:
+    """Exact integer matrix product of 0/1 (or small count) matrices, as int32.
+    numpy multiplies integer matrices without BLAS (about 50x slower), so this
+    goes through float32, exact while every entry stays below 2**24 (counts of
+    walks of length <= 3 on fewer than 4096 vertices), else through float64."""
+    big = max(X.shape[-1], X.shape[-2] if X.ndim > 1 else 1) >= 4096
+    dt = np.float64 if big else np.float32
+    with np.errstate(all="ignore"):           # numpy 2 + Apple Accelerate: false matmul warnings
+        P = X.astype(dt) @ Y.astype(dt)
+    return np.rint(P).astype(np.int32)
 
 
 def p3_counts(As: np.ndarray) -> np.ndarray:

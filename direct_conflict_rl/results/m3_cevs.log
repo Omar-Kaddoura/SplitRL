@@ -1,0 +1,21 @@
+[02:23:19] m3_cevs: device=cuda config={"_comment": "Checkpoint M3 (decision N19) for cevs: fine-tune at 50-100 vertices, starting from checkpoints/m2_warm/best.pt (best network so far). Same network and DQN settings as M1/M2. Changed for size: sparser ER (average degree stays ~5-15 instead of growing with n), replay 20000 (memory: three runs in parallel on 16 GB), 2 reference games per player instead of 6, 40 validation / 60 test graphs, ILP 30 s. The 2-club val reference includes 2CCEDVS (no exact method).", "name": "m3_cevs", "milestone": "M3", "n_min": 50, "n_max": 100, "families": [{"family": "er", "p": [0.05, 0.15]}, {"family": "planted", "smin": 3, "smax": 6, "overlap": 0.2, "om": 2, "p_del": [0.0, 0.15], "p_add": [0.0, 0.1]}, {"family": "ba", "m": [2, 3]}, {"family": "ws", "k": 4, "p": [0.05, 0.3]}], "budget_factor": 1.0, "envs": 16, "batch_size": 64, "replay": 20000, "warmup": 2000, "learn_every": 1, "lr": 0.0003, "gamma": 1.0, "n_step": 3, "target_every": 1000, "grad_clip": 10.0, "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5, "hidden": 64, "rounds": 3, "val_graphs": 40, "test_graphs": 60, "eval_every_minutes": 10, "minutes": 75, "exact_seconds": 30, "exact_max_candidates": 200000, "set_workers": 3, "device": "auto", "threads": 4, "seed": 0, "problem": "cevs", "reference_runs": 2, "val_ref_baseline": true, "init_from": "checkpoints/m2_warm/best.pt"}
+[02:50:50] validation set: 40 graphs, optimum proven for 36 (1651 s); greedy gap 5.29% (best of 6: 5.04%), random 246.1%
+[02:50:50] start: network weights from checkpoints/m2_warm/best.pt (fresh optimizer and replay)
+[02:53:15] 0.0 min | steps 0 eps 0.30 loss  train cost/m  | VAL gap 4.55% at-reference 8/40 trunc 0 (greedy 5.292%)
+[03:07:25] 10.0 min | steps 12992 eps 0.23 loss 4e-05 train cost/m 0.878 | VAL gap 6.59% at-reference 13/40 trunc 2 (greedy 5.292%)
+[03:25:08] 20.0 min | steps 19600 eps 0.17 loss 3e-05 train cost/m 0.893 | VAL gap 22.85% at-reference 4/40 trunc 6 (greedy 5.292%)
+[03:41:29] 30.01 min | steps 30448 eps 0.10 loss 2e-05 train cost/m 0.765 | VAL gap 9.13% at-reference 8/40 trunc 0 (greedy 5.292%)
+[03:57:14] 40.01 min | steps 41664 eps 0.05 loss 1e-05 train cost/m 0.705 | VAL gap 6.49% at-reference 9/40 trunc 0 (greedy 5.292%)
+[04:12:51] 50.01 min | steps 52976 eps 0.05 loss 1e-05 train cost/m 0.662 | VAL gap 5.41% at-reference 10/40 trunc 0 (greedy 5.292%)
+[04:28:02] 60.01 min | steps 63600 eps 0.05 loss 1e-05 train cost/m 0.721 | VAL gap 3.91% at-reference 13/40 trunc 0 (greedy 5.292%)
+[04:44:17] 70.01 min | steps 76416 eps 0.05 loss 1e-05 train cost/m 0.705 | VAL gap 9.46% at-reference 5/40 trunc 0 (greedy 5.292%)
+[04:55:01] 75.01 min | steps 82288 eps 0.05 loss 1e-05 train cost/m 0.691 | VAL gap 6.60% at-reference 9/40 trunc 0 (greedy 5.292%)
+[04:55:01] training done (82288 steps, 444 episodes); best val gap 3.91%
+[04:55:01] testing the best checkpoint
+[05:32:43] TEST name=m3_cevs problem=cevs baseline=GHCEVS start=warm checkpoints/m2_warm/best.pt graphs=60 proven_optimal=54 learned_seconds_per_graph=5.7026 baseline_seconds_per_graph=0.0174 n_mean=75.3 m_mean=229.1 learned_gap=3.395 greedy_gap=4.903 greedy_best6_gap=4.462 random_mean_gap=227.801 random_best6_gap=223.277 baseline_gap=37.138 learned_gap_proven=3.773 greedy_gap_proven=5.051 greedy_best6_gap_proven=4.566 baseline_gap_proven=36.946 learned_at_ref=25 greedy_at_ref=4 vs_greedy=40/7/13 vs_greedy_p=0.00027 vs_greedy_best6=36/9/15 vs_greedy_best6_p=0.0046 vs_random_mean=60/0/0 vs_random_mean_p=0.0 vs_baseline=60/0/0 vs_baseline_p=0.0 M3_pass=True
+[05:32:43] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[05:32:43]   ba: graphs=12 proven=12 learned 6.47% greedy 4.71% greedy_best6 4.71% baseline 19.6%
+[05:32:43]   er: graphs=17 proven=15 learned 4.18% greedy 4.03% greedy_best6 3.84% baseline 21.1%
+[05:32:43]   planted: graphs=14 proven=10 learned 3.82% greedy 8.21% greedy_best6 7.73% baseline 55.2%
+[05:32:43]   ws: graphs=17 proven=17 learned 0.09% greedy 3.19% greedy_best6 2.22% baseline 50.7%
+[05:32:43] M3 PASSED (m3_cevs)

@@ -1,0 +1,21 @@
+[02:23:19] m3_splitonly: device=cuda config={"_comment": "Checkpoint M3 (decision N19) for splitonly: fine-tune at 50-100 vertices, starting from checkpoints/m1_splitonly_fromcevs/best.pt (best network so far). Same network and DQN settings as M1/M2. Changed for size: sparser ER (average degree stays ~5-15 instead of growing with n), replay 20000 (memory: three runs in parallel on 16 GB), 2 reference games per player instead of 6, 40 validation / 60 test graphs, ILP 30 s. The 2-club val reference includes 2CCEDVS (no exact method).", "name": "m3_splitonly", "milestone": "M3", "n_min": 50, "n_max": 100, "families": [{"family": "er", "p": [0.05, 0.15]}, {"family": "planted", "smin": 3, "smax": 6, "overlap": 0.2, "om": 2, "p_del": [0.0, 0.15], "p_add": [0.0, 0.1]}, {"family": "ba", "m": [2, 3]}, {"family": "ws", "k": 4, "p": [0.05, 0.3]}], "budget_factor": 2.0, "envs": 16, "batch_size": 64, "replay": 20000, "warmup": 2000, "learn_every": 1, "lr": 0.0003, "gamma": 1.0, "n_step": 3, "target_every": 1000, "grad_clip": 10.0, "eps_start": 0.3, "eps_end": 0.05, "eps_frac": 0.5, "hidden": 64, "rounds": 3, "val_graphs": 40, "test_graphs": 60, "eval_every_minutes": 10, "minutes": 75, "exact_seconds": 30, "exact_max_candidates": 200000, "set_workers": 3, "device": "auto", "threads": 4, "seed": 0, "problem": "splitonly", "reference_runs": 2, "val_ref_baseline": true, "init_from": "checkpoints/m1_splitonly_fromcevs/best.pt"}
+[03:59:37] validation set: 40 graphs, optimum proven for 40 (5778 s); greedy gap 14.74% (best of 6: 14.23%), random 21.5%
+[03:59:38] start: network weights from checkpoints/m1_splitonly_fromcevs/best.pt (fresh optimizer and replay)
+[04:25:08] 0.0 min | steps 0 eps 0.30 loss  train cost/m  | VAL gap 11.22% at-reference 1/40 trunc 0 (greedy 14.736%)
+[05:00:11] 10.03 min | steps 5568 eps 0.23 loss 4e-05 train cost/m 1.116 | VAL gap 11.43% at-reference 2/40 trunc 0 (greedy 14.736%)
+[05:37:49] 20.02 min | steps 9904 eps 0.17 loss 6e-05 train cost/m 1.127 | VAL gap 17.39% at-reference 0/40 trunc 0 (greedy 14.736%)
+[06:16:08] 30.0 min | steps 14192 eps 0.10 loss 6e-05 train cost/m 1.123 | VAL gap 16.03% at-reference 0/40 trunc 0 (greedy 14.736%)
+[06:48:49] 40.03 min | steps 18048 eps 0.05 loss 7e-05 train cost/m 1.261 | VAL gap 19.73% at-reference 1/40 trunc 0 (greedy 14.736%)
+[07:14:56] 50.0 min | steps 24768 eps 0.05 loss 5e-05 train cost/m 1.221 | VAL gap 16.28% at-reference 1/40 trunc 0 (greedy 14.736%)
+[07:41:04] 60.02 min | steps 31056 eps 0.05 loss 5e-05 train cost/m 1.242 | VAL gap 14.42% at-reference 0/40 trunc 0 (greedy 14.736%)
+[08:07:38] 70.02 min | steps 37792 eps 0.05 loss 5e-05 train cost/m 1.112 | VAL gap 11.18% at-reference 7/40 trunc 0 (greedy 14.736%)
+[08:27:38] 75.01 min | steps 41280 eps 0.05 loss 5e-05 train cost/m 1.174 | VAL gap 11.51% at-reference 1/40 trunc 0 (greedy 14.736%)
+[08:27:38] training done (41280 steps, 139 episodes); best val gap 11.18%
+[08:27:38] testing the best checkpoint
+[09:53:58] TEST name=m3_splitonly problem=splitonly baseline=greedy clique cover start=warm checkpoints/m1_splitonly_fromcevs/best.pt graphs=60 proven_optimal=60 learned_seconds_per_graph=14.9375 baseline_seconds_per_graph=0.1001 n_mean=75.3 m_mean=229.1 learned_gap=9.34 greedy_gap=13.436 greedy_best6_gap=13.1 random_mean_gap=19.664 random_best6_gap=18.155 baseline_gap=0.433 learned_gap_proven=9.34 greedy_gap_proven=13.436 greedy_best6_gap_proven=13.1 baseline_gap_proven=0.433 learned_at_ref=11 greedy_at_ref=1 vs_greedy=49/2/9 vs_greedy_p=0.0 vs_greedy_best6=48/3/9 vs_greedy_best6_p=0.0 vs_random_mean=50/2/8 vs_random_mean_p=0.0 vs_baseline=1/11/48 vs_baseline_p=0.0 M3_pass=True
+[09:53:58] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[09:53:58]   ba: graphs=12 proven=12 learned 3.67% greedy 7.77% greedy_best6 7.58% baseline 0.1%
+[09:53:58]   er: graphs=17 proven=17 learned 7.99% greedy 10.57% greedy_best6 10.10% baseline 0.5%
+[09:53:58]   planted: graphs=14 proven=14 learned 25.33% greedy 33.16% greedy_best6 32.71% baseline 1.0%
+[09:53:58]   ws: graphs=17 proven=17 learned 1.52% greedy 4.06% greedy_best6 3.85% baseline 0.1%
+[09:53:58] M3 PASSED (m3_splitonly)

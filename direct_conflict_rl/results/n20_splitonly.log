@@ -1,0 +1,30 @@
+[13:29:36] n20_splitonly: device=cuda config={"_comment": "N20 for splitonly: one graph condition for all three problems = overlapping clusters (planted: cluster size 5-10, overlap 0.2-0.4 with 2 memberships, 10-20% of in-cluster edges missing, 0.5-1.5 noise edges per vertex). Train 240 min at 30-60 vertices from the M3 network (checkpoints/m3_splitonly/best.pt); test there with best of 1 + 8 sampled runs. Split-only uses the safe reduction (N20). Network and DQN settings as M1-M3; eps starts at 0.2 (warm start), replay 60000, torch threads 2 (BLAS 1, set by scripts/n20.sh).", "name": "n20_splitonly", "milestone": "N20", "n_min": 30, "n_max": 60, "families": [{"family": "planted", "smin": 5, "smax": 10, "overlap": [0.2, 0.4], "om": 2, "p_del": [0.1, 0.2], "noise_deg": [0.5, 1.5]}], "budget_factor": 2.0, "envs": 16, "batch_size": 64, "replay": 60000, "warmup": 2000, "learn_every": 1, "lr": 0.0003, "gamma": 1.0, "n_step": 3, "target_every": 1000, "grad_clip": 10.0, "eps_start": 0.2, "eps_end": 0.05, "eps_frac": 0.5, "hidden": 64, "rounds": 3, "val_graphs": 40, "test_graphs": 100, "eval_every_minutes": 15, "minutes": 240, "exact_seconds": 30, "exact_max_candidates": 200000, "set_workers": 3, "device": "auto", "threads": 2, "seed": 0, "problem": "splitonly", "reference_runs": 2, "val_ref_baseline": true, "samples": 8, "sample_temp": 0.5, "baseline_rnd_cap": 30.0, "init_from": "checkpoints/m3_splitonly/best.pt"}
+[13:35:25] validation set: 40 graphs, optimum proven for 36 (348 s); greedy gap 126.91% (best of 6: 125.70%), random 276.2%
+[13:35:25] start: network weights from checkpoints/m3_splitonly/best.pt (fresh optimizer and replay)
+[13:36:02] 0.0 min | steps 0 eps 0.20 loss  train cost/m  | VAL gap 123.90% at-reference 0/40 trunc 0 (greedy 126.905%)
+[13:51:18] 15.0 min | steps 155248 eps 0.18 loss 6e-05 train cost/m 0.918 | VAL gap 41.10% at-reference 0/40 trunc 0 (greedy 126.905%)
+[14:06:33] 30.0 min | steps 305312 eps 0.16 loss 4e-05 train cost/m 0.774 | VAL gap 33.25% at-reference 0/40 trunc 0 (greedy 126.905%)
+[14:21:44] 45.0 min | steps 463072 eps 0.14 loss 6e-05 train cost/m 0.747 | VAL gap 31.90% at-reference 0/40 trunc 0 (greedy 126.905%)
+[14:36:58] 60.0 min | steps 619040 eps 0.12 loss 6e-05 train cost/m 0.737 | VAL gap 33.12% at-reference 0/40 trunc 0 (greedy 126.905%)
+[14:52:11] 75.0 min | steps 783296 eps 0.11 loss 5e-05 train cost/m 0.712 | VAL gap 31.59% at-reference 0/40 trunc 0 (greedy 126.905%)
+[15:07:24] 90.0 min | steps 954848 eps 0.09 loss 4e-05 train cost/m 0.688 | VAL gap 31.80% at-reference 0/40 trunc 0 (greedy 126.905%)
+[15:22:34] 105.0 min | steps 1131408 eps 0.07 loss 4e-05 train cost/m 0.678 | VAL gap 27.41% at-reference 0/40 trunc 0 (greedy 126.905%)
+[15:37:48] 120.0 min | steps 1299712 eps 0.05 loss 4e-05 train cost/m 0.658 | VAL gap 30.20% at-reference 0/40 trunc 0 (greedy 126.905%)
+[15:53:03] 135.0 min | steps 1470656 eps 0.05 loss 4e-05 train cost/m 0.643 | VAL gap 30.09% at-reference 0/40 trunc 0 (greedy 126.905%)
+[16:08:16] 150.0 min | steps 1642656 eps 0.05 loss 4e-05 train cost/m 0.655 | VAL gap 30.25% at-reference 0/40 trunc 0 (greedy 126.905%)
+[16:23:29] 165.0 min | steps 1817120 eps 0.05 loss 4e-05 train cost/m 0.648 | VAL gap 31.74% at-reference 0/40 trunc 0 (greedy 126.905%)
+[16:38:41] 180.0 min | steps 1998208 eps 0.05 loss 4e-05 train cost/m 0.646 | VAL gap 28.56% at-reference 0/40 trunc 0 (greedy 126.905%)
+[16:53:55] 195.0 min | steps 2174416 eps 0.05 loss 4e-05 train cost/m 0.658 | VAL gap 37.85% at-reference 0/40 trunc 0 (greedy 126.905%)
+[17:09:22] 210.0 min | steps 2349216 eps 0.05 loss 5e-05 train cost/m 0.673 | VAL gap 58.31% at-reference 0/40 trunc 1 (greedy 126.905%)
+[17:24:35] 225.0 min | steps 2524208 eps 0.05 loss 4e-05 train cost/m 0.669 | VAL gap 34.11% at-reference 0/40 trunc 0 (greedy 126.905%)
+[17:39:47] 240.0 min | steps 2699408 eps 0.05 loss 4e-05 train cost/m 0.653 | VAL gap 28.12% at-reference 0/40 trunc 0 (greedy 126.905%)
+[17:39:47] training done (2699408 steps, 23044 episodes); best val gap 27.41%
+[17:39:48] testing the best checkpoint
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+[18:13:01] best of 1 + 8 sampled runs: 5.69 s per graph
+[18:22:31] randomised clique cover, best within 5.69 s per graph
+[18:22:31] TEST name=n20_splitonly problem=splitonly baseline=greedy clique cover start=warm checkpoints/m3_splitonly/best.pt graphs=100 proven_optimal=86 learned_seconds_per_graph=0.4795 baseline_seconds_per_graph=0.0153 n_mean=45.1 m_mean=241.6 learned_gap=27.562 greedy_gap=124.113 greedy_best6_gap=122.962 random_mean_gap=271.35 random_best6_gap=246.824 baseline_gap=4.16 learned_best_gap=27.562 baseline_rnd_gap=1.234 learned_gap_proven=25.852 greedy_gap_proven=118.868 greedy_best6_gap_proven=117.81 baseline_gap_proven=4.031 learned_best_gap_proven=25.852 baseline_rnd_gap_proven=1.039 learned_at_ref=0 greedy_at_ref=0 vs_greedy=100/0/0 vs_greedy_p=0.0 vs_greedy_best6=100/0/0 vs_greedy_best6_p=0.0 vs_random_mean=100/0/0 vs_random_mean_p=0.0 vs_baseline=0/0/100 vs_baseline_p=0.0 samples=8 learned_best_seconds_per_graph=5.6915 best_vs_baseline=0/0/100 best_vs_baseline_p=0.0 best_vs_baseline_rnd=0/0/100 best_vs_baseline_rnd_p=0.0 N20_pass=True beats_baseline=False best_beats_baseline=False
+[18:22:31] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[18:22:31]   planted: graphs=100 proven=86 learned 27.56% greedy 124.11% greedy_best6 122.96% baseline 4.2%
+[18:22:31] N20 PASSED (n20_splitonly)

@@ -13,7 +13,7 @@ from direct_conflict_rl.policies import GreedyPolicy, RandomPolicy, run_episode
 from direct_conflict_rl.problems import PROBLEMS, baseline, exact, far_pairs, make_game
 from direct_conflict_rl.verify import verify_episode
 
-ALL = ("cevs", "splitonly", "twoclub", "twoclub_r2")
+ALL = ("cevs", "splitonly", "splitonly_plain", "twoclub", "twoclub_r2")
 
 
 def graphs(count, seed=0, nmin=5, nmax=14):
@@ -104,7 +104,7 @@ def test_dconf_matches_the_step():
                     child = env.clone()
                     child.budget = 10 ** 9
                     child.step(i)
-                    assert child.n_conflicts - env.n_conflicts == c.dconf[i], (name, c.action(i))
+                    assert child.action_dconf == c.dconf[i], (name, c.action(i))   # the move itself (N20)
                     if name == "splitonly":
                         assert c.feat[i, 9] == c.var[i]
                 env.step(int(rng.integers(len(c))))
@@ -142,7 +142,10 @@ def test_target_graphs_need_nothing():
     star = nx.star_graph(5)                         # a 2-club, not a clique
     for name in ALL:
         assert make_game(name, cliques).done
-    assert make_game("twoclub", star).done and not make_game("splitonly", star).done
+    assert make_game("twoclub", star).done
+    e = make_game("splitonly", star)                # every edge in no triangle: solved by the
+    assert e.done and e.k == 4 and e.t == 0          # safe reduction alone, at the optimum (N20)
+    assert not make_game("splitonly_plain", star).done
 
 
 def test_every_episode_is_valid():
@@ -153,7 +156,7 @@ def test_every_episode_is_valid():
                 for pol in (RandomPolicy(seed=gi), GreedyPolicy(), GreedyPolicy(seed=gi)):
                     env = make_game(name, G, bf)
                     ret = run_episode(env, pol)
-                    assert ret == -env.k
+                    assert ret == -(env.k - env.k_start)       # forced before the first move: no reward
                     verify_episode(G, env)
 
 

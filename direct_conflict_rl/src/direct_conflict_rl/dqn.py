@@ -90,13 +90,22 @@ class Agent:
         self.rng = np.random.default_rng(seed)
 
     @torch.no_grad()
-    def act(self, obs_list, eps=0.0):
-        """One candidate index per observation: random (prob eps), else the best Q."""
+    def act(self, obs_list, eps=0.0, temps=None):
+        """One candidate index per observation: random (prob eps), else the best Q.
+        temps (test-time sampling, N20): one temperature per observation in Q
+        units; > 0 samples a candidate with probability ~ exp(Q / temp)."""
         g = collate(obs_list, self.device)
-        best = seg_argmax(self.online(g), g.cand_graph, g.num_graphs).tolist()
+        q = self.online(g)
+        best = seg_argmax(q, g.cand_graph, g.num_graphs).tolist()
+        if temps is not None:
+            qn = q.double().cpu().numpy()
         acts = []
         for i, o in enumerate(obs_list):
-            if eps > 0 and self.rng.random() < eps:
+            if temps is not None and temps[i] > 0:
+                z = qn[g.cand_ptr[i]:g.cand_ptr[i + 1]]
+                p = np.exp((z - z.max()) / temps[i])
+                acts.append(int(self.rng.choice(len(z), p=p / p.sum())))
+            elif eps > 0 and self.rng.random() < eps:
                 acts.append(random_action(o, self.rng))
             else:
                 acts.append(best[i] - g.cand_ptr[i])
@@ -138,13 +147,16 @@ class Agent:
         self.learn_steps = d["learn_steps"]
 
 
-def play_batch(agent, envs, eps=0.0):
+def play_batch(agent, envs, eps=0.0, temp=0.0):
     """Play all envs to the end together (one network call per step for all
-    unfinished envs). Returns the envs."""
+    unfinished envs). Returns the envs. temp > 0 (test-time sampling, N20):
+    sample moves with probability ~ exp(Q / (temp / m)), i.e. temp is in units
+    of operations (Q = -(remaining cost) / m), the same for every graph size."""
     while True:
         live = [e for e in envs if not e.done]
         if not live:
             return envs
-        acts = agent.act([compact(e.observe()) for e in live], eps)
+        temps = [temp / max(1, e.m0) for e in live] if temp > 0 else None
+        acts = agent.act([compact(e.observe()) for e in live], eps, temps)
         for e, a in zip(live, acts):
             e.step(a)

@@ -324,3 +324,74 @@ path): one greedy game on 152 vertices took 18 s on the Mac CPU.
 (dry run: a 152-vertex graph in 3 s). Size alone does not make a graph
 unsolvable; the claim must be stated on the graphs the ILP did not solve.
 Run: `scripts/m3.sh`; results `results/m3_compare.md`.
+
+*N19 result (2026-11-29, PC, 11.7 h, commit 840b5b4, `results/m3_compare.md`):*
+CEVS beats GHCEVS on every graph (60/0/0 at 50-100, 40/0/0 at 100-200; gap
+3.4% both). 2-club beats 2CCEDVS 38/1/21 (p = 0.04) at 50-100 and 24/0/16
+(p = 0.27) at 100-200. Split-only loses to the greedy clique cover (1/11/48 and
+0/2/38). Fine-tuning barely worked: 3 runs in parallel got only 40-80k steps in
+75 min (M1: 1.6M), and for 2-club the best checkpoint was minute 0, so the
+results are the small-graph networks generalising. Learned is 100-300x slower
+than the heuristics. On sparse graphs the CEVS ILP still proved 88% of optima
+at 100-200 vertices. Per family, the `planted` graphs were the worst case
+(split-only 25-27%, 2-club 21% at 100-200): a fixed p_add makes big planted
+graphs mostly noise.
+
+## N20: one graph condition for all three problems (2026-11-30, user decision)
+User: one RL framework that gets good results on all three problems before the
+presentation (Thursday Dec 3), under any single condition, honestly reported.
+*Evidence (Mac, seconds-long probes; scratch scripts, numbers in the chat):*
+(a) Split-only: on sparse graphs the greedy clique cover is exactly optimal
+(0.0% on ER/BA/WS at 40 vertices), so nothing can beat it there. On
+overlapping clusters with missing in-cluster edges it is 4-9% above the optimum
+(25-60 vertices), and the clique ILP starts failing (3/8 unsolved in 5 s at 25
+vertices with heavy overlap).
+(b) Why RL lost on split-only: the in-game greedy is 2x the optimum on such
+graphs and adding clique-peeling split rules did not change one greedy choice.
+The cause is the signal, not the move set: fixing a cluster with one missing
+edge needs splits that first add conflicts (same trap as 2-club, where RL went
+from 206% to 3%). RL can learn that (2.8% at 10-15 vertices) but at 50-200 it
+was trained on other graphs with too few steps.
+(c) CEVS on overlapping clusters: the cover ILP proves 0/6 optima at 25
+vertices (heavy overlap) and 1/5 at 40 within 5-8 s; GHCEVS is about 2.5x the
+in-game greedy. 2-club: heavy overlap makes the whole graph one 2-club (no
+conflicts), so overlap must stay moderate; at 40-60 vertices there are 80-500
+distance-3 pairs.
+*Decision:*
+- Condition (all three problems): planted overlapping clusters, size 5-10,
+  overlap 0.2-0.4 (2 memberships), 10-20% of in-cluster edges missing, noise
+  scaled to 0.5-1.5 noise edges per vertex (`noise_deg`, new generator option;
+  a fixed p_add makes big graphs mostly noise). This is the setting vertex
+  splitting is meant for (vertices in several clusters). Train 240 min at 30-60
+  vertices from the M3 networks; test at 30-60 (100 graphs) and at 60-120 (50
+  graphs, not trained at that size).
+- Split-only plug-in: a safe reduction rule (framework hook `reduce()`, a
+  no-op for CEVS and 2-club, which stay identical). An edge (v, x) in no
+  triangle is a cluster {v, x} of its own in every solution: a bigger clique
+  through v and x would hold a common neighbour. So while such an edge exists
+  and deg(v) >= 2, v is split anchored at x (rule 0: v keeps only x). Proof that
+  this keeps optimal play: in any clique cover of the current graph H, {v, x} is
+  a clique of its own and v is in >= 2 cliques; giving that clique to the copy
+  and the others to v maps covers of H with cost c to covers of the new graph H'
+  with cost c - 1, and merging the two copies maps back with +1, so
+  opt(H) = opt(H') + 1. Checked: best play with it = best play without it =
+  clique-ILP optimum on 37/37 solvable tiny graphs; the M0 re-check runs on the
+  PC first. On the target graphs 55-60% of all operations are forced, so the
+  agent makes about 85-130 decisions per game instead of 185-320. Forced
+  operations are charged in the reward of the move that triggered them (those
+  before the first move are in k but in no reward); `best_game_cost` now
+  minimises total cost.
+- Test-time sampling, all problems: best of the greedy run and k runs that
+  sample moves with probability ~ exp(Q / (0.5 / m)) (temperature of half an
+  operation, since Q = -(remaining cost) / m). k = 8 at 30-60, 4 at 60-120.
+  Reported next to the single run, with its time.
+- Fair time for split-only: the clique cover has a randomised best-of-N;
+  it gets the same seconds per graph as learned best-of-k (at most 30 s) and is
+  reported. GHCEVS and 2CCEDVS are deterministic (one run).
+- Speed: BLAS pinned to 1 thread per process, torch threads 2 (the likely cause
+  of M3's load 12), 3 runs in parallel if >= 8 cores.
+*Expectations (said to the user):* CEVS should win clearly (GHCEVS is weak,
+the ILP fails). 2-club likely wins (it did on planted graphs at 50-100).
+Split-only is uncertain: it must get below the cover's ~5%, and against the
+randomised cover at equal time it will probably not win.
+Run: `scripts/n20.sh` (about 6 h); results `results/n20_compare.md`.

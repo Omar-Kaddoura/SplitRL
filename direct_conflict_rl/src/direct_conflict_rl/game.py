@@ -95,12 +95,16 @@ class SplitGame:
         self.budget = max(1, math.ceil(budget_factor * self.m0))
         self.ops = []
         self.t = 0                 # operations chosen by the agent
-        self.n_forced = 0          # operations charged by the budget rule
+        self.n_forced = 0          # operations not chosen by the agent: safe reductions, budget rule
         self.counts = [0, 0, 0]    # adds, deletes, splits chosen by the agent
         self.truncated = False
         self._analyse()
         self.conflicts0 = self.n_conflicts
         self.done = self.n_conflicts == 0
+        self.action_dconf = 0      # conflicts changed by the last agent operation itself
+        if not self.done:
+            self.reduce()
+        self.k_start = len(self.ops)   # forced before the first move: in k, in no reward
 
     # ======================================================= plug-in interface
     def count_conflicts(self, As: np.ndarray) -> np.ndarray:
@@ -133,6 +137,14 @@ class SplitGame:
 
     def _analyse_extra(self):
         """Hook for plug-ins that cache more after each step."""
+
+    def reduce(self) -> int:
+        """Safe reductions [N20]: operations that some optimal solution of the
+        current graph always contains, applied automatically after each agent
+        operation (and at the start). They are recorded in self.ops, charged in
+        the reward and counted in n_forced; they must keep self.done up to date.
+        Returns how many were applied. Default: none (CEVS, 2-club)."""
+        return 0
 
     # ================================================================ analysis
     def _analyse(self):
@@ -286,9 +298,11 @@ class SplitGame:
     # ==================================================================== step
     def step(self, action):
         """action: index into candidates(), or a tuple (kind name, a, b[, split rule]).
-        Returns (reward, done). Reward = -1, minus the forced operations if the
-        budget rule ends the episode."""
+        Returns (reward, done). Reward = -1, minus the forced operations it
+        triggers: the plug-in's safe reductions [N20] and, if it ends the
+        episode, the budget rule."""
         assert not self.done, "episode is over"
+        before = self.n_conflicts
         c = self.candidates()
         if isinstance(action, tuple):
             k, a, b = KINDS.index(action[0]), int(action[1]), int(action[2])
@@ -319,6 +333,9 @@ class SplitGame:
         self.t += 1
         reward = -1.0
         self._analyse()
+        self.action_dconf = self.n_conflicts - before
+        if self.n_conflicts > 0:
+            reward -= self.reduce()
         if self.n_conflicts == 0:
             self.done = True
         elif self.t >= self.budget:

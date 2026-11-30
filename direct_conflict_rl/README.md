@@ -9,13 +9,17 @@ Research question:
 This project does **not** start from a clustering produced by GHCEVS. GHCEVS is
 run separately as an end-to-end baseline on the same input graphs.
 
-## Status (2026-11-27)
+## Status (2026-11-30)
 
 One RL framework for three vertex-splitting problems (N18): CEVS, split-only
 clustering and 2-club clustering share the game core, network and training;
-only a plug-in changes (`src/direct_conflict_rl/problems.py`). CEVS: M0, M1,
-M2 passed (N15-N17; warm start from M1 is much better than fresh). New
-plug-ins: run `nohup bash scripts/n18.sh > results/n18_run.log 2>&1 &` on the PC.
+only a plug-in changes (`src/direct_conflict_rl/problems.py`; a plug-in may add
+safe reductions, N20). CEVS: M0-M2 passed (N15-N17). N18: M0 + M1 passed for
+all three. M3 (N19): CEVS beats GHCEVS and 2-club beats 2CCEDVS up to 200
+vertices; split-only loses to the greedy clique cover on sparse graphs (where
+that cover is optimal). N20: one condition for all three problems
+(overlapping clusters), split-only safe reduction, test-time sampling:
+`nohup bash scripts/n20.sh > results/n20_run.log 2>&1 &` on the PC.
 
 ## Layout
 

@@ -1,0 +1,60 @@
+{
+  "_comment": "N20 for cevs: one graph condition for all three problems = overlapping clusters (planted: cluster size 5-10, overlap 0.2-0.4 with 2 memberships, 10-20% of in-cluster edges missing, 0.5-1.5 noise edges per vertex). Train 240 min at 30-60 vertices from the M3 network (checkpoints/m3_cevs/best.pt); test there with best of 1 + 8 sampled runs. Split-only uses the safe reduction (N20). Network and DQN settings as M1-M3; eps starts at 0.2 (warm start), replay 60000, torch threads 2 (BLAS 1, set by scripts/n20.sh).",
+  "name": "n20_cevs",
+  "milestone": "N20",
+  "n_min": 30,
+  "n_max": 60,
+  "families": [
+    {
+      "family": "planted",
+      "smin": 5,
+      "smax": 10,
+      "overlap": [
+        0.2,
+        0.4
+      ],
+      "om": 2,
+      "p_del": [
+        0.1,
+        0.2
+      ],
+      "noise_deg": [
+        0.5,
+        1.5
+      ]
+    }
+  ],
+  "budget_factor": 1.0,
+  "envs": 16,
+  "batch_size": 64,
+  "replay": 60000,
+  "warmup": 2000,
+  "learn_every": 1,
+  "lr": 0.0003,
+  "gamma": 1.0,
+  "n_step": 3,
+  "target_every": 1000,
+  "grad_clip": 10.0,
+  "eps_start": 0.2,
+  "eps_end": 0.05,
+  "eps_frac": 0.5,
+  "hidden": 64,
+  "rounds": 3,
+  "val_graphs": 40,
+  "test_graphs": 100,
+  "eval_every_minutes": 15,
+  "minutes": 240,
+  "exact_seconds": 30,
+  "exact_max_candidates": 200000,
+  "set_workers": 3,
+  "device": "auto",
+  "threads": 2,
+  "seed": 0,
+  "problem": "cevs",
+  "reference_runs": 2,
+  "val_ref_baseline": true,
+  "samples": 8,
+  "sample_temp": 0.5,
+  "baseline_rnd_cap": 30.0,
+  "init_from": "checkpoints/m3_cevs/best.pt"
+}

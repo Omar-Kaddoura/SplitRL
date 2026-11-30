@@ -11,7 +11,7 @@ import networkx as nx
 from direct_conflict_rl.reused.generators.base import Instance, certificate, union_of_cliques
 
 
-def planted(n, smin, smax, overlap, om=2, p_del=0.0, p_add=0.0, seed=0) -> Instance:
+def planted(n, smin, smax, overlap, om=2, p_del=0.0, p_add=0.0, seed=0, noise_deg=None) -> Instance:
     """
     n         number of (original) vertices
     smin,smax primary cluster sizes are uniform in [smin, smax] (smin >= 2)
@@ -19,8 +19,13 @@ def planted(n, smin, smax, overlap, om=2, p_del=0.0, p_add=0.0, seed=0) -> Insta
     om        memberships of an overlapping vertex
     p_del     each within-cluster edge is removed with this probability
     p_add     each other pair is joined with this probability
+    noise_deg if given, p_add = noise_deg / (n - 1): about noise_deg noise edges
+              per vertex at every size (a fixed p_add makes big graphs mostly noise)
+              [direct_conflict_rl N20]
     """
     assert 2 <= smin <= smax
+    if noise_deg is not None:
+        p_add = noise_deg / max(1, n - 1)
     rng = random.Random(seed)
     # 1. primary partition into clusters of size in [smin, smax]
     order = list(range(n))
@@ -51,6 +56,7 @@ def planted(n, smin, smax, overlap, om=2, p_del=0.0, p_add=0.0, seed=0) -> Insta
             elif rng.random() < p_add:
                 G.add_edge(a, b)
     ops = certificate(G, comms)
-    params = dict(n=n, smin=smin, smax=smax, overlap=overlap, om=om, p_del=p_del, p_add=p_add)
+    params = dict(n=n, smin=smin, smax=smax, overlap=overlap, om=om, p_del=p_del, p_add=p_add,
+                  noise_deg=noise_deg)
     return Instance(name=f"planted_n{n}_s{seed}", family="planted", seed=seed, params=params,
                     graph=G, communities=comms, k_upper=len(ops), cert_ops=ops)

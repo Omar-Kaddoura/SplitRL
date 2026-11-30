@@ -23,24 +23,36 @@ class SearchLimit(Exception):
 
 
 def best_game_cost(G: nx.Graph, max_depth, max_states=300_000, max_seconds=120, game=ConflictEnv):
-    """Fewest operations with which the game can solve G, searched up to
-    max_depth. Returns (cost, ops), or (None, None) if every solution needs
-    more than max_depth operations. Raises SearchLimit on the state/time cap.
-    The budget rule is switched off (it never helps: it only adds operations)."""
+    """Lowest cost (every operation, the plug-in's safe reductions [N20]
+    included) with which the game can solve G, over agent move sequences of
+    up to max_depth moves. Returns (cost, ops), or (None, None) if every
+    solution needs more than max_depth moves. Raises SearchLimit on the
+    state/time cap. The budget rule is switched off (it never helps: it only
+    adds operations). Without reductions cost = number of moves, so the first
+    solution found is optimal; with them a solution at depth d costs >= d, so
+    the search goes on while a cheaper one is still possible. States with the
+    same key have the same cost so far (k = copies made for split-only)."""
     env = game(G, budget_factor=1e9)
     if env.done:
-        return 0, []
+        return env.k, list(env.ops)
     deadline = time.monotonic() + max_seconds
     seen = {env.key()}
     layer = [env]
+    best, best_ops = None, None
     for depth in range(1, max_depth + 1):
+        if best is not None and depth >= best:
+            break
         nxt = []
         for state in layer:
             for i in range(len(state.candidates())):
                 child = state.clone()
                 child.step(i)
                 if child.done:
-                    return depth, child.ops
+                    if best is None or child.k < best:
+                        best, best_ops = child.k, child.ops
+                        if best == depth:          # no solution at this depth costs less
+                            return best, best_ops
+                    continue
                 key = child.key()
                 if key in seen:
                     continue
@@ -49,7 +61,7 @@ def best_game_cost(G: nx.Graph, max_depth, max_states=300_000, max_seconds=120, 
                     raise SearchLimit(f"limit reached at depth {depth} ({len(seen)} states)")
                 nxt.append(child)
         layer = nxt
-    return None, None
+    return best, best_ops
 
 
 # ----------------------------------------------------- 2-club brute force

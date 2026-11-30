@@ -96,6 +96,22 @@ def test_act_and_play_batch_give_valid_episodes():
         verify_episode(G, e)
 
 
+def test_sampling_at_test_time():
+    """N20: temperature sampling gives valid moves and episodes; a tiny temperature is the greedy move."""
+    agent = Agent("cpu", 32, 2, seed=0)
+    graphs = [nx.gnp_random_graph(10, 0.5, seed=s) for s in range(4)]
+    obs = [compact(ConflictEnv(G).observe()) for G in graphs]
+    greedy = agent.act(obs)
+    assert agent.act(obs, temps=[1e-9] * len(obs)) == greedy
+    picks = {tuple(agent.act(obs, temps=[10.0] * len(obs))) for _ in range(20)}
+    assert len(picks) > 1                                      # it does sample
+    for acts in picks:
+        assert all(0 <= a < len(o["kind"]) for a, o in zip(acts, obs))
+    envs = play_batch(agent, [ConflictEnv(G) for G in graphs], temp=0.5)
+    for G, e in zip(graphs, envs):
+        verify_episode(G, e)
+
+
 def test_training_step_with_live_transitions_and_checkpoint():
     agent = Agent("cpu", 32, 2, seed=0, target_every=5)
     replay, buf = Replay(1000), NStepBuffer(3, 1.0)

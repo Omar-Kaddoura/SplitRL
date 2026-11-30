@@ -24,6 +24,10 @@ checkpoints/sets/, so every run with the same graph config uses the same graphs
 and the ILP runs once.
 
 M3 (N19): the M2 rule, at 50-100 vertices (fine-tuned) and 100-200 (zero-shot).
+N20: also `beats_baseline` (wins > losses vs the baseline heuristic, p < 0.05);
+config "samples" = k adds the best of the greedy run and k runs that sample
+moves ~ exp(Q / (sample_temp / m)) ("learned_best"), and for split-only the
+randomised clique cover given the same time per graph ("baseline_rnd").
 
 Pass rules: M1 (N16) learned gap < half of random's, <= greedy's, wins >= losses
 vs greedy. M2 (N17) learned gap <= greedy's, wins > losses vs greedy, sign test
@@ -54,7 +58,7 @@ from direct_conflict_rl.dqn import Agent, NStepBuffer, Replay, play_batch
 from direct_conflict_rl.model import compact
 from direct_conflict_rl.policies import GreedyPolicy, RandomPolicy, run_episode
 from direct_conflict_rl.reused.generators import make
-from direct_conflict_rl.problems import BASELINE_NAME, baseline, make_game
+from direct_conflict_rl.problems import BASELINE_NAME, base_problem, baseline, make_game
 from direct_conflict_rl.problems import exact as exact_solve
 
 
@@ -274,7 +278,32 @@ def test(cfg, agent, origin):
     sec = (time.perf_counter() - t1) / len(test)
     for g, r in zip(test, res):
         g["learned"], g["learned_splits"], g["learned_truncated"] = r["k"], r["n_split"], int(r["truncated"])
-        set_reference(g, ("learned", "greedy", "greedy_best6", "random_best6", "baseline"))
+    keys = ["learned", "greedy", "greedy_best6", "random_best6", "baseline"]
+    # N20: best of the greedy run and `samples` runs that sample moves ~ exp(Q / (temp/m))
+    samples = cfg.get("samples", 0)
+    sec_best = sec
+    if samples:
+        t2 = time.perf_counter()
+        for g in test:
+            g["learned_best"] = g["learned"]
+        for s in range(samples):
+            agent.rng = np.random.default_rng(1000 + s)
+            envs = play_batch(agent, [game(cfg, g["G"]) for g in test], temp=cfg.get("sample_temp", 0.5))
+            for g, e in zip(test, envs):
+                g["learned_best"] = min(g["learned_best"], e.k)
+        sec_best = sec + (time.perf_counter() - t2) / len(test)
+        keys.append("learned_best")
+        log(f"best of 1 + {samples} sampled runs: {sec_best:.2f} s per graph")
+        # split-only: the clique cover has a randomised version; give it the same time
+        if base_problem(cfg.get("problem", "cevs")) == "splitonly":
+            from direct_conflict_rl.reused.heuristics.clique_cover import best_of_n
+            budget = min(sec_best, cfg.get("baseline_rnd_cap", 30.0))
+            for i, g in enumerate(test):
+                g["baseline_rnd"] = best_of_n(g["G"], budget, seed=i)[0]
+            keys.append("baseline_rnd")
+            log(f"randomised clique cover, best within {budget:.2f} s per graph")
+    for g in test:
+        set_reference(g, tuple(keys))
     out = ROOT / "results" / f"{name}_test.csv"
     out.unlink(missing_ok=True)
     for g in test:
@@ -283,11 +312,12 @@ def test(cfg, agent, origin):
                          "learned": g["learned"], "learned_splits": g["learned_splits"],
                          "learned_truncated": g["learned_truncated"], "greedy": g["greedy"],
                          "greedy_best6": g["greedy_best6"], "random_mean": round(g["random_mean"], 2),
-                         "random_best6": g["random_best6"], "baseline": g["baseline"]})
+                         "random_best6": g["random_best6"], "baseline": g["baseline"],
+                         "learned_best": g.get("learned_best", ""), "baseline_rnd": g.get("baseline_rnd", "")})
 
-    def compare(other):
-        w = sum(g["learned"] < g[other] for g in test)
-        l = sum(g["learned"] > g[other] for g in test)
+    def compare(other, mine="learned"):
+        w = sum(g[mine] < g[other] for g in test)
+        l = sum(g[mine] > g[other] for g in test)
         return w, len(test) - w - l, l, sign_test(w, l)
 
     proven = [g for g in test if g["proven"]]
@@ -298,9 +328,10 @@ def test(cfg, agent, origin):
             "baseline_seconds_per_graph": round(st.mean(g["baseline_seconds"] for g in test), 4),
             "n_mean": round(st.mean(g["G"].number_of_nodes() for g in test), 1),
             "m_mean": round(st.mean(g["G"].number_of_edges() for g in test), 1)}
-    for key in ("learned", "greedy", "greedy_best6", "random_mean", "random_best6", "baseline"):
+    extra = [k for k in ("learned_best", "baseline_rnd") if k in keys]
+    for key in ["learned", "greedy", "greedy_best6", "random_mean", "random_best6", "baseline"] + extra:
         summ[f"{key}_gap"] = round(st.mean(gap(g[key], g["opt"]) for g in test), 3)
-    for key in ("learned", "greedy", "greedy_best6", "baseline"):
+    for key in ["learned", "greedy", "greedy_best6", "baseline"] + extra:
         summ[f"{key}_gap_proven"] = round(st.mean(gap(g[key], g["opt"]) for g in proven), 3) if proven else ""
     summ["learned_at_ref"] = sum(g["learned"] == g["opt"] for g in test)
     summ["greedy_at_ref"] = sum(g["greedy"] == g["opt"] for g in test)
@@ -308,6 +339,13 @@ def test(cfg, agent, origin):
         w, t, l, p = compare(other)
         summ[f"vs_{other}"] = f"{w}/{t}/{l}"
         summ[f"vs_{other}_p"] = round(p, 5)
+    if "learned_best" in keys:                              # N20: sampled best vs the baselines
+        summ["samples"] = samples
+        summ["learned_best_seconds_per_graph"] = round(sec_best, 4)
+        for other in ["baseline"] + (["baseline_rnd"] if "baseline_rnd" in keys else []):
+            w, t, l, p = compare(other, "learned_best")
+            summ[f"best_vs_{other}"] = f"{w}/{t}/{l}"
+            summ[f"best_vs_{other}_p"] = round(p, 5)
     w, _, l, p = compare("greedy")
     if milestone == "M1":
         passed = (summ["learned_gap"] < summ["random_mean_gap"] / 2
@@ -315,6 +353,11 @@ def test(cfg, agent, origin):
     else:                                                   # M2 and M3
         passed = summ["learned_gap"] <= summ["greedy_gap"] and w > l and p < 0.05
     summ[f"{milestone}_pass"] = passed
+    w, _, l, p = compare("baseline")
+    summ["beats_baseline"] = w > l and p < 0.05
+    if "learned_best" in keys:
+        w, _, l, p = compare("baseline", "learned_best")
+        summ["best_beats_baseline"] = w > l and p < 0.05
     (ROOT / "results" / f"{name}_summary.csv").unlink(missing_ok=True)
     append_row(ROOT / "results" / f"{name}_summary.csv", summ)
     log("TEST " + " ".join(f"{k}={v}" for k, v in summ.items()))

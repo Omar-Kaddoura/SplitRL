@@ -89,6 +89,30 @@ class SplitOnlyGame(ConflictEnv):
         out[sp] = P(S1, n1) + P(S2, n2) - inter - (centre[v] + endpoint[v])
         return out
 
+    def reduce(self) -> int:
+        """Safe reduction [N20]: an edge (v, x) in no triangle is a cluster {v, x}
+        of its own in every solution (a bigger clique through v and x would hold a
+        common neighbour). So while such an edge exists and v has another
+        neighbour, split v anchored at x (rule 0: v keeps only x, the new copy the
+        rest). Each costs 1 split and lowers the optimum of the remaining graph
+        by exactly 1 (proof in DECISIONS.md N20), so optimal play is unchanged.
+        Recorded as ordinary ("split", v, x, new) operations, counted in n_forced."""
+        done = 0
+        while not self.done:
+            A, deg, CN, X, nonadj = self._an
+            free = (A == 1) & (CN == 0) & (deg[:, None] >= 2)
+            if not free.any():
+                break
+            v, x = (int(i) for i in np.argwhere(free)[0])
+            S1, S2 = clique_sides(A, np.array([v]), np.array([x]))
+            new = self.apply_split(v, S1[0], S2[0])
+            self.ops.append(("split", v, x, new))
+            self.n_forced += 1
+            done += 1
+            self._analyse()
+            self.done = self.n_conflicts == 0
+        return done
+
     def _new_copy(self, x) -> int:
         if self.n == self.A.shape[0]:
             self._grow()
@@ -258,11 +282,22 @@ class TwoClubReach2(TwoClubGame):
     split_reach = 2
 
 
+class SplitOnlyPlain(SplitOnlyGame):
+    """Split-only without the safe reduction (as in N18 / M3): ablation and tests."""
+    def reduce(self):
+        return 0
+
+
 # ================================================================== registry
 PROBLEMS = {"cevs": ConflictEnv, "splitonly": SplitOnlyGame, "twoclub": TwoClubGame,
-            "twoclub_r2": TwoClubReach2}
+            "twoclub_r2": TwoClubReach2, "splitonly_plain": SplitOnlyPlain}
 BASELINE_NAME = {"cevs": "GHCEVS", "splitonly": "greedy clique cover", "twoclub": "2CCEDVS",
-                 "twoclub_r2": "2CCEDVS"}
+                 "twoclub_r2": "2CCEDVS", "splitonly_plain": "greedy clique cover"}
+
+
+def base_problem(problem: str) -> str:
+    """The problem a plug-in variant solves (for baselines, exact methods, checks)."""
+    return PROBLEMS[problem].name.split("_")[0]
 
 
 def make_game(problem: str, G: nx.Graph, budget_factor: float = 1.0) -> SplitGame:
@@ -271,6 +306,7 @@ def make_game(problem: str, G: nx.Graph, budget_factor: float = 1.0) -> SplitGam
 
 def baseline(problem: str, G: nx.Graph) -> int:
     """Cost of the problem's standard heuristic on G (GHCEVS / greedy clique cover / 2CCEDVS)."""
+    problem = base_problem(problem)
     if problem == "cevs":
         from direct_conflict_rl.reused.heuristics.ghcevs import ghcevs
         return ghcevs(G).k
@@ -284,6 +320,7 @@ def baseline(problem: str, G: nx.Graph) -> int:
 def exact(problem: str, G: nx.Graph, seconds: float = 60, max_candidates=None):
     """(k, proven) by the problem's exact method; (None, False) if none / not solved.
     cevs: cover ILP; splitonly: clique ILP; twoclub: none (reference = best known)."""
+    problem = base_problem(problem)
     try:
         if problem == "cevs":
             from direct_conflict_rl.reused.exact.cover_ilp import solve_cover

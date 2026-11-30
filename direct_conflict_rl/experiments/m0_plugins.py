@@ -50,11 +50,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--graphs", type=int, default=150)
     ap.add_argument("--seconds", type=float, default=60, help="limit per search")
+    ap.add_argument("--out", default="m0_plugins.csv", help="results/<out>")
+    ap.add_argument("--problems", default="splitonly,twoclub")
     args = ap.parse_args()
-    out = ROOT / "results" / "m0_plugins.csv"
+    out = ROOT / "results" / args.out
     out.unlink(missing_ok=True)
     graphs = tiny_graphs(args.graphs, 500, 4, 7)
-    for problem in ("splitonly", "twoclub"):
+    for problem in args.problems.split(","):
         stats = {"checked": 0, "optimal": 0, "above": 0, "below": 0, "limit": 0, "with_split": 0}
         t0 = time.perf_counter()
         for j, (fam, G) in enumerate(graphs):

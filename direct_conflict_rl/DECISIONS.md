@@ -417,3 +417,22 @@ tie with the in-game greedy at 60-120 and show the wins at 120-200. The 2-club
 GPU count now falls back to the CPU if the GPU runs out of memory (two runs
 share it). `n20_compare.py` takes --prefix/--problems/--sizes (output for N20
 unchanged apart from headings). Run: `scripts/n21.sh` (about 8 h).
+
+## N22: SplitRL on real-world graphs (2026-12-01, user decision)
+Until now every test graph was synthetic; the user needs real data. Zero-shot
+test (no training on these graphs): the PACE 2021 Cluster Editing exact-track
+instances with 20-120 vertices (55 graphs; built from real data: 52
+action-sequence similarity graphs and 3 from the Jena set; downloaded by
+`../ghcevs_improvement/scripts/get_pace2021.sh`, not in git) and four classic
+social networks shipped with networkx (karate club 34/78, Les Miserables
+77/254, Florentine families 15/20, Davis southern women 32/89). For CEVS,
+2-club and split-only: exact method (60 s), the problem's heuristic, the
+in-game greedy, SplitRL and SplitRL best of 1 + 4 sampled runs; every SplitRL
+episode is checked by `verify_episode`. Expectations (Mac check on 4 PACE
+graphs): these graphs are much denser (density up to 0.7) than the training
+graphs; the CEVS ILP already fails at 30-40 vertices and GHCEVS is far worse
+than the in-game greedy (146 vs 85, 448 vs 123 edits), so CEVS looks
+promising; for 2-club the dense graphs are nearly 2-clubs and 2CCEDVS is
+strong (18-30 edits vs the greedy's 135-403), the hardest case. PACE graphs
+with 121-200 vertices (up to 13,000 edges) are left out for time. Run:
+`scripts/real.sh` (N20 networks; again with TAG=n21 after N21).

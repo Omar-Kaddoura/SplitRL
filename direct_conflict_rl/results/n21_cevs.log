@@ -1,0 +1,22 @@
+[13:35:50] n21_cevs: device=cuda config={"_comment": "N21 for cevs: SplitRL on bigger overlapping-cluster graphs (same condition as N20). Train 210 min at 60-120 vertices from the N20 network (checkpoints/n20_cevs/best.pt); test 50 graphs there with best of 1 + 4 sampled runs. eps starts at 0.15 (warm start), replay 40000 (bigger states), 30 validation graphs, evaluation every 20 min.", "name": "n21_cevs", "milestone": "N21", "n_min": 60, "n_max": 120, "families": [{"family": "planted", "smin": 5, "smax": 10, "overlap": [0.2, 0.4], "om": 2, "p_del": [0.1, 0.2], "noise_deg": [0.5, 1.5]}], "budget_factor": 1.0, "envs": 16, "batch_size": 64, "replay": 40000, "warmup": 2000, "learn_every": 1, "lr": 0.0003, "gamma": 1.0, "n_step": 3, "target_every": 1000, "grad_clip": 10.0, "eps_start": 0.15, "eps_end": 0.05, "eps_frac": 0.5, "hidden": 64, "rounds": 3, "val_graphs": 30, "test_graphs": 50, "eval_every_minutes": 20, "minutes": 210, "exact_seconds": 30, "exact_max_candidates": 200000, "set_workers": 3, "device": "auto", "threads": 2, "seed": 0, "problem": "cevs", "reference_runs": 2, "val_ref_baseline": true, "samples": 4, "sample_temp": 0.5, "baseline_rnd_cap": 30.0, "init_from": "checkpoints/n20_cevs/best.pt"}
+[13:42:14] validation set: 30 graphs, optimum proven for 10 (383 s); greedy gap 2.72% (best of 6: 2.02%), random 545.1%
+[13:42:14] start: network weights from checkpoints/n20_cevs/best.pt (fresh optimizer and replay)
+[13:42:25] 0.0 min | steps 0 eps 0.15 loss  train cost/m  | VAL gap 12.86% at-reference 14/30 trunc 1 (greedy 2.72%)
+[14:02:36] 20.0 min | steps 258608 eps 0.13 loss 2e-05 train cost/m 0.553 | VAL gap 5.18% at-reference 6/30 trunc 0 (greedy 2.72%)
+[14:22:47] 40.0 min | steps 496688 eps 0.11 loss 1e-05 train cost/m 0.477 | VAL gap 3.16% at-reference 11/30 trunc 0 (greedy 2.72%)
+[14:42:59] 60.0 min | steps 725584 eps 0.09 loss 1e-05 train cost/m 0.461 | VAL gap 1.97% at-reference 11/30 trunc 0 (greedy 2.72%)
+[15:03:11] 80.0 min | steps 956560 eps 0.07 loss 1e-05 train cost/m 0.436 | VAL gap 1.81% at-reference 12/30 trunc 0 (greedy 2.72%)
+[15:23:21] 100.0 min | steps 1186944 eps 0.05 loss 1e-05 train cost/m 0.412 | VAL gap 0.88% at-reference 11/30 trunc 0 (greedy 2.72%)
+[15:43:32] 120.0 min | steps 1417312 eps 0.05 loss 1e-05 train cost/m 0.388 | VAL gap 2.91% at-reference 15/30 trunc 0 (greedy 2.72%)
+[16:03:41] 140.0 min | steps 1645840 eps 0.05 loss 1e-05 train cost/m 0.386 | VAL gap -1.67% at-reference 20/30 trunc 0 (greedy 2.72%)
+[16:23:52] 160.0 min | steps 1867856 eps 0.05 loss 1e-05 train cost/m 0.398 | VAL gap 0.96% at-reference 15/30 trunc 0 (greedy 2.72%)
+[16:44:03] 180.0 min | steps 2089472 eps 0.05 loss 1e-05 train cost/m 0.392 | VAL gap 0.64% at-reference 15/30 trunc 0 (greedy 2.72%)
+[17:04:14] 200.0 min | steps 2315632 eps 0.05 loss 1e-05 train cost/m 0.393 | VAL gap 1.68% at-reference 15/30 trunc 0 (greedy 2.72%)
+[17:14:25] 210.0 min | steps 2429056 eps 0.05 loss 1e-05 train cost/m 0.387 | VAL gap -0.26% at-reference 16/30 trunc 0 (greedy 2.72%)
+[17:14:25] training done (2429056 steps, 11482 episodes); best val gap -1.67%
+[17:14:25] testing the best checkpoint
+[17:28:04] best of 1 + 4 sampled runs: 8.80 s per graph
+[17:28:04] TEST name=n21_cevs problem=cevs baseline=GHCEVS start=warm checkpoints/n20_cevs/best.pt graphs=50 proven_optimal=10 learned_seconds_per_graph=0.4609 baseline_seconds_per_graph=0.0189 n_mean=90.2 m_mean=509.5 learned_gap=0.834 greedy_gap=4.494 greedy_best6_gap=4.083 random_mean_gap=580.754 random_best6_gap=570.616 baseline_gap=186.46 learned_best_gap=0.834 learned_gap_proven=2.386 greedy_gap_proven=5.876 greedy_best6_gap_proven=5.24 baseline_gap_proven=162.422 learned_best_gap_proven=2.386 learned_at_ref=39 greedy_at_ref=7 vs_greedy=40/5/5 vs_greedy_p=0.0 vs_greedy_best6=40/4/6 vs_greedy_best6_p=0.0 vs_random_mean=50/0/0 vs_random_mean_p=0.0 vs_baseline=50/0/0 vs_baseline_p=0.0 samples=4 learned_best_seconds_per_graph=8.8046 best_vs_baseline=50/0/0 best_vs_baseline_p=0.0 N21_pass=True beats_baseline=True best_beats_baseline=True
+[17:28:04] wins/ties/losses are learned vs the other player, per graph (lower cost wins); gaps are to the proven optimum, else to the best cost known
+[17:28:04]   planted: graphs=50 proven=10 learned 0.83% greedy 4.49% greedy_best6 4.08% baseline 186.5%
+[17:28:04] N21 PASSED (n21_cevs)

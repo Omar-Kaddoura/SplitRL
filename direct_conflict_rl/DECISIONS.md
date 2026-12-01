@@ -395,3 +395,25 @@ the ILP fails). 2-club likely wins (it did on planted graphs at 50-100).
 Split-only is uncertain: it must get below the cover's ~5%, and against the
 randomised cover at equal time it will probably not win.
 Run: `scripts/n20.sh` (about 6 h); results `results/n20_compare.md`.
+
+*N20 result (2026-12-01, PC, commit 78823cd, `results/n20_compare.md`):* on
+overlapping-cluster graphs CEVS beats GHCEVS 100/0/0 at 30-60 (gap 1.7% vs
+184%) and 49/0/1 at 60-120 (9.4%, best-of-5 6.2%, vs 181%); the cover ILP did
+not solve 52/100 and 40/50 of those graphs. 2-club beats 2CCEDVS 85/5/10 at
+30-60 (2.1% vs 37.6%) and 36/2/12 at 60-120 (2.8% vs 18.6%). Split-only loses
+0/0/100 and 0/0/50 (27.6% / 30.4% vs the cover's 4.2% / 3.7%): validation
+dropped from 124% to 33% in 15 min, then stayed near 30% for 4 h; the safe
+reduction did not fix it. CEVS at 60-120 only ties the in-game greedy
+(24/3/23). Script bug: `nproc` honours OMP_NUM_THREADS=1, so it ran 2 runs at a
+time instead of 3 (12 h). Name: the agent is called **SplitRL** (user,
+2026-12-01).
+
+## N21: SplitRL on bigger overlapping-cluster graphs (2026-12-01, user decision)
+CEVS and 2-club only (the problems where SplitRL wins). Same condition as N20;
+train 210 min at 60-120 vertices from the N20 networks (eps from 0.15, replay
+40000); test 50 graphs at 60-120 (best of 1 + 4 sampled runs) and 30 graphs at
+120-200 without training at that size (best of 1 + 2). Goal: close the CEVS
+tie with the in-game greedy at 60-120 and show the wins at 120-200. The 2-club
+GPU count now falls back to the CPU if the GPU runs out of memory (two runs
+share it). `n20_compare.py` takes --prefix/--problems/--sizes (output for N20
+unchanged apart from headings). Run: `scripts/n21.sh` (about 8 h).

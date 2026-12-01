@@ -11,6 +11,7 @@ writes results/n20_compare.md:
 Gaps: % above the proven optimum, else above the best cost known.
 Run: python3 -m experiments.n20_compare
 """
+import argparse
 import csv
 
 from experiments import ROOT, log
@@ -35,10 +36,21 @@ def wtl(t, mine, other):
 
 
 def main():
+    global PROBLEMS, SIZES
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--prefix", default="n20")
+    ap.add_argument("--problems", default=",".join(PROBLEMS))
+    ap.add_argument("--sizes", default=None, help='e.g. "60-120 (trained),120-200 (not trained)"')
+    args = ap.parse_args()
+    PROBLEMS = tuple(args.problems.split(","))
+    if args.sizes:
+        a, b = args.sizes.split(",")
+        SIZES = (("", a), ("_big", b))
+    X = args.prefix
     R = ROOT / "results"
-    out = ["# N20: one RL framework, three problems, overlapping-cluster graphs", "",
+    out = [f"# {X.upper()}: SplitRL, one framework, overlapping-cluster graphs", "",
            "Graphs: planted overlapping clusters (size 5-10, overlap 0.2-0.4, 10-20% of in-cluster edges missing, "
-           "0.5-1.5 noise edges per vertex). Trained at 30-60 vertices; 60-120 = the same network, not trained at that size.",
+           f"0.5-1.5 noise edges per vertex). Sizes: {SIZES[0][1]}; {SIZES[1][1]}.",
            "Gaps: % above the proven optimum, else above the best cost known. W/T/L = per graph, lower cost wins.",
            "learned = one greedy run of the network; best-k = best of that run and k sampled runs.", "",
            "| problem | vertices | graphs (exact solved) | learned | best-k | in-game greedy | baseline "
@@ -46,7 +58,7 @@ def main():
            "|" + "---|" * 10]
     for p in PROBLEMS:
         for suffix, size in SIZES:
-            s = (rows(R / f"n20_{p}{suffix}_summary.csv") or [None])[0]
+            s = (rows(R / f"{X}_{p}{suffix}_summary.csv") or [None])[0]
             if not s:
                 out.append(f"| {p} | {size} | missing | | | | | | | |")
                 continue
@@ -59,7 +71,7 @@ def main():
                 f"/ {s['baseline_seconds_per_graph']} |")
     out += ["", "## Split-only: randomised clique cover with the same time per graph as learned best-k", ""]
     for suffix, size in SIZES:
-        s = (rows(R / f"n20_splitonly{suffix}_summary.csv") or [None])[0]
+        s = (rows(R / f"{X}_splitonly{suffix}_summary.csv") or [None])[0]
         if s and s.get("baseline_rnd_gap", "") != "":
             out.append(f"- {size}: randomised cover {s['baseline_rnd_gap']}% vs learned best-k "
                        f"{s['learned_best_gap']}%; best-k vs randomised cover {s['best_vs_baseline_rnd']} "
@@ -67,21 +79,21 @@ def main():
     out += ["", "## Graphs the exact method did not solve within its limit (2-club: no exact method)", ""]
     for p in PROBLEMS:
         for suffix, size in SIZES:
-            t = [r for r in rows(R / f"n20_{p}{suffix}_test.csv") if r["proven"] == "0"]
+            t = [r for r in rows(R / f"{X}_{p}{suffix}_test.csv") if r["proven"] == "0"]
             if t:
                 out.append(f"- {p} {size}: {len(t)} graphs; learned vs baseline {wtl(t, 'learned', 'baseline')}; "
                            f"best-k vs baseline {wtl(t, 'learned_best', 'baseline')}")
-    out += ["", "## Validation gap (%) during training at 30-60 vertices (reference: best of greedy, random, baseline)", "",
-            "| eval | cevs | splitonly | twoclub |", "|---|---|---|---|"]
-    curves = {p: rows(R / f"n20_{p}_curve.csv") for p in PROBLEMS}
+    out += ["", f"## Validation gap (%) during training at {SIZES[0][1]} (reference: best of greedy, random, baseline)", "",
+            "| eval | " + " | ".join(PROBLEMS) + " |", "|---|" + "---|" * len(PROBLEMS)]
+    curves = {p: rows(R / f"{X}_{p}_curve.csv") for p in PROBLEMS}
     for i in range(max((len(c) for c in curves.values()), default=0)):
         cells = [f"{c[i]['val_gap']} (min {c[i]['minutes']}, {c[i]['env_steps']} steps)" if i < len(c) else ""
                  for c in (curves[p] for p in PROBLEMS)]
         out.append(f"| {i} | " + " | ".join(cells) + " |")
     text = "\n".join(out) + "\n"
-    (R / "n20_compare.md").write_text(text)
+    (R / f"{X}_compare.md").write_text(text)
     print(text)
-    log("wrote results/n20_compare.md")
+    log(f"wrote results/{X}_compare.md")
 
 
 if __name__ == "__main__":

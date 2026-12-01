@@ -193,12 +193,16 @@ def far_pair_counts(As):
     if dev is None or K * N ** 3 < GPU_MIN_WORK:
         return far_pairs(As).sum((1, 2)) // 2
     import torch
-    A = torch.from_numpy(np.ascontiguousarray(As > 0)).to(dev).float()
-    A2 = torch.bmm(A, A)
-    A3 = torch.bmm(A2, A)
-    eye = torch.eye(N, dtype=torch.bool, device=dev)[None]
-    far = (A3 > 0) & ~((A > 0) | (A2 > 0) | eye)
-    return (far.sum((1, 2)) // 2).cpu().numpy()
+    try:
+        A = torch.from_numpy(np.ascontiguousarray(As > 0)).to(dev).float()
+        A2 = torch.bmm(A, A)
+        A3 = torch.bmm(A2, A)
+        eye = torch.eye(N, dtype=torch.bool, device=dev)[None]
+        far = (A3 > 0) & ~((A > 0) | (A2 > 0) | eye)
+        return (far.sum((1, 2)) // 2).cpu().numpy()
+    except torch.cuda.OutOfMemoryError:          # GPU shared by parallel runs: same count on the CPU (N21)
+        torch.cuda.empty_cache()
+        return far_pairs(As).sum((1, 2)) // 2
 
 
 def far_pairs(As):

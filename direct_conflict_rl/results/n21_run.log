@@ -139,3 +139,19 @@ learned = one greedy run of the network; best-k = best of that run and k sampled
 | 9 | 0.639 (min 180.0, 2089472 steps) | -27.023 (min 180.0, 485488 steps) |
 | 10 | 1.676 (min 200.0, 2315632 steps) | -28.247 (min 200.0, 533648 steps) |
 | 11 | -0.257 (min 210.0, 2429056 steps) | -26.852 (min 210.0, 558368 steps) |
+Created autostash: 06dd6b2
+error: Your local changes to the following files would be overwritten by checkout:
+	direct_conflict_rl/results/n21_run.log
+Please commit your changes or stash them before you switch branches.
+Aborting
+Applied autostash.
+error: could not detach HEAD
+To https://github.com/Omar-Kaddoura/rl-vertex-splitting
+ ! [rejected]        direct-conflict-rl -> direct-conflict-rl (non-fast-forward)
+error: failed to push some refs to 'https://github.com/Omar-Kaddoura/rl-vertex-splitting'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+[23:27] PUSH FAILED (results are committed locally)
+ALL DONE [23:27]

@@ -1,0 +1,42 @@
+[09:42:06] twoclub: 51 real graphs with something to fix
+[09:42:06] exact method done (0 s), proven 0
+[10:14:07] baselines and greedy done
+[W1202 11:07:55.729042165 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 394264576 bytes (free: 0, total: 21463826432).
+[W1202 11:15:01.729756959 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 553648128 bytes (free: 0, total: 21463826432).
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/omarkadd/rl-vertex-splitting/direct_conflict_rl/experiments/real_eval.py", line 233, in <module>
+    main()
+    ~~~~^^
+  File "/home/omarkadd/rl-vertex-splitting/direct_conflict_rl/experiments/real_eval.py", line 229, in main
+    run_problem(args)
+    ~~~~~~~~~~~^^^^^^
+  File "/home/omarkadd/rl-vertex-splitting/direct_conflict_rl/experiments/real_eval.py", line 145, in run_problem
+    more, msecs = play_all(args.temp, 1000 + s)
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omarkadd/rl-vertex-splitting/direct_conflict_rl/experiments/real_eval.py", line 129, in play_all
+    envs = play_batch(agent, [make_game(problem, G, BF[problem]) for _, _, G in part], temp=temp)
+  File "/home/omarkadd/rl-vertex-splitting/direct_conflict_rl/src/direct_conflict_rl/dqn.py", line 160, in play_batch
+    acts = agent.act([compact(e.observe()) for e in live], eps, temps)
+                              ~~~~~~~~~^^
+  File "/home/omarkadd/rl-vertex-splitting/direct_conflict_rl/src/direct_conflict_rl/game.py", line 296, in observe
+    "glob": glob, "cand": self.candidates()}
+                          ~~~~~~~~~~~~~~~^^
+  File "/home/omarkadd/rl-vertex-splitting/direct_conflict_rl/src/direct_conflict_rl/game.py", line 247, in candidates
+    dconf = np.asarray(self.candidate_dconf(kind, a, b, S1, S2, n1, n2, e), dtype=np.int64)
+                       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omarkadd/rl-vertex-splitting/direct_conflict_rl/src/direct_conflict_rl/game.py", line 136, in candidate_dconf
+    return self.dconf_recount(kind, a, b, S1, S2)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/omarkadd/rl-vertex-splitting/direct_conflict_rl/src/direct_conflict_rl/game.py", line 197, in dconf_recount
+    out[rows] = self.count_conflicts(self.after_batch(kind, a, b, S1, S2, rows)).astype(np.int64)
+                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/omarkadd/rl-vertex-splitting/direct_conflict_rl/src/direct_conflict_rl/problems.py", line 236, in count_conflicts
+    return far_pair_counts(As)
+  File "/home/omarkadd/rl-vertex-splitting/direct_conflict_rl/src/direct_conflict_rl/problems.py", line 202, in far_pair_counts
+    return (far.sum((1, 2)) // 2).cpu().numpy()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+

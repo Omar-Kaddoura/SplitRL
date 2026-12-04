@@ -1,0 +1,4 @@
+[09:42:06] cevs: 59 real graphs with something to fix
+[10:04:10] exact method done (1323 s), proven 10
+[10:15:47] baselines and greedy done
+[13:53:35] wrote /home/omarkadd/rl-vertex-splitting/direct_conflict_rl/results/real_n21_cevs.csv

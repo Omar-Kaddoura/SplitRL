@@ -436,3 +436,12 @@ promising; for 2-club the dense graphs are nearly 2-clubs and 2CCEDVS is
 strong (18-30 edits vs the greedy's 135-403), the hardest case. PACE graphs
 with 121-200 vertices (up to 13,000 edges) are left out for time. Run:
 `scripts/real.sh` (N20 networks; again with TAG=n21 after N21).
+
+### N22 run note (2026-12-04)
+First run (TAG=n21): CEVS finished (59 graphs, ILP proved 10) but was not pushed yet; 2-club crashed twice with
+`torch.AcceleratorError: CUDA error: out of memory` in `far_pair_counts` (the N21 fallback only caught
+`torch.cuda.OutOfMemoryError`; dense real graphs give large candidate batches); split-only still running after
+2.6 days (its in-game greedy alone took 9 h on the dense PACE graphs). Fix: the GPU distance-3 count now runs in
+chunks of at most FAR_CHUNK_BYTES (500 MB) and falls back to the CPU on any out-of-memory error, per chunk
+(test: chunked count = numpy count). Decision: stop split-only on real graphs (it loses on synthetic graphs
+already, and it does not finish), keep CEVS, rerun 2-club alone with best of 1 + 2.

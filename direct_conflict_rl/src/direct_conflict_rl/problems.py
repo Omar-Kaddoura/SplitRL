@@ -165,6 +165,7 @@ class SplitOnlyGame(ConflictEnv):
 # ==================================================================== 2-club
 _FAR_DEVICE = "unset"
 GPU_MIN_WORK = 2e7          # K * N^3 above which the GPU pays for the copy
+FAR_CHUNK_BYTES = 5e8       # GPU memory per chunk of the distance-3 count (N22: OOM on real graphs)
 
 
 def far_device():
@@ -186,23 +187,38 @@ def far_device():
 
 def far_pair_counts(As):
     """[K] number of pairs at distance exactly 3 per graph. On the GPU for big
-    batches (M3: 100-200 vertices). Exact on both paths: only zero / non-zero
-    of walk counts (< 2**24) is used."""
+    batches (M3: 100-200 vertices), in chunks of at most FAR_CHUNK_BYTES of GPU
+    memory. Exact on both paths: only zero / non-zero of walk counts (< 2**24) is used.
+    Out of GPU memory (shared GPU, dense real graphs: N22): the same count on the CPU."""
     K, N = As.shape[0], As.shape[1]
     dev = far_device()
     if dev is None or K * N ** 3 < GPU_MIN_WORK:
         return far_pairs(As).sum((1, 2)) // 2
     import torch
-    try:
-        A = torch.from_numpy(np.ascontiguousarray(As > 0)).to(dev).float()
-        A2 = torch.bmm(A, A)
-        A3 = torch.bmm(A2, A)
-        eye = torch.eye(N, dtype=torch.bool, device=dev)[None]
-        far = (A3 > 0) & ~((A > 0) | (A2 > 0) | eye)
-        return (far.sum((1, 2)) // 2).cpu().numpy()
-    except torch.cuda.OutOfMemoryError:          # GPU shared by parallel runs: same count on the CPU (N21)
-        torch.cuda.empty_cache()
-        return far_pairs(As).sum((1, 2)) // 2
+    step = max(1, int(FAR_CHUNK_BYTES // (24 * N * N)))   # ~3 float + 3 bool [N, N] per graph
+    out = np.empty(K, dtype=np.int64)
+    eye = None
+    for i in range(0, K, step):
+        part = As[i:i + step]
+        try:
+            if eye is None:
+                eye = torch.eye(N, dtype=torch.bool, device=dev)[None]
+            A = torch.from_numpy(np.ascontiguousarray(part > 0)).to(dev).float()
+            A2 = torch.bmm(A, A)
+            A3 = torch.bmm(A2, A)
+            far = (A3 > 0) & ~((A > 0) | (A2 > 0) | eye)
+            out[i:i + step] = (far.sum((1, 2)) // 2).cpu().numpy()
+            del A, A2, A3, far
+        except RuntimeError as err:               # torch.cuda.OutOfMemoryError / torch.AcceleratorError
+            if "out of memory" not in str(err).lower():
+                raise
+            A = A2 = A3 = far = None
+            try:
+                torch.cuda.empty_cache()
+            except RuntimeError:
+                pass
+            out[i:i + step] = far_pairs(part).sum((1, 2)) // 2
+    return out
 
 
 def far_pairs(As):

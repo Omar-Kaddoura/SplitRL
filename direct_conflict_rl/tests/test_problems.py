@@ -81,13 +81,16 @@ def test_far_pair_counts_torch_path():
     As = np.triu(As, 1)
     As = As + As.transpose(0, 2, 1)
     ref = far_pairs(As).sum((1, 2)) // 2
-    old = (P._FAR_DEVICE, P.GPU_MIN_WORK)
+    old = (P._FAR_DEVICE, P.GPU_MIN_WORK, P.FAR_CHUNK_BYTES)
     try:
         P._FAR_DEVICE, P.GPU_MIN_WORK = "cpu", 0
         got = P.far_pair_counts(As)
+        P.FAR_CHUNK_BYTES = 24 * 30 * 30 * 7          # chunks of 7 graphs (last one shorter)
+        chunked = P.far_pair_counts(As)
     finally:
-        P._FAR_DEVICE, P.GPU_MIN_WORK = old
+        P._FAR_DEVICE, P.GPU_MIN_WORK, P.FAR_CHUNK_BYTES = old
     assert np.array_equal(np.asarray(got, dtype=np.int64), np.asarray(ref, dtype=np.int64))
+    assert np.array_equal(np.asarray(chunked, dtype=np.int64), np.asarray(ref, dtype=np.int64))
     assert ref.sum() > 0
 
 

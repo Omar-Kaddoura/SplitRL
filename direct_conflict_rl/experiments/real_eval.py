@@ -3,7 +3,7 @@
 Graphs:
   PACE 2021 Cluster Editing exact-track instances with nmin <= n <= nmax (built
   from real data: action-sequence similarity graphs and the Jena set), fetched by
-  ../ghcevs_improvement/scripts/get_pace2021.sh (not in git, licence);
+  ../ghcevs_improvement/scripts/get_pace2021.sh (not in git, licence; pace.py);
   four classic social networks shipped with networkx: Zachary's karate club,
   Les Miserables, Florentine families, Davis southern women.
 Per problem and graph: the exact method (ILP, time limit; none for 2-club), the
@@ -29,32 +29,17 @@ import numpy as np
 import torch
 
 from experiments import ROOT, append_row, log
+from experiments.pace import pace_graphs
 from experiments.train import exact as exact_job, gap, load_weights, sign_test
 from direct_conflict_rl.dqn import Agent, play_batch
 from direct_conflict_rl.policies import GreedyPolicy, run_episode
 from direct_conflict_rl.problems import BASELINE_NAME, baseline, make_game
 from direct_conflict_rl.verify import verify_episode
 
-PACE = ROOT.parent / "ghcevs_improvement" / "data" / "pace2021"
 BF = {"cevs": 1.0, "splitonly": 2.0, "twoclub": 1.0}
 SOCIAL = (("karate club", nx.karate_club_graph), ("Les Miserables", nx.les_miserables_graph),
           ("Florentine families", nx.florentine_families_graph),
           ("Davis southern women", nx.davis_southern_women_graph))
-
-
-def load_gr(path):
-    """PACE .gr: 'p cep n m', then 1-based edges."""
-    G = nx.Graph()
-    with open(path) as f:
-        for line in f:
-            t = line.split()
-            if not t or t[0] == "c":
-                continue
-            if t[0] == "p":
-                G.add_nodes_from(range(int(t[2])))
-            else:
-                G.add_edge(int(t[0]) - 1, int(t[1]) - 1)
-    return G
 
 
 def plain(G):
@@ -66,16 +51,11 @@ def plain(G):
     return H
 
 
-def real_graphs(nmin, nmax):
-    out = []
-    meta = list(csv.DictReader(open(PACE / "pace-exact.csv")))
-    for r in meta:
-        n = int(r["n"])
-        if nmin <= n <= nmax:
-            fam = r["original instance"].split("/")[2].replace("_converted", "").replace("_", "-")
-            out.append((r["file"].replace(".gr", ""), f"PACE {fam}", load_gr(PACE / "exact" / r["file"])))
-    for name, fn in SOCIAL:
-        out.append((name, "social", plain(fn())))
+def real_graphs(nmin, nmax, split="all"):
+    """PACE graphs of the split (pace.py) + the social networks (test graphs only)."""
+    out = pace_graphs(nmin, nmax, split)
+    if split in ("all", "test"):
+        out += [(name, "social", plain(fn())) for name, fn in SOCIAL]
     return out
 
 
@@ -218,6 +198,8 @@ def main():
     ap.add_argument("--samples", type=int, default=4)
     ap.add_argument("--temp", type=float, default=0.5)
     ap.add_argument("--chunk", type=int, default=8, help="graphs played together (GPU memory)")
+    ap.add_argument("--split", default="all", choices=("all", "train", "test"),
+                    help="N23: PACE half (pace.py); social networks are test graphs")
     ap.add_argument("--limit", type=int, default=0, help="first N graphs only (dry runs)")
     ap.add_argument("--summary", action="store_true")
     args = ap.parse_args()

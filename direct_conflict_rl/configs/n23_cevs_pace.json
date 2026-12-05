@@ -1,0 +1,52 @@
+{
+  "_comment": "N23: fine-tune the N21 CEVS network on the TRAIN half of the real PACE 2021 graphs (20-120 vertices, experiments/pace.py; random induced subgraphs keeping 70-100% of the vertices), 240 min; validation = 8 graphs from the train half; no synthetic test: the held-out TEST half + 4 social networks are played by experiments.real_eval --split test and compared with the N21 network by experiments.n23_compare.",
+  "name": "n23_cevs_pace",
+  "milestone": "N23",
+  "n_min": 20,
+  "n_max": 120,
+  "families": [
+    {
+      "family": "pace",
+      "split": "train",
+      "nmin": 20,
+      "nmax": 120,
+      "sub": [
+        0.7,
+        1.0
+      ]
+    }
+  ],
+  "budget_factor": 1.0,
+  "envs": 16,
+  "batch_size": 64,
+  "replay": 15000,
+  "warmup": 2000,
+  "learn_every": 1,
+  "lr": 0.0003,
+  "gamma": 1.0,
+  "n_step": 3,
+  "target_every": 1000,
+  "grad_clip": 10.0,
+  "eps_start": 0.1,
+  "eps_end": 0.05,
+  "eps_frac": 0.5,
+  "hidden": 64,
+  "rounds": 3,
+  "val_graphs": 8,
+  "test_graphs": 0,
+  "eval_every_minutes": 30,
+  "minutes": 240,
+  "exact_seconds": 30,
+  "exact_max_candidates": 200000,
+  "set_workers": 3,
+  "device": "auto",
+  "threads": 2,
+  "seed": 0,
+  "problem": "cevs",
+  "reference_runs": 2,
+  "val_ref_baseline": true,
+  "samples": 4,
+  "sample_temp": 0.5,
+  "baseline_rnd_cap": 30.0,
+  "init_from": "checkpoints/n21_cevs/best.pt"
+}

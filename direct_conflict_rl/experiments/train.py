@@ -72,13 +72,39 @@ def draw(rng, v):
     return float(rng.uniform(lo, hi))
 
 
+_PACE = {}
+
+
+def pace_sample(rng, spec):
+    """N23: a PACE graph of the split (experiments/pace.py), as a random induced
+    subgraph keeping a fraction `sub` = [lo, hi] of its vertices (1.0 = whole graph)."""
+    import networkx as nx
+    key = (spec.get("nmin", 20), spec.get("nmax", 120), spec.get("split", "train"))
+    if key not in _PACE:
+        from experiments.pace import pace_graphs
+        _PACE[key] = [G for _, _, G in pace_graphs(*key)]
+    graphs = _PACE[key]
+    G = graphs[int(rng.integers(len(graphs)))]
+    lo, hi = spec.get("sub", [1.0, 1.0])
+    keep = draw(rng, [float(lo), float(hi)])
+    n = G.number_of_nodes()
+    k = max(10, int(round(keep * n)))
+    if k < n:
+        nodes = sorted(int(v) for v in rng.choice(n, size=k, replace=False))
+        G = nx.convert_node_labels_to_integers(G.subgraph(nodes))
+    return G
+
+
 def sample_graph(rng, cfg):
     """A random training/validation/test graph that still has a conflict."""
     while True:
         spec = cfg["families"][int(rng.integers(len(cfg["families"])))]
-        params = {k: draw(rng, v) for k, v in spec.items() if k != "family"}
-        n = int(rng.integers(cfg["n_min"], cfg["n_max"] + 1))
-        G = make(spec["family"], int(rng.integers(1 << 30)), n=n, **params).graph
+        if spec["family"] == "pace":
+            G = pace_sample(rng, spec)
+        else:
+            params = {k: draw(rng, v) for k, v in spec.items() if k != "family"}
+            n = int(rng.integers(cfg["n_min"], cfg["n_max"] + 1))
+            G = make(spec["family"], int(rng.integers(1 << 30)), n=n, **params).graph
         if not make_game(cfg.get("problem", "cevs"), G).done:
             return spec["family"], G
 
@@ -424,6 +450,9 @@ def main():
         f"random {st.mean(gap(g['random_mean'], g['opt']) for g in val):.1f}%")
 
     train(cfg, agent, val, ckdir, device)
+    if not cfg.get("test_graphs"):
+        log("no synthetic test set (N23: the held-out real graphs are tested by experiments.real_eval)")
+        return
     agent.load_state_dict(torch.load(ckdir / "best.pt", map_location=device, weights_only=False)["agent"])
     log("testing the best checkpoint")
     test(cfg, agent, f"warm {cfg['init_from']}" if cfg.get("init_from") else "random weights")

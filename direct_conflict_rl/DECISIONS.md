@@ -445,3 +445,19 @@ First run (TAG=n21): CEVS finished (59 graphs, ILP proved 10) but was not pushed
 chunks of at most FAR_CHUNK_BYTES (500 MB) and falls back to the CPU on any out-of-memory error, per chunk
 (test: chunked count = numpy count). Decision: stop split-only on real graphs (it loses on synthetic graphs
 already, and it does not finish), keep CEVS, rerun 2-club alone with best of 1 + 2.
+
+## N23: fine-tune SplitRL on half of the real graphs (2026-12-05, user decision)
+N22 result (CEVS, N21 network, 59 real graphs): SplitRL best of 1 + 4 is 89.0% above the best known, GHCEVS 153.6%,
+the in-game greedy 15.5%; SplitRL vs GHCEVS 33/1/25 (p=0.36): no transfer from the synthetic graphs (the real
+graphs are dense and need ~1000-2000 edits). Decision: fine-tune the N21 CEVS network on half of the PACE graphs and
+test on the other half (the fair test of "trained for real-like graphs").
+- Split (experiments/pace.py): the 55 PACE exact-track graphs with 20-120 vertices in (n, m, file) order alternate
+  test, train: 27 train, 28 test, same sizes in both. The 4 social networks are test graphs (32 test graphs in all).
+- Training (configs/n23_cevs_pace.json): 240 min from checkpoints/n21_cevs/best.pt on the train half, each episode
+  a random induced subgraph keeping 70-100% of the vertices (more variety from 27 graphs); eps 0.1 -> 0.05,
+  replay 15000 (dense states), validation 8 graphs from the train half (checkpoint choice only); no synthetic test.
+- Test: experiments.real_eval --split test (best of 1 + 4, as N22), experiments.n23_compare against the N21
+  network's N22 rows on the same graphs; reference = proven optimum, else best known in either run.
+- Pass: fine-tuned SplitRL beats GHCEVS on the held-out graphs (sign test p < 0.05). Stretch: it beats the in-game
+  greedy (9.8% on these 32 graphs; the N21 network: 84.7%).
+- Script: scripts/n23.sh (about 7 h; can run next to the 2-club real-data run).

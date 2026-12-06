@@ -17,3 +17,18 @@ exact059 n=121: GHCEVS 2184 greedy  (best5 ) | base 1092 best10 1090 same-time 1
 | exact068 (PACE jena) | 139 | 4513 | - | 4883 |  |  | 668 | 667 | 654 |  | 639 | 639 |
 | exact074 (PACE action-seq) | 140 | 5550 | - | 5579 |  |  | 717 | 717 | 717 |  | 1146 | 1013 |
 | exact087 (PACE action-seq) | 160 | 9200 | - | 9264 |  |  | 16550 | 15493 | 15493 |  | 7387 | 6983 |
+Created autostash: 50757ab
+Applied autostash.
+[18:22] results pushed
+STEP 1 DONE [18:22]
+== [18:22] step 2: in-game greedy (log results/n25_eval_greedy.log) ==
+exact087 n=160: GHCEVS 9264 greedy 16639 (best5 16159) | base 16550 best10 15493 same-time 15493 (10 runs) | N24 7387 best10 6983 (22236 s) | ILP 
+exact074 n=140: GHCEVS 5579 greedy 718 (best5 717) | base 717 best10 717 same-time 717 (12 runs) | N24 1146 best10 1013 (554 s) | ILP 
+exact068 n=139: GHCEVS 4883 greedy 636 (best5 635) | base 668 best10 667 same-time 654 (17 runs) | N24 639 best10 639 (409 s) | ILP 
+exact064 n=129: GHCEVS 3951 greedy 4124 (best5 803) | base 821 best10 821 same-time 820 (14 runs) | N24 827 best10 826 (301 s) | ILP 
+exact059 n=121: GHCEVS 2184 greedy 1093 (best5 1088) | base 1092 best10 1090 same-time 1090 (12 runs) | N24 1151 best10 1123 (322 s) | ILP 
+| exact059 (PACE jena) | 121 | 2174 | - | 2184 | 1093 | 1088 | 1092 | 1090 | 1090 |  | 1151 | 1123 |
+| exact064 (PACE jena) | 129 | 3882 | - | 3951 | 4124 | 803 | 821 | 821 | 820 |  | 827 | 826 |
+| exact068 (PACE jena) | 139 | 4513 | - | 4883 | 636 | 634 | 668 | 667 | 654 |  | 639 | 639 |
+| exact074 (PACE action-seq) | 140 | 5550 | - | 5579 | 718 | 717 | 717 | 717 | 717 |  | 1146 | 1013 |
+| exact087 (PACE action-seq) | 160 | 9200 | - | 9264 | 16639 | 16159 | 16550 | 15493 | 15493 |  | 7387 | 6983 |

@@ -1,0 +1,19 @@
+== [11:34] check ==
+{"ckpt": "e10", "delta": 0.0, "bias": [0.1, 0.0, 0.0], "val_score": 0.8919, "val_total": 3828, "base_total": 4408, "base_best5_total": 4277, "greedy_total": 7667}
+== [11:34] smoke: 1 graph, 1 game per player ==
+exact059 n=121: GHCEVS 2184 greedy  (best5 ) | base 1092 best10 1092 same-time 1092 (1 runs) | N24 1151 best10 1151 (7 s) | ILP 
+| exact059 (PACE jena) | 121 | 2174 | - | 2184 |  |  | 1092 | 1092 | 1092 |  | 1151 | 1151 |
+exact059 n=121: GHCEVS 2184 greedy 1093 (best5 1093) | base 1092 best10 1092 same-time 1092 (1 runs) | N24 1151 best10 1151 (7 s) | ILP 
+| exact059 (PACE jena) | 121 | 2174 | - | 2184 | 1093 | 1093 | 1092 | 1092 | 1092 |  | 1151 | 1151 |
+SMOKE PASSED
+== [11:34] step 1: SplitRL, base greedy, GHCEVS (log results/n25_eval_quick.log) ==
+exact087 n=160: GHCEVS 9264 greedy  (best5 ) | base 16550 best10 15493 same-time 15493 (10 runs) | N24 7387 best10 6983 (22236 s) | ILP 
+exact074 n=140: GHCEVS 5579 greedy  (best5 ) | base 717 best10 717 same-time 717 (12 runs) | N24 1146 best10 1013 (554 s) | ILP 
+exact068 n=139: GHCEVS 4883 greedy  (best5 ) | base 668 best10 667 same-time 654 (17 runs) | N24 639 best10 639 (409 s) | ILP 
+exact064 n=129: GHCEVS 3951 greedy  (best5 ) | base 821 best10 821 same-time 820 (14 runs) | N24 827 best10 826 (301 s) | ILP 
+exact059 n=121: GHCEVS 2184 greedy  (best5 ) | base 1092 best10 1090 same-time 1090 (12 runs) | N24 1151 best10 1123 (322 s) | ILP 
+| exact059 (PACE jena) | 121 | 2174 | - | 2184 |  |  | 1092 | 1090 | 1090 |  | 1151 | 1123 |
+| exact064 (PACE jena) | 129 | 3882 | - | 3951 |  |  | 821 | 821 | 820 |  | 827 | 826 |
+| exact068 (PACE jena) | 139 | 4513 | - | 4883 |  |  | 668 | 667 | 654 |  | 639 | 639 |
+| exact074 (PACE action-seq) | 140 | 5550 | - | 5579 |  |  | 717 | 717 | 717 |  | 1146 | 1013 |
+| exact087 (PACE action-seq) | 160 | 9200 | - | 9264 |  |  | 16550 | 15493 | 15493 |  | 7387 | 6983 |

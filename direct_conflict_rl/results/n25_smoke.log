@@ -1,0 +1,80 @@
+[11:34:27] N24 dense: 1 real graphs, checkpoint /home/omarkadd/rl-vertex-splitting/direct_conflict_rl/checkpoints/n24_api/best.pt, K=1, temp=1.0, delta=0.0, bias=(0.1, 0.0, 0.0)
+[11:34:39] phase 1 done (3 games, 0.2 min)
+[11:34:39] phase 2 done (0 more base games, 0.2 min in all)
+[11:34:40] exact059 n=121: GHCEVS 2184 greedy  (best5 ) | base 1092 best10 1092 same-time 1092 (1 runs) | N24 1151 best10 1151 (7 s) | ILP 
+# N24: SplitRL (rollout-trained network) on held-out real graphs
+
+CEVS on held-out real graphs, never used for training or for choosing anything (test set: the TEST half of the PACE 2021 graphs with 20-120 vertices + 4 social networks; training: crops of 21 train-half graphs; 6 other train-half graphs chose the checkpoint and the margin). Every game ran on one CPU core.
+Gap = % above the proven optimum (ILP, 60 s), else above the best cost known among all players. W/T/L = per graph, lower cost wins; p = two-sided sign test. Base = the in-game greedy with an add penalty (tuned on the train half), the player SplitRL N24 learned to improve.
+
+## Gap to the reference (mean over graphs)
+
+| graphs | count | proven | GHCEVS (published) | in-game greedy | greedy best of 5 | greedy best of 10 | SplitRL N21 best of 5 (N22) | base greedy | base best of 5 | base best of 10 | base, same time as SplitRL best of 10 | greedy best of 5 + base best of 5 | **SplitRL N24 one run** | **SplitRL N24 best of 5** | **SplitRL N24 best of 10** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 1 | 0 | 100.00% | - | - | - | - | 0.00% | 0.00% | 0.00% | 0.00% | - | 5.40% | 5.40% | 5.40% |
+| PACE jena | 1 | 0 | 100.00% | - | - | - | - | 0.00% | 0.00% | 0.00% | 0.00% | - | 5.40% | 5.40% | 5.40% |
+
+## Total cost over the graphs (sum of operations)
+
+| graphs | GHCEVS (published) | in-game greedy | greedy best of 5 | greedy best of 10 | SplitRL N21 best of 5 (N22) | base greedy | base best of 5 | base best of 10 | base, same time as SplitRL best of 10 | greedy best of 5 + base best of 5 | **SplitRL N24 one run** | **SplitRL N24 best of 5** | **SplitRL N24 best of 10** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 2184 | - | - | - | - | 1092 | 1092 | 1092 | 1092 | - | 1151 | 1151 | 1151 |
+| PACE jena | 2184 | - | - | - | - | 1092 | 1092 | 1092 | 1092 | - | 1151 | 1151 | 1151 |
+
+## Per graph wins / ties / losses (SplitRL N24 first)
+
+| graphs | best10 vs base best10 | best10 vs base same time | best10 vs greedy best10 | best10 vs greedy+base 5+5 | best10 vs GHCEVS | best10 vs N21 best5 | one run vs base | one run vs greedy | one run vs GHCEVS |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all | 0/0/1 (p=1) | 0/0/1 (p=1) | 0/0/0 (p=1) | 0/0/0 (p=1) | 1/0/0 (p=1) | 0/0/0 (p=1) | 0/0/1 (p=1) | 0/0/0 (p=1) | 1/0/0 (p=1) |
+| PACE jena | 0/0/1 (p=1) | 0/0/1 (p=1) | 0/0/0 (p=1) | 0/0/0 (p=1) | 1/0/0 (p=1) | 0/0/0 (p=1) | 0/0/1 (p=1) | 0/0/0 (p=1) | 1/0/0 (p=1) |
+
+## Time per graph (one CPU core)
+
+GHCEVS 0.40 s, in-game greedy nan s, base 9.88 s, base best of 10 9.88 s, SplitRL N24 one run 6.62 s, best of 10 6.62 s; base same time: 1 runs per graph on average. Invalid SplitRL episodes: 0.
+
+## Per graph (cost = number of operations; * = proven optimum)
+
+| graph | n | m | ILP | GHCEVS | greedy | greedy best10 | base | base best10 | base same time | N21 best5 | SplitRL one run | SplitRL best10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| exact059 (PACE jena) | 121 | 2174 | - | 2184 |  |  | 1092 | 1092 | 1092 |  | 1151 | 1151 |
+
+[11:34:41] N24 dense: 1 real graphs, checkpoint /home/omarkadd/rl-vertex-splitting/direct_conflict_rl/checkpoints/n24_api/best.pt, K=1, temp=1.0, delta=0.0, bias=(0.1, 0.0, 0.0)
+[11:34:51] phase 1 done (1 games, 0.2 min)
+[11:34:51] phase 2 done (0 more base games, 0.2 min in all)
+[11:34:51] exact059 n=121: GHCEVS 2184 greedy 1093 (best5 1093) | base 1092 best10 1092 same-time 1092 (1 runs) | N24 1151 best10 1151 (7 s) | ILP 
+# N24: SplitRL (rollout-trained network) on held-out real graphs
+
+CEVS on held-out real graphs, never used for training or for choosing anything (test set: the TEST half of the PACE 2021 graphs with 20-120 vertices + 4 social networks; training: crops of 21 train-half graphs; 6 other train-half graphs chose the checkpoint and the margin). Every game ran on one CPU core.
+Gap = % above the proven optimum (ILP, 60 s), else above the best cost known among all players. W/T/L = per graph, lower cost wins; p = two-sided sign test. Base = the in-game greedy with an add penalty (tuned on the train half), the player SplitRL N24 learned to improve.
+
+## Gap to the reference (mean over graphs)
+
+| graphs | count | proven | GHCEVS (published) | in-game greedy | greedy best of 5 | greedy best of 10 | SplitRL N21 best of 5 (N22) | base greedy | base best of 5 | base best of 10 | base, same time as SplitRL best of 10 | greedy best of 5 + base best of 5 | **SplitRL N24 one run** | **SplitRL N24 best of 5** | **SplitRL N24 best of 10** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 1 | 0 | 100.00% | 0.09% | 0.09% | 0.09% | - | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 5.40% | 5.40% | 5.40% |
+| PACE jena | 1 | 0 | 100.00% | 0.09% | 0.09% | 0.09% | - | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 5.40% | 5.40% | 5.40% |
+
+## Total cost over the graphs (sum of operations)
+
+| graphs | GHCEVS (published) | in-game greedy | greedy best of 5 | greedy best of 10 | SplitRL N21 best of 5 (N22) | base greedy | base best of 5 | base best of 10 | base, same time as SplitRL best of 10 | greedy best of 5 + base best of 5 | **SplitRL N24 one run** | **SplitRL N24 best of 5** | **SplitRL N24 best of 10** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 2184 | 1093 | 1093 | 1093 | - | 1092 | 1092 | 1092 | 1092 | 1092 | 1151 | 1151 | 1151 |
+| PACE jena | 2184 | 1093 | 1093 | 1093 | - | 1092 | 1092 | 1092 | 1092 | 1092 | 1151 | 1151 | 1151 |
+
+## Per graph wins / ties / losses (SplitRL N24 first)
+
+| graphs | best10 vs base best10 | best10 vs base same time | best10 vs greedy best10 | best10 vs greedy+base 5+5 | best10 vs GHCEVS | best10 vs N21 best5 | one run vs base | one run vs greedy | one run vs GHCEVS |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all | 0/0/1 (p=1) | 0/0/1 (p=1) | 0/0/1 (p=1) | 0/0/1 (p=1) | 1/0/0 (p=1) | 0/0/0 (p=1) | 0/0/1 (p=1) | 0/0/1 (p=1) | 1/0/0 (p=1) |
+| PACE jena | 0/0/1 (p=1) | 0/0/1 (p=1) | 0/0/1 (p=1) | 0/0/1 (p=1) | 1/0/0 (p=1) | 0/0/0 (p=1) | 0/0/1 (p=1) | 0/0/1 (p=1) | 1/0/0 (p=1) |
+
+## Time per graph (one CPU core)
+
+GHCEVS 0.40 s, in-game greedy 8.14 s, base 9.88 s, base best of 10 9.88 s, SplitRL N24 one run 6.62 s, best of 10 6.62 s; base same time: 1 runs per graph on average. Invalid SplitRL episodes: 0.
+
+## Per graph (cost = number of operations; * = proven optimum)
+
+| graph | n | m | ILP | GHCEVS | greedy | greedy best10 | base | base best10 | base same time | N21 best5 | SplitRL one run | SplitRL best10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| exact059 (PACE jena) | 121 | 2174 | - | 2184 | 1093 | 1093 | 1092 | 1092 | 1092 |  | 1151 | 1151 |
+

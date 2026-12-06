@@ -525,3 +525,11 @@ checkpoints/n23_cevs_pace/last.pt). All choices below use the train half only; t
   greedy it learned from, but the in-game greedy with random ties and restarts is as good per graph (its restarts
   escape the addition chains). Next (N24 v2): labels from the cheaper of two finishing players (in-game greedy and
   base; parallel rollout), so the learned player improves on both.
+- Same number of runs (from results/n24_test.csv, no new runs): the cheaper of greedy best of 5 and base best of 5
+  (10 runs of two simple players) has mean gap 5.93% and total 15205; SplitRL N24 best of 10: 5.99%, 15916; per graph
+  13/1/18 (p=0.47). So on these real graphs the learned player is at the level of the best simple multi-start
+  heuristics, not above them; it is far above the published GHCEVS and the N21 network.
+- N24 v2 (scripts/n24_v2.sh): labels = the cheaper finish of the base player and the in-game greedy (parallel
+  rollout; the greedy finish stops as soon as it cannot win, api.run_capped). Round 1 (5,415 states): held-out
+  states, network move better than the base move in 7.7%, worse in 7.2%; validation 0.998 of the base cost (v1:
+  0.892). Round 2 (3,387 states from games of the round-1 v2 player; 8,339 training states): held-out, better than the base move in 10.8%, worse in 5.2%; validation 0.903. v1 (0.892) stays the final network, so the test graphs were used once only (v2 was not tested). The v1 test ran with the in-game greedy best of 5 (commit 79c09a7); n24_eval.py now also plays greedy best of 10 and the 5 + 5 mix.

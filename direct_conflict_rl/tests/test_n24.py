@@ -96,6 +96,18 @@ def test_huge_margin_plays_the_base_game():
         assert verify_episode(G, e)
 
 
+def test_parallel_rollout_labels_are_the_cheaper_finish():
+    from direct_conflict_rl.policies import BiasedGreedyPolicy
+    for G in graphs(8, seed=11, nmin=10, nmax=18):
+        e = make_game("cevs_top", G)
+        if e.done:
+            continue
+        one = rollout_costs(e, (0.1, 0, 0))
+        two = rollout_costs(e, (0.1, 0, 0), extra=((0, 0, 0),))
+        greedy_only = rollout_costs(e, (0, 0, 0))
+        assert (two <= one).all() and (two == np.minimum(one, greedy_only)).all()
+
+
 def test_unbiased_base_is_the_in_game_greedy():
     from direct_conflict_rl.policies import BiasedGreedyPolicy
     for G in graphs(15, seed=10):

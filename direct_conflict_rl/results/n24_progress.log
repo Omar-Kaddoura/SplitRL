@@ -112,3 +112,21 @@ Gap = % above the proven optimum (ILP, 60 s), else above the best cost known amo
 | 41-80 vertices | 8/1/2 (p=0.11) | 8/1/2 (p=0.11) | 6/0/5 (p=1) | 11/0/0 (p=0.00098) | 8/0/3 (p=0.23) | 8/1/2 (p=0.11) | 7/0/4 (p=0.55) | 11/0/0 (p=0.00098) |
 | 81-120 vertices | 6/0/4 (p=0.75) | 6/0/4 (p=0.75) | 4/0/6 (p=0.75) | 10/0/0 (p=0.002) | 10/0/0 (p=0.002) | 7/0/3 (p=0.34) | 7/0/3 (p=0.34) | 10/0/0 (p=0.002) |
 [05:11] ALL DONE
+[05:14] v2: labels = cheaper finish of the base player (add penalty 0.1) and the in-game greedy (parallel rollout)
+[06:07] v2 round-1 data done: 5415 labelled states
+data: 5208 training states, 207 held out; moves per state 11.7; base move not best in 35.4% of states
+epoch 0 (0.0 min) loss nan | held-out loss 7.0588, capped regret network 1.739 vs greedy 1.536 ops/state, move best: network 52.2% greedy 54.6%; network move better than greedy's 10.6%, worse 19.8%
+epoch 10 (0.3 min) loss 0.8542 | held-out loss 0.8111, capped regret network 1.787 vs greedy 1.536 ops/state, move best: network 51.7% greedy 54.6%; network move better than greedy's 3.9%, worse 9.7%
+epoch 20 (0.5 min) loss 0.8474 | held-out loss 0.8058, capped regret network 1.536 vs greedy 1.536 ops/state, move best: network 55.1% greedy 54.6%; network move better than greedy's 7.7%, worse 4.8%
+epoch 30 (0.7 min) loss 0.8433 | held-out loss 0.8042, capped regret network 1.638 vs greedy 1.536 ops/state, move best: network 54.1% greedy 54.6%; network move better than greedy's 7.7%, worse 7.2%
+chosen: e30 delta 1.0 (validation mean cost / base 0.9979, total 4417; base 4408, base best5 4277, in-game greedy 7667)
+[06:42] v2 round-2 data done: 3387 labelled states
+data: 8339 training states, 463 held out; moves per state 11.7; base move not best in 35.4% of states
+epoch 0 (0.0 min) loss nan | held-out loss 7.7434, capped regret network 1.862 vs greedy 1.542 ops/state, move best: network 47.3% greedy 59.0%; network move better than greedy's 9.1%, worse 24.2%
+epoch 10 (0.4 min) loss 0.8498 | held-out loss 0.8151, capped regret network 1.527 vs greedy 1.542 ops/state, move best: network 61.6% greedy 59.0%; network move better than greedy's 9.7%, worse 6.9%
+epoch 20 (0.8 min) loss 0.8453 | held-out loss 0.8092, capped regret network 1.421 vs greedy 1.542 ops/state, move best: network 62.6% greedy 59.0%; network move better than greedy's 12.7%, worse 6.3%
+epoch 30 (1.3 min) loss 0.8420 | held-out loss 0.8072, capped regret network 1.400 vs greedy 1.542 ops/state, move best: network 62.4% greedy 59.0%; network move better than greedy's 10.8%, worse 5.2%
+chosen: e30 delta 0.0 (validation mean cost / base 0.9030, total 3930; base 4408, base best5 4277, in-game greedy 7667)
+[06:52] validation mean cost / base: v1 0.8919, v2 round 1 0.9979, v2 round 2 0.903 -> n24_api
+[06:52] v1 stays the final network (no second test). ALL DONE
+[06:52] v2 (parallel rollout) lost to v1 on validation (0.903 vs 0.892): v1 stays final, test used once. Night work done.

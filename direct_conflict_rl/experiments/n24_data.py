@@ -54,6 +54,7 @@ def worker(args):
         agent = Agent("cpu", a.hidden, a.rounds, seed=wid)
         load_weights(agent, a.ckpt, "cpu")
         agent.online.eval()
+    extra = (tuple(a.extra_bias),) if a.extra_bias else ()
     t_end = time.time() + 60 * a.minutes
     buf, shard, total, games = [], 0, 0, 0
 
@@ -76,7 +77,7 @@ def worker(args):
         while not env.done and time.time() < t_end:
             c = env.candidates()
             if len(c) >= 2 and rng.random() < p:
-                buf.append((shrink(compact(env.observe())), rollout_costs(env, a.bias), env.m0,
+                buf.append((shrink(compact(env.observe())), rollout_costs(env, a.bias, extra), env.m0,
                             (name, G.number_of_nodes(), step)))
                 total += 1
                 if len(buf) >= 100:
@@ -111,6 +112,8 @@ def main():
     ap.add_argument("--delta", type=float, default=0.0, help="round 2: deviation margin (api.act)")
     ap.add_argument("--bias", type=float, nargs=3, default=[0.0, 0.0, 0.0],
                     help="base player: penalty per type (add, del, split), conflicts per vertex (N24)")
+    ap.add_argument("--extra-bias", type=float, nargs=3, default=None,
+                    help="N24 v2: a second finishing player; label = cheaper finish of the two")
     ap.add_argument("--hidden", type=int, default=64)
     ap.add_argument("--rounds", type=int, default=3)
     a = ap.parse_args()

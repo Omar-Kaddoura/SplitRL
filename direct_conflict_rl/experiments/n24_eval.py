@@ -36,6 +36,7 @@ from experiments.real_eval import real_graphs
 from experiments.train import gap, sign_test
 
 _AGENT = None
+TITLE = "N24: SplitRL (rollout-trained network) on held-out real graphs"
 OUT = ROOT / "results" / "n24_test.csv"
 MD = ROOT / "results" / "n24.md"
 
@@ -91,11 +92,13 @@ def build_row(name, fam, G, gi, res, K, n_same, KG):
     b = [res["base", gi, r] for r in range(n_same)]
     lr = [res["learned", gi, r] for r in range(K)]
     row["greedy"], row["greedy_s"] = g[0][0], round(g[0][1], 3)
-    row["greedy_best5"] = min(k for k, _ in g)
+    row["greedy_best5"] = min(k for k, _ in g[:5])
+    row["greedy_best10"] = min(k for k, _ in g[:10])
     row["base"], row["base_s"] = b[0][0], round(b[0][1], 3)
     row["base_best5"], row["base_best10"] = min(k for k, _ in b[:5]), min(k for k, _ in b[:K])
     row["base_best10_s"] = round(sum(s for _, s in b[:K]), 3)
     row["base_sametime"], row["base_sametime_runs"] = min(k for k, _ in b), n_same
+    row["mix_best10"] = min(row["greedy_best5"], row["base_best5"])        # 5 greedy + 5 base runs
     valid = [k for k, _ in lr if k is not None]
     row["invalid"] = K - len(valid)
     row["learned"] = "" if lr[0][0] is None else lr[0][0]
@@ -106,8 +109,8 @@ def build_row(name, fam, G, gi, res, K, n_same, KG):
     return row
 
 
-PLAYERS = ["ghcevs", "greedy", "greedy_best5", "n21_best5", "base", "base_best5", "base_best10", "base_sametime",
-           "learned", "learned_best5", "learned_best10"]
+PLAYERS = ["ghcevs", "greedy", "greedy_best5", "greedy_best10", "n21_best5", "base", "base_best5", "base_best10",
+           "base_sametime", "mix_best10", "learned", "learned_best5", "learned_best10"]
 
 
 def references(rows):
@@ -124,14 +127,15 @@ def summary():
         return
     for r in rows:
         r["proven"] = int(r["proven"])
-    L = ["# N24: SplitRL (rollout-trained network) on held-out real graphs", "",
+    L = [f"# {TITLE}", "",
          "CEVS on held-out real graphs, never used for training or for choosing anything (test set: the TEST half of "
          "the PACE 2021 graphs with 20-120 vertices + 4 social networks; training: crops of 21 train-half graphs; "
          "6 other train-half graphs chose the checkpoint and the margin). Every game ran on one CPU core.",
          "Gap = % above the proven optimum (ILP, 60 s), else above the best cost known among all players. "
          "W/T/L = per graph, lower cost wins; p = two-sided sign test. Base = the in-game greedy with an add penalty "
          "(tuned on the train half), the player SplitRL N24 learned to improve.", ""]
-    names = {"ghcevs": "GHCEVS (published)", "greedy": "in-game greedy", "greedy_best5": "greedy best of 5",
+    names = {"ghcevs": "GHCEVS (published)", "greedy": "in-game greedy", "greedy_best5": "greedy best of 5", "greedy_best10": "greedy best of 10",
+             "mix_best10": "greedy best of 5 + base best of 5",
              "n21_best5": "SplitRL N21 best of 5 (N22)", "base": "base greedy", "base_best5": "base best of 5",
              "base_best10": "base best of 10", "base_sametime": "base, same time as SplitRL best of 10",
              "learned": "**SplitRL N24 one run**", "learned_best5": "**SplitRL N24 best of 5**",
@@ -165,13 +169,14 @@ def summary():
             L.append(f"| {gname} | " + " | ".join(str(sum(num(r, p) for r in g)) if all(num(r, p) is not None for r in g)
                                                   else "-" for p in PLAYERS) + " |")
     L += ["", "## Per graph wins / ties / losses (SplitRL N24 first)", "",
-          "| graphs | best10 vs base best10 | best10 vs base same time | best10 vs greedy best5 | best10 vs GHCEVS "
-          "| best10 vs N21 best5 | one run vs base | one run vs greedy | one run vs GHCEVS |",
-          "|---|---|---|---|---|---|---|---|---|"]
+          "| graphs | best10 vs base best10 | best10 vs base same time | best10 vs greedy best10 | best10 vs greedy+base 5+5 "
+          "| best10 vs GHCEVS | best10 vs N21 best5 | one run vs base | one run vs greedy | one run vs GHCEVS |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for gname, g in groups:
         if g:
             L.append(f"| {gname} | {wtl(g, 'learned_best10', 'base_best10')} | {wtl(g, 'learned_best10', 'base_sametime')} "
-                     f"| {wtl(g, 'learned_best10', 'greedy_best5')} | {wtl(g, 'learned_best10', 'ghcevs')} "
+                     f"| {wtl(g, 'learned_best10', 'greedy_best10')} | {wtl(g, 'learned_best10', 'mix_best10')} "
+                     f"| {wtl(g, 'learned_best10', 'ghcevs')} "
                      f"| {wtl(g, 'learned_best10', 'n21_best5')} | {wtl(g, 'learned', 'base')} "
                      f"| {wtl(g, 'learned', 'greedy')} | {wtl(g, 'learned', 'ghcevs')} |")
     sec = lambda k: st.mean(float(r[k]) for r in rows)
@@ -182,12 +187,12 @@ def summary():
           f"{st.mean(int(r['base_sametime_runs']) for r in rows):.0f} runs per graph on average. "
           f"Invalid SplitRL episodes: {sum(int(r['invalid']) for r in rows)}.", "",
           "## Per graph (cost = number of operations; * = proven optimum)", "",
-          "| graph | n | m | ILP | GHCEVS | greedy | greedy best5 | base | base best10 | base same time | N21 best5 "
-          "| N24 one run | N24 best10 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| graph | n | m | ILP | GHCEVS | greedy | greedy best10 | base | base best10 | base same time | N21 best5 "
+          "| SplitRL one run | SplitRL best10 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         ex = f"{r['exact']}{'*' if r['proven'] == 1 else ''}" if r["exact"] != "" else "-"
         L.append(f"| {r['graph']} ({r['family']}) | {r['n']} | {r['m']} | {ex} | {r['ghcevs']} | {r['greedy']} "
-                 f"| {r['greedy_best5']} | {r['base']} | {r['base_best10']} | {r['base_sametime']} | {r['n21_best5']} "
+                 f"| {r['greedy_best10']} | {r['base']} | {r['base_best10']} | {r['base_sametime']} | {r['n21_best5']} "
                  f"| {r['learned']} | {r['learned_best10']} |")
     text = "\n".join(L) + "\n"
     MD.write_text(text)
@@ -201,7 +206,8 @@ def main():
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--temp", type=float, default=1.0, help="sampling temperature, in operations")
     ap.add_argument("--K", type=int, default=10)
-    ap.add_argument("--K-greedy", type=int, default=5, help="runs of the in-game greedy (best of)")
+    ap.add_argument("--K-greedy", type=int, default=10, help="runs of the in-game greedy (best of)")
+    ap.add_argument("--title", default="N24: SplitRL (rollout-trained network) on held-out real graphs")
     ap.add_argument("--max-same", type=int, default=200, help="cap on the base runs of the same-time player")
     ap.add_argument("--workers", type=int, default=13)
     ap.add_argument("--limit", type=int, default=0)
@@ -212,7 +218,8 @@ def main():
     ap.add_argument("--delta", type=float, default=None, help="deviation margin; default: best.json next to the checkpoint")
     ap.add_argument("--bias", type=float, nargs=3, default=None, help="base player; default: best.json")
     a = ap.parse_args()
-    global OUT, MD
+    global OUT, MD, TITLE
+    TITLE = a.title
     if a.set == "val" or a.tag:
         tag = a.tag or "val"
         OUT = ROOT / "results" / f"n24_{tag}.csv"

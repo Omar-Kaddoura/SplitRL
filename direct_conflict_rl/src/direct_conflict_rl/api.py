@@ -34,18 +34,36 @@ from direct_conflict_rl.policies import BiasedGreedyPolicy, run_episode
 NO_BIAS = (0.0, 0.0, 0.0)
 
 
-def rollout_costs(env, bias=NO_BIAS) -> np.ndarray:
+def run_capped(env, policy, cap):
+    """Play policy until the end or until the cost reaches cap; the final cost, or None if stopped."""
+    while not env.done and env.k < cap:
+        env.step(policy.act(env))
+    return env.k if env.done else None
+
+
+def rollout_costs(env, bias=NO_BIAS, extra=()) -> np.ndarray:
     """[K] for every move on env's candidate list: its cost plus the cost of the
     deterministic base player (BiasedGreedyPolicy(bias); (0, 0, 0) = the in-game
-    greedy) from the state it leads to (operations from env's state)."""
+    greedy) from the state it leads to (operations from env's state).
+    extra (N24 v2, parallel rollout): more base players (biases); the label is the
+    cheapest finish among all of them. An extra player stops as soon as it cannot
+    beat the best finish so far (so a chain of additions costs no time)."""
     c = env.candidates()
     out = np.empty(len(c), dtype=np.int64)
     for i in range(len(c)):
         e = env.clone()
         e.step(i)
-        if not e.done:
-            run_episode(e, BiasedGreedyPolicy(bias))
-        out[i] = e.k - env.k
+        if e.done:
+            out[i] = e.k - env.k
+            continue
+        e1 = e.clone()
+        run_episode(e1, BiasedGreedyPolicy(bias))
+        best = e1.k
+        for b in extra:
+            k2 = run_capped(e.clone(), BiasedGreedyPolicy(b), best)
+            if k2 is not None and k2 < best:
+                best = k2
+        out[i] = best - env.k
     return out
 
 

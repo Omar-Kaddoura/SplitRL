@@ -1,0 +1,18 @@
+[06:08:21] N24 select: 3 checkpoints x 5 deltas x 6 validation graphs, base player bias (0.1, 0.0, 0.0)
+[06:17:37] validation graphs: exact007 (n=30): base 101 base best5 91 in-game greedy 85, exact017 (n=50): base 242 base best5 242 in-game greedy 250, exact027 (n=70): base 538 base best5 535 in-game greedy 994, exact037 (n=90): base 824 base best5 757 in-game greedy 710, exact047 (n=100): base 704 base best5 693 in-game greedy 705, exact055 (n=120): base 1999 base best5 1959 in-game greedy 4923
+[06:17:37] e10 delta 0.0: mean cost / base 2.6688, total 14156 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/6 per graph [124, 495, 820, 2355, 3449, 6913]
+[06:17:37] e10 delta 1.0: mean cost / base 1.3392, total 8545 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 1/1 per graph [101, 242, 538, 776, 704, 6184]
+[06:17:37] e10 delta 2.0: mean cost / base 1.3118, total 8139 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/2 per graph [101, 242, 538, 824, 709, 5725]
+[06:17:37] e10 delta 4.0: mean cost / base 1.0000, total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+[06:17:37] e10 delta 8.0: mean cost / base 1.0000, total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+[06:17:37] e20 delta 0.0: mean cost / base 1.3504, total 8912 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 4/2 per graph [95, 261, 447, 789, 688, 6632]
+[06:17:37] e20 delta 1.0: mean cost / base 1.0333, total 4815 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 1/1 per graph [101, 242, 538, 824, 700, 2410]
+[06:17:37] e20 delta 2.0: mean cost / base 0.9996, total 4403 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 1/0 per graph [101, 242, 538, 824, 704, 1994]
+[06:17:37] e20 delta 4.0: mean cost / base 1.0000, total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+[06:17:37] e20 delta 8.0: mean cost / base 1.0000, total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+[06:17:37] e30 delta 0.0: mean cost / base 1.0387, total 4853 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 3/3 per graph [99, 269, 470, 858, 702, 2455]
+[06:17:37] e30 delta 1.0: mean cost / base 0.9979, total 4417 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 1/2 per graph [101, 242, 538, 799, 705, 2032]
+[06:17:37] e30 delta 2.0: mean cost / base 1.0033, total 4448 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/1 per graph [101, 242, 538, 824, 704, 2039]
+[06:17:37] e30 delta 4.0: mean cost / base 0.9997, total 4405 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 1/0 per graph [101, 242, 538, 824, 704, 1996]
+[06:17:37] e30 delta 8.0: mean cost / base 1.0000, total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+[06:17:37] chosen: e30 delta 1.0 (validation mean cost / base 0.9979, total 4417; base 4408, base best5 4277, in-game greedy 7667)

@@ -542,4 +542,5 @@ pairs are edges), exact064 (129, 47%), exact068 (139, 47%), exact074 (140, 57%),
 (experiments/pace.py DENSE; picked by size and density before any run). Players and rules as the N24 test
 (experiments/n24_eval.py --set dense): GHCEVS, in-game greedy 1 run and best of 10, base greedy, SplitRL 1 run and
 best of 10. No ILP (too big): reference = best known. Only 5 graphs: a look, not a significance test.
-Run: scripts/n25.sh -> results/n24_dense.md, results/n25_eval.log.
+Run: scripts/n25.sh -> results/n24_dense.md. Two steps, each pushed: SplitRL + base greedy + GHCEVS first (quick),
+then the slow in-game greedy, merged into the same tables (n24_eval.py --only quick / greedy).

@@ -86,19 +86,22 @@ def collect(pool, jobs, res):
 
 def build_row(name, fam, G, gi, res, K, n_same, KG):
     row = {"graph": name, "family": fam, "n": G.number_of_nodes(), "m": G.number_of_edges()}
-    row["ghcevs"], s = res["ghcevs", gi, 0]
-    row["ghcevs_s"] = round(s, 3)
-    g = [res["greedy", gi, r] for r in range(KG)]
+    row["ghcevs"], s = res.get(("ghcevs", gi, 0), ("", ""))
+    row["ghcevs_s"] = "" if s == "" else round(s, 3)
+    g = [res["greedy", gi, r] for r in range(KG) if ("greedy", gi, r) in res]
     b = [res["base", gi, r] for r in range(n_same)]
     lr = [res["learned", gi, r] for r in range(K)]
-    row["greedy"], row["greedy_s"] = g[0][0], round(g[0][1], 3)
-    row["greedy_best5"] = min(k for k, _ in g[:5])
-    row["greedy_best10"] = min(k for k, _ in g[:10])
+    if g:      # N25: the slow in-game greedy can be played in a later run (--only greedy)
+        row["greedy"], row["greedy_s"] = g[0][0], round(g[0][1], 3)
+        row["greedy_best5"] = min(k for k, _ in g[:5])
+        row["greedy_best10"] = min(k for k, _ in g[:10])
+    else:
+        row["greedy"] = row["greedy_s"] = row["greedy_best5"] = row["greedy_best10"] = ""
     row["base"], row["base_s"] = b[0][0], round(b[0][1], 3)
     row["base_best5"], row["base_best10"] = min(k for k, _ in b[:5]), min(k for k, _ in b[:K])
     row["base_best10_s"] = round(sum(s for _, s in b[:K]), 3)
     row["base_sametime"], row["base_sametime_runs"] = min(k for k, _ in b), n_same
-    row["mix_best10"] = min(row["greedy_best5"], row["base_best5"])        # 5 greedy + 5 base runs
+    row["mix_best10"] = min(row["greedy_best5"], row["base_best5"]) if g else ""   # 5 greedy + 5 base runs
     valid = [k for k, _ in lr if k is not None]
     row["invalid"] = K - len(valid)
     row["learned"] = "" if lr[0][0] is None else lr[0][0]
@@ -179,7 +182,7 @@ def summary():
                      f"| {wtl(g, 'learned_best10', 'ghcevs')} "
                      f"| {wtl(g, 'learned_best10', 'n21_best5')} | {wtl(g, 'learned', 'base')} "
                      f"| {wtl(g, 'learned', 'greedy')} | {wtl(g, 'learned', 'ghcevs')} |")
-    sec = lambda k: st.mean(float(r[k]) for r in rows)
+    sec = lambda k: st.mean([float(r[k]) for r in rows if r.get(k, "") != ""] or [float("nan")])
     L += ["", "## Time per graph (one CPU core)", "",
           f"GHCEVS {sec('ghcevs_s'):.2f} s, in-game greedy {sec('greedy_s'):.2f} s, base {sec('base_s'):.2f} s, "
           f"base best of 10 {sec('base_best10_s'):.2f} s, SplitRL N24 one run {sec('learned_s'):.2f} s, "
@@ -214,6 +217,9 @@ def main():
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--set", default="test", choices=("test", "val", "dense"),
                     help="val: the 6 validation graphs of the train half; dense: the 5 big dense graphs of N25")
+    ap.add_argument("--only", default="all", choices=("all", "quick", "greedy"),
+                    help="N25: quick = all players but the in-game greedy; greedy = only the in-game greedy, "
+                         "merged with the games of an earlier quick run (results/n24_<tag>_games.csv)")
     ap.add_argument("--tag", default="", help="suffix of the output files")
     ap.add_argument("--delta", type=float, default=None, help="deviation margin; default: best.json next to the checkpoint")
     ap.add_argument("--bias", type=float, nargs=3, default=None, help="base player; default: best.json")
@@ -246,28 +252,41 @@ def main():
     log(f"N24 {a.set}: {len(graphs)} real graphs, checkpoint {a.ckpt}, K={a.K}, temp={a.temp}, delta={delta}, bias={bias}")
     order = sorted(range(len(graphs)), key=lambda i: -graphs[i][2].number_of_edges())     # big ones first
     res = {}
+    games = OUT.with_name(OUT.stem + "_games.csv")
+    n_same = {}
+    if a.only == "greedy":           # the other players come from the earlier quick run
+        for r in csv.DictReader(open(games)):
+            res[r["kind"], int(r["graph"]), int(r["run"])] = (None if r["cost"] == "" else int(r["cost"]), float(r["sec"]))
+        n_same = {i: sum(1 for k in res if k[0] == "base" and k[1] == i) for i in order}
+    quick = ("learned", "base", "ghcevs") if a.only != "greedy" else ()
+    slow = ("greedy",) if a.only != "quick" else ()
     with multiprocessing.get_context("spawn").Pool(a.workers, initializer=init,
                                                    initargs=(a.ckpt, a.hidden, a.rounds)) as pool:
         per = []
         for i in order:
             G = graphs[i][2]
-            per.append([(kind, i, G, r, a.temp, delta, bias) for r in range(a.K) for kind in ("learned", "base")]
-                       + [("greedy", i, G, r, a.temp, delta, bias) for r in range(a.K_greedy)]
-                       + [("ghcevs", i, G, 0, a.temp, delta, bias)])
+            per.append([(kind, i, G, r, a.temp, delta, bias) for r in range(a.K) for kind in ("learned", "base") if kind in quick]
+                       + [("greedy", i, G, r, a.temp, delta, bias) for r in range(a.K_greedy) if slow]
+                       + [("ghcevs", i, G, 0, a.temp, delta, bias)] * ("ghcevs" in quick))
         # interleave the graphs (big ones first in each round): no burst of slow, memory-hungry greedy games
         jobs = [p[j] for j in range(max(map(len, per))) for p in per if j < len(p)]
         t0 = time.perf_counter()
         collect(pool, jobs, res)
         log(f"phase 1 done ({len(jobs)} games, {(time.perf_counter() - t0) / 60:.1f} min)")
         # phase 2: more random-tie base runs, until the time of the learned best of K is used
-        n_same, jobs = {}, []
-        for i in order:
+        jobs = []
+        for i in order if quick else ():
             lt = sum(res["learned", i, r][1] for r in range(a.K))
             bt = st.mean(res["base", i, r][1] for r in range(a.K))
             n_same[i] = min(a.max_same, max(a.K, int(lt // max(bt, 1e-6))))
             jobs += [("base", i, graphs[i][2], r, a.temp, delta, bias) for r in range(a.K, n_same[i])]
         collect(pool, jobs, res)
         log(f"phase 2 done ({len(jobs)} more base games, {(time.perf_counter() - t0) / 60:.1f} min in all)")
+    with open(games, "w", newline="") as f:      # every game, so a later --only greedy run can merge
+        w = csv.writer(f)
+        w.writerow(["kind", "graph", "run", "cost", "sec"])
+        for (kind, gi, r), (k, sec) in sorted(res.items()):
+            w.writerow([kind, gi, r, "" if k is None else k, round(sec, 3)])
     rows = []
     for i in order:
         name, fam, G = graphs[i]

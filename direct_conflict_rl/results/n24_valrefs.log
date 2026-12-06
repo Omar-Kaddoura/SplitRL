@@ -1,0 +1,7 @@
+{'graph': 'exact007', 'n': 30, 'm': 147, 'greedy': 85, 'greedy_best5': 84}
+{'graph': 'exact017', 'n': 50, 'm': 385, 'greedy': 250, 'greedy_best5': 245}
+{'graph': 'exact027', 'n': 70, 'm': 795, 'greedy': 994, 'greedy_best5': 511}
+{'graph': 'exact037', 'n': 90, 'm': 1330, 'greedy': 710, 'greedy_best5': 710}
+{'graph': 'exact047', 'n': 100, 'm': 3274, 'greedy': 705, 'greedy_best5': 693}
+{'graph': 'exact055', 'n': 120, 'm': 3723, 'greedy': 4923, 'greedy_best5': 4923}
+val refs done in 1876 s

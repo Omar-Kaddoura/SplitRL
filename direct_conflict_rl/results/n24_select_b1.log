@@ -1,0 +1,18 @@
+[04:10:36] N24 select: 3 checkpoints x 5 deltas x 6 validation graphs, base player bias (0.1, 0.0, 0.0)
+[04:18:15] validation graphs: exact007 (n=30): base 101 base best5 91 in-game greedy 85, exact017 (n=50): base 242 base best5 242 in-game greedy 250, exact027 (n=70): base 538 base best5 535 in-game greedy 994, exact037 (n=90): base 824 base best5 757 in-game greedy 710, exact047 (n=100): base 704 base best5 693 in-game greedy 705, exact055 (n=120): base 1999 base best5 1959 in-game greedy 4923
+[04:18:15] e10 delta 0.0: total 4011 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 5/1 per graph [94, 255, 452, 782, 600, 1828]
+[04:18:15] e10 delta 1.0: total 3646 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 3/1 per graph [101, 242, 567, 733, 603, 1400]
+[04:18:15] e10 delta 2.0: total 3821 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 2/0 per graph [101, 242, 538, 824, 607, 1509]
+[04:18:15] e10 delta 4.0: total 8845 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/1 per graph [101, 242, 538, 824, 704, 6436]
+[04:18:15] e10 delta 8.0: total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+[04:18:15] e20 delta 0.0: total 3998 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 6/0 per graph [84, 240, 445, 761, 678, 1790]
+[04:18:15] e20 delta 1.0: total 4219 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 3/0 per graph [101, 242, 538, 775, 702, 1861]
+[04:18:15] e20 delta 2.0: total 4402 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 1/0 per graph [101, 242, 538, 824, 704, 1993]
+[04:18:15] e20 delta 4.0: total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+[04:18:15] e20 delta 8.0: total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+[04:18:15] e30 delta 0.0: total 4363 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 5/1 per graph [84, 241, 478, 781, 666, 2113]
+[04:18:15] e30 delta 1.0: total 8791 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 2/1 per graph [101, 242, 538, 778, 682, 6450]
+[04:18:15] e30 delta 2.0: total 4306 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 2/0 per graph [101, 242, 538, 824, 696, 1905]
+[04:18:15] e30 delta 4.0: total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+[04:18:15] e30 delta 8.0: total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+[04:18:15] chosen: e10 delta 1.0 (validation total 3646; base 4408, base best5 4277, in-game greedy 7667)

@@ -35,6 +35,18 @@ def split_of(i):
     return "test" if i % 2 == 0 else "train"
 
 
+N24_VAL = (2, 7, 12, 17, 22, 26)      # positions in the train half (by size) kept for validation
+
+
+def n24_split():
+    """N24: the 27 train-half graphs (20-120 vertices) split again: 21 for the
+    training data, 6 (spread over the sizes) for validation. The test half is
+    not touched."""
+    train = pace_graphs(20, 120, "train")
+    return ([g for i, g in enumerate(train) if i not in N24_VAL],
+            [g for i, g in enumerate(train) if i in N24_VAL])
+
+
 def pace_graphs(nmin, nmax, split="all"):
     """[(name, family, G)] of the exact track with nmin <= n <= nmax in the given
     split ('all', 'train' or 'test'), in (n, m, file) order."""

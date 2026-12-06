@@ -461,3 +461,67 @@ test on the other half (the fair test of "trained for real-like graphs").
 - Pass: fine-tuned SplitRL beats GHCEVS on the held-out graphs (sign test p < 0.05). Stretch: it beats the in-game
   greedy (9.8% on these 32 graphs; the N21 network: 84.7%).
 - Script: scripts/n23.sh (about 7 h; can run next to the 2-club real-data run).
+
+## N24: SplitRL learns to improve a greedy by rollouts, on the real graphs (2026-12-06, user request)
+The user needs good results on real data ("any method", overnight, try another way when results are bad).
+N23 (DQN fine-tuning on the train half) got worse while training (VAL gap 156% at 0 min, 94% at 30 min, 269% at
+150 min, greedy 19.2%; every validation game hit the budget); paused at 150 min (resumable from
+checkpoints/n23_cevs_pace/last.pt). All choices below use the train half only; the test half is played once.
+- Probe (14 crops of 20-60 vertices of train graphs): one-step rollout = try the 4 best moves of each type (most
+  conflicts removed), finish each try with the deterministic in-game greedy, play the cheapest. Beat the greedy and
+  the randomised greedy best of 8 on 14/14 crops (mean gap to the best of the three: rollout 0.0%, greedy best of 8
+  5.3%, greedy 7.1%). The gain comes from 2-15 moves per game where a move other than the greedy one pays off later
+  (tie-breaking almost never). The rollout costs one greedy game per candidate per step: too slow on real graphs, so
+  a network learns its choice: approximate policy iteration (Bertsekas' rollout; Lagoudakis & Parr).
+- Game `cevs_top` (problems.CEVSTop): CEVS with the move list cut to the 4 best moves per type (add / delete / split)
+  by conflicts removed, ties by index. Rules, costs and checks are CEVS's (verify handles it as cevs); the move of
+  any greedy that ranks by conflicts removed plus a per-type penalty is on the list (tests/test_n24.py).
+- First attempt (in-game greedy as the base player of the rollouts; 10,095 labelled states): the network's move was
+  no better than the greedy move on held-out states (regret 8.8 vs 7.9 operations). Cause: the labels are dominated
+  by rare outliers of hundreds of operations. On dense real graphs the in-game greedy itself chains additions /
+  splits until the budget rule (exact055: 120 vertices, 3723 edges, greedy cost 4923 after 3723 steps and ~1800
+  vertex copies; the in-game greedy hits the budget on 8 of the 20 train graphs with >= 50 vertices; in N22 the
+  in-game greedy was >= 0.9 m on 12 of the 30 PACE graphs with >= 70 vertices, where the ILP proves nothing and
+  GHCEVS ~ m, so "best known" there is weak).
+- Base player = in-game greedy with an add penalty (policies.BiasedGreedyPolicy: lowest dconf / n0 + bias[type]),
+  tuned on the 27 train graphs (total cost): add .05 21830 (1 budget hit), .1 17383 (none), .2 17839, .3 18850,
+  add .1 + split .05 18040 (1); on the 20 train graphs with >= 50 vertices: in-game greedy 26917 (8 budget hits),
+  add .1 16631. Chosen: add penalty 0.1. It is worse than the in-game greedy on some small graphs (e.g. 101 vs 85):
+  where to add is exactly what a learned player can decide per state.
+- Labels (experiments/n24_data.py, api.py): states of games of the randomised base player (random ties, 15% random
+  list moves) on random induced subgraphs of the 21 data graphs (9 processes 20-70 vertices, 6 processes 70-120,
+  35 min: 7,018 states); every listed move labelled with its rollout cost (move + deterministic base player to the
+  end). The base move is not the best one in 41.6% of the states.
+- Network: the same QNet (64, 3 rounds) from random weights; loss Huber(centred Q*m, centred -cost) per state with
+  costs capped at best + 30 (api.centred_loss). Held-out states after 30 epochs: network move best 67.0% (base move
+  59.2%), better than the base move in 13.5% of the states, worse in 6.0%.
+- Player (api.act): leaves the base move only for a predicted gain above delta operations (conservative policy
+  improvement); best of k samples ~ exp(score / temp), temp 1 operation (fixed, not tuned).
+- Choice on the 6 validation graphs of the train half (experiments/n24_select.py, one game each): checkpoint
+  (epoch 10/20/30) x delta (0, 1, 2, 4, 8) by the mean per-graph cost / base cost (every graph counts the same, as the
+  test's gaps; the first rule, total cost, was dominated by the largest graph and was replaced before any test run).
+  Round 1: epoch 20, delta 0: mean 0.905 of the base cost, better than the base player on 6/6 validation graphs
+  (total 3998 vs base 4408, base best of 5 4277, in-game greedy 7667).
+- Round 2: states from games of the chosen round-1 player, same labels; train on both rounds; choose again; keep
+  the round with the lower validation score.
+- Test once (experiments/n24_eval.py, every game a separate job on one CPU core): the 32 held-out graphs of N23 (28
+  test-half PACE graphs + 4 social networks); players: GHCEVS, in-game greedy (and best of 5), base player (and best
+  of 5 / 10 / same time as SplitRL best of 10), N21 SplitRL best of 5 (N22 rows), SplitRL N24 one run and best of
+  5 / 10; ILP from N22 (60 s). Reference: proven optimum, else best known.
+- Scripts: scripts/n24.sh (first attempt), scripts/n24_night2.sh + n24_night3.sh (the run with the base player).
+- Round 2 (8,210 more states from games of the round-1 player; 14,428 training states): held-out states, network
+  move better than the base move in 14.1%, worse in 6.5%; validation: epoch 10, delta 0, mean 0.892 of the base cost
+  (5/1 graphs better); chosen over round 1 (0.905). It still chains additions on the largest validation graph for
+  some other checkpoints / margins (e.g. 5574 or 6898 vs base 1999), not for the chosen one (1701).
+- TEST (32 held-out graphs, once; results/n24.md, results/n24_test.csv): mean gap to the reference (7 proven optima):
+  GHCEVS 188.5%, in-game greedy 23.6% (best of 5 with random ties 6.7%), N21 SplitRL best of 5 105.0%, base 13.2%
+  (best of 10 10.4%, same time as SplitRL best of 10 10.1%), SplitRL N24 one run 7.9%, best of 5 6.9%, best of 10 6.0%.
+  Per graph (W/T/L, sign test): one run vs GHCEVS 30/2/0 (p=2e-9), vs base 22/1/9 (p=0.029), vs in-game greedy
+  19/0/13 (p=0.38); best of 10 vs base best of 10 21/1/10 (p=0.071), vs base same time 20/2/10 (p=0.099), vs N21
+  best of 5 23/3/6 (p=0.0023), vs in-game greedy best of 5 14/1/17 (p=0.72). Total cost: greedy best of 5 15485,
+  base best of 10 15790, SplitRL best of 10 15916, one run 16241, in-game greedy 20603, GHCEVS 35992. One SplitRL
+  run takes 7.9 s per graph on one core (base 14.0 s, in-game greedy 16.5 s). No invalid episode.
+  Reading: SplitRL N24 beats the published heuristic on every graph that is not a tie and clearly improves the
+  greedy it learned from, but the in-game greedy with random ties and restarts is as good per graph (its restarts
+  escape the addition chains). Next (N24 v2): labels from the cheaper of two finishing players (in-game greedy and
+  base; parallel rollout), so the learned player improves on both.

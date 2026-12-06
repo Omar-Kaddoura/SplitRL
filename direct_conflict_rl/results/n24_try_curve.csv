@@ -1,0 +1,4 @@
+epoch,minutes,train_loss,holdout_loss,regret_net,regret_greedy,net_best_pct,val_learned_total,val_greedy_total,val_best5_total
+0,0.0,nan,9.824,3.95,3.805,54.5,234,85,84
+1,0.2,4.6891,2.3324,5.49,3.805,73.0
+2,0.2,4.2735,2.3336,2.25,3.805,71.5,112,85,84

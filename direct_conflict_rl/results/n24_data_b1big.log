@@ -1,0 +1,2 @@
+[03:34:17] n24 data: {'minutes': 33.0, 'workers': 6, 'out': 'checkpoints/n24_data/b1big', 'seed': 11, 'round': 1, 'size_min': 70, 'size_max': 120, 'labels': 6.0, 'deviate': 0.15, 'ckpt': None, 'temp': 0.0, 'delta': 0.0, 'bias': [0.1, 0.0, 0.0], 'hidden': 64, 'rounds': 3}
+[04:09:09] n24 data done: 253 labelled states from 43 games

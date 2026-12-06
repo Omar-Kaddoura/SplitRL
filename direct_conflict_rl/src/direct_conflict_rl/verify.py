@@ -104,7 +104,7 @@ def replay(problem, G, ops, reach=1):
 def verify_episode(G: nx.Graph, env):
     """Raise AssertionError if the finished episode of env (on G) is not valid."""
     problem = "twoclub" if env.name.startswith("twoclub") else env.name
-    if problem == "cevs":
+    if problem in ("cevs", "cevs_top"):            # cevs_top (N24): CEVS with a shorter move list
         return cevs_replay.verify_episode(G, env)
     assert env.done
     reach = getattr(env, "split_reach", 1)

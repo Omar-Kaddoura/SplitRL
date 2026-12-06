@@ -1,0 +1,52 @@
+== [22:34] check + tests ==
+PACE train 27 test 28
+ok test_all_candidate_changes_match
+ok test_best_play_on_known_graphs
+ok test_budget_rule
+ok test_cluster_graphs_need_nothing
+ok test_every_step_matches_slow_recount
+ok test_key_ignores_copy_names
+ok test_locks_and_copies_apart
+ok test_p3_candidates
+ok test_return_equals_cost_for_all_players
+ok test_split_follows_the_anchor
+all 10 tests passed
+ok test_baselines_run (0.0 s)
+ok test_cevs_closed_form_equals_recount (0.2 s)
+ok test_cevs_identical_to_frozen_copy (0.3 s)
+ok test_conflict_counts (0.0 s)
+ok test_dconf_matches_the_step (1.6 s)
+ok test_every_episode_is_valid (1.1 s)
+ok test_far_pair_counts_torch_path (0.0 s)
+ok test_inclusive_split_keeps_shared_neighbours (0.0 s)
+ok test_one_network_plays_every_problem (1.3 s)
+ok test_operations_respect_the_plugin (0.0 s)
+ok test_split_only_completeness_tiny (2.5 s)
+ok test_splitonly_closed_form_equals_recount (0.3 s)
+ok test_target_graphs_need_nothing (0.0 s)
+ok test_twoclub_completeness_tiny (0.0 s)
+all 14 tests passed
+ok test_act_and_play_batch_give_valid_episodes
+ok test_batch_equals_single
+ok test_learning_fits_terminal_targets
+ok test_nstep_returns
+ok test_relabelling_does_not_change_q
+ok test_sampling_at_test_time
+ok test_seg_argmax
+ok test_training_step_with_live_transitions_and_checkpoint
+all 8 tests passed
+== [22:34] smoke runs ==
+[22:34:26] n23_smoke: device=cuda config={"_comment": "N23: fine-tune the N21 CEVS network on the TRAIN half of the real PACE 2021 graphs (20-120 vertices, experiments/pace.py; random induced subgraphs keeping 70-100% of the vertices), 240 min; validation = 8 graphs from the train half; no synthetic test: the held-out TEST half + 4 social networks are played by experiments.real_eval --split test and compared with the N21 network by experiments.n23_compare.", "name": "n23_smoke", "milestone": "N23", "n_min": 20, "n_max": 120, "families": [{"family": "pace", "split": "train", "nmin": 20, "nmax": 120, "sub": [0.7, 1.0]}], "budget_factor": 1.0, "envs": 16, "batch_size": 64, "replay": 15000, "warmup": 200, "learn_every": 1, "lr": 0.0003, "gamma": 1.0, "n_step": 3, "target_every": 1000, "grad_clip": 10.0, "eps_start": 0.1, "eps_end": 0.05, "eps_frac": 0.5, "hidden": 64, "rounds": 3, "val_graphs": 2, "test_graphs": 0, "eval_every_minutes": 0.5, "minutes": 1.0, "exact_seconds": 5.0, "exact_max_candidates": 200000, "set_workers": 3, "device": "auto", "threads": 2, "seed": 0, "problem": "cevs", "reference_runs": 2, "val_ref_baseline": true, "samples": 4, "sample_temp": 0.5, "baseline_rnd_cap": 30.0, "init_from": "checkpoints/n21_cevs/best.pt"}
+[22:34:39] validation set: 2 graphs, optimum proven for 0 (11 s); greedy gap 0.00% (best of 6: 0.00%), random 389.4%
+[22:34:39] start: network weights from checkpoints/n21_cevs/best.pt (fresh optimizer and replay)
+[22:34:42] 0.0 min | steps 0 eps 0.10 loss  train cost/m  | VAL gap 185.24% at-reference 0/2 trunc 1 (greedy 0.0%)
+[22:35:15] 0.5 min | steps 3456 eps 0.05 loss 0.00057 train cost/m 0.797 | VAL gap 387.53% at-reference 0/2 trunc 2 (greedy 0.0%)
+[22:35:49] 1.0 min | steps 6304 eps 0.05 loss 0.00099 train cost/m 2.0 | VAL gap 359.43% at-reference 0/2 trunc 2 (greedy 0.0%)
+[22:35:49] training done (6304 steps, 5 episodes); best val gap 185.24%
+[22:35:49] no synthetic test set (N23: the held-out real graphs are tested by experiments.real_eval)
+[22:35:51] cevs: 2 real graphs with something to fix
+[22:35:52] exact method done (1 s), proven 2
+[22:35:52] baselines and greedy done
+[22:35:54] wrote /home/omarkadd/rl-vertex-splitting/direct_conflict_rl/results/real_n23smoke_cevs.csv
+SMOKE PASSED
+== [22:35] fine-tune 240 min on the train half (log results/n23_cevs_pace.log) ==

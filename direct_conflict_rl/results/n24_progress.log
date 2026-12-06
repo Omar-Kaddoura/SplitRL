@@ -1,0 +1,114 @@
+[02:15] N24 round-1 data: 11 workers crops 20-70 + 3 workers crops 60-110, 50 min (train-half data graphs only)
+[02:00] N23 paused at 150 min (VAL gap 269% vs greedy 19%; resumable from checkpoints/n23_cevs_pace/last.pt).
+[02:10] Probe (train half, 14 crops of 20-60 vertices): one-step rollout (try the 4 best moves per type, finish each
+        with greedy, keep the cheapest) beats greedy and randomised greedy best-of-8 on 14/14 crops
+        (mean gap to the best: rollout 0.0%, greedy best-of-8 5.3%, greedy 7.1%). Too slow for real graphs -> learn it.
+[02:14] New: cevs_top game (short move list), rollout labels (api.py), n24_data/train/eval; all tests pass (5 new + 14 + 10).
+[02:30] Labels so far: greedy move not the best in 27-39% of states.
+[03:06] round-1 data done: 10095 labelled states
+[03:06] training round 1 (results/n24_train_r1.log)
+[03:06:42] data: 9595 training states, 500 held out; moves per state 11.6; greedy move not best in 35.0% of states
+[03:06:43] epoch 0 (0.0 min) loss nan | held-out loss 11.0877, regret network 7.856 vs greedy 7.890 ops/state, network move best 50.0%
+[03:07:14] epoch 10 (0.5 min) loss 5.0754 | held-out loss 4.2127, regret network 9.710 vs greedy 7.890 ops/state, network move best 62.0%
+[03:07:47] epoch 20 (1.1 min) loss 5.0623 | held-out loss 4.2085, regret network 9.306 vs greedy 7.890 ops/state, network move best 64.6%
+[03:08:28] epoch 30 (1.7 min) loss 5.0698 | held-out loss 4.2078, regret network 8.834 vs greedy 7.890 ops/state, network move best 64.8%
+[03:08] choosing checkpoint + margin on the validation graphs (results/n24_select_r1.log)
+[03:22] Stopped the first pipeline: round-1 network no better than greedy on held-out states; found that the in-game greedy hits the budget on 8 of 20 big train graphs (adds/splits explode); switching the base player to a greedy with an add penalty tuned on the train half.
+[03:33] Base-player tuning on the 27 train-half graphs (total cost; T = hit the budget): add penalty .05: 21830 (1 T),
+        .1: 17383 (0 T), .2: 17839, .3: 18850, add .1 + split .05: 18040 (1 T). In-game greedy on the 20 train graphs
+        with >= 50 vertices: 26917 (8 T) vs add .1: 16631. Chosen base player: add penalty 0.1 (conflicts per vertex).
+[03:34] pipeline 2: base player = greedy with penalty (add, del, split) = (0.1 0 0) conflicts per vertex
+[03:34] round-1 data with the base player (35 min; 9 processes crops 20-70, 6 processes crops 70-120)
+[04:09] round-1 data done: 7018 labelled states
+data: 6618 training states, 400 held out; moves per state 11.7; base move not best in 41.6% of states
+epoch 0 (0.0 min) loss nan | held-out loss 7.9385, capped regret network 1.850 vs greedy 1.700 ops/state, move best: network 48.0% greedy 59.2%; network move better than greedy's 6.8%, worse 21.0%
+epoch 10 (0.3 min) loss 0.9874 | held-out loss 0.9064, capped regret network 1.673 vs greedy 1.700 ops/state, move best: network 63.0% greedy 59.2%; network move better than greedy's 8.8%, worse 6.2%
+epoch 20 (0.6 min) loss 0.9806 | held-out loss 0.9001, capped regret network 1.655 vs greedy 1.700 ops/state, move best: network 64.5% greedy 59.2%; network move better than greedy's 11.2%, worse 6.0%
+epoch 30 (1.0 min) loss 0.9778 | held-out loss 0.8943, capped regret network 1.625 vs greedy 1.700 ops/state, move best: network 67.0% greedy 59.2%; network move better than greedy's 13.5%, worse 6.0%
+N24 select: 3 checkpoints x 5 deltas x 6 validation graphs, base player bias (0.1, 0.0, 0.0)
+validation graphs: exact007 (n=30): base 101 base best5 91 in-game greedy 85, exact017 (n=50): base 242 base best5 242 in-game greedy 250, exact027 (n=70): base 538 base best5 535 in-game greedy 994, exact037 (n=90): base 824 base best5 757
+e10 delta 0.0: total 4011 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 5/1 per graph [94, 255, 452, 782, 600, 1828]
+e10 delta 1.0: total 3646 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 3/1 per graph [101, 242, 567, 733, 603, 1400]
+e10 delta 2.0: total 3821 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 2/0 per graph [101, 242, 538, 824, 607, 1509]
+e10 delta 4.0: total 8845 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/1 per graph [101, 242, 538, 824, 704, 6436]
+e10 delta 8.0: total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+e20 delta 0.0: total 3998 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 6/0 per graph [84, 240, 445, 761, 678, 1790]
+e20 delta 1.0: total 4219 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 3/0 per graph [101, 242, 538, 775, 702, 1861]
+e20 delta 2.0: total 4402 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 1/0 per graph [101, 242, 538, 824, 704, 1993]
+e20 delta 4.0: total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+e20 delta 8.0: total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+e30 delta 0.0: total 4363 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 5/1 per graph [84, 241, 478, 781, 666, 2113]
+e30 delta 1.0: total 8791 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 2/1 per graph [101, 242, 538, 778, 682, 6450]
+e30 delta 2.0: total 4306 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 2/0 per graph [101, 242, 538, 824, 696, 1905]
+e30 delta 4.0: total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+e30 delta 8.0: total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+chosen: e10 delta 1.0 (validation total 3646; base 4408, base best5 4277, in-game greedy 7667)
+[04:18] round-2 data: games of the chosen round-1 player (delta 1.0, temp 1; 25 min)
+[04:19] Choice rule changed to the mean per-graph cost ratio on validation (as the test's per-graph gaps); pipeline tail moved to scripts/n24_night3.sh
+[04:19] round 1 re-chosen by the mean per-graph cost ratio on validation: {"ckpt": "e20", "delta": 0.0, "bias": [0.1, 0.0, 0.0], "val_total": 3998, "base_total": 4408, "base_best5_total": 4277, "greedy_total": 7667, "val_score": 0.9054}
+[04:43] round-2 data done: 8210 labelled states
+data: 14428 training states, 800 held out; moves per state 11.5; base move not best in 40.7% of states
+epoch 0 (0.0 min) loss nan | held-out loss 8.7382, capped regret network 2.585 vs greedy 2.260 ops/state, move best: network 41.2% greedy 52.9%; network move better than greedy's 8.8%, worse 25.8%
+epoch 10 (0.7 min) loss 1.0136 | held-out loss 1.2662, capped regret network 2.060 vs greedy 2.260 ops/state, move best: network 60.5% greedy 52.9%; network move better than greedy's 14.9%, worse 6.0%
+epoch 20 (1.3 min) loss 1.0009 | held-out loss 1.2588, capped regret network 1.989 vs greedy 2.260 ops/state, move best: network 62.1% greedy 52.9%; network move better than greedy's 14.4%, worse 5.6%
+epoch 30 (2.0 min) loss 0.9977 | held-out loss 1.2549, capped regret network 2.046 vs greedy 2.260 ops/state, move best: network 60.8% greedy 52.9%; network move better than greedy's 14.1%, worse 6.5%
+N24 select: 3 checkpoints x 5 deltas x 6 validation graphs, base player bias (0.1, 0.0, 0.0)
+e10 delta 0.0: mean cost / base 0.8919, total 3828 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 5/1 per graph [87, 258, 435, 719, 628, 1701]
+e10 delta 1.0: mean cost / base 1.2957, total 7973 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 1/1 per graph [101, 242, 538, 824, 694, 5574]
+e10 delta 2.0: mean cost / base 0.9940, total 4345 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 2/0 per graph [101, 242, 538, 824, 699, 1941]
+e10 delta 4.0: mean cost / base 1.0000, total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+e10 delta 8.0: mean cost / base 1.0000, total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+e20 delta 0.0: mean cost / base 1.3217, total 9053 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 4/2 per graph [85, 246, 423, 748, 653, 6898]
+e20 delta 1.0: mean cost / base 0.9427, total 3891 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 4/0 per graph [101, 242, 535, 810, 627, 1576]
+e20 delta 2.0: mean cost / base 0.9796, total 4275 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 2/0 per graph [101, 242, 538, 824, 643, 1927]
+e20 delta 4.0: mean cost / base 0.9950, total 4348 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 1/0 per graph [101, 242, 538, 824, 704, 1939]
+e20 delta 8.0: mean cost / base 1.0000, total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+e30 delta 0.0: mean cost / base 0.9276, total 4197 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 4/1 per graph [85, 242, 426, 737, 743, 1964]
+e30 delta 1.0: mean cost / base 0.9915, total 4328 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 3/1 per graph [101, 242, 535, 839, 685, 1926]
+e30 delta 2.0: mean cost / base 0.9939, total 4359 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 2/0 per graph [101, 242, 538, 824, 691, 1963]
+e30 delta 4.0: mean cost / base 0.9950, total 4348 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 1/0 per graph [101, 242, 538, 824, 704, 1939]
+e30 delta 8.0: mean cost / base 1.0000, total 4408 (base 4408, base best5 4277, in-game greedy 7667) W/L vs base 0/0 per graph [101, 242, 538, 824, 704, 1999]
+chosen: e10 delta 0.0 (validation mean cost / base 0.8919, total 3828; base 4408, base best5 4277, in-game greedy 7667)
+[04:52] final choice on validation: n24_b2 {"ckpt": "e10", "delta": 0.0, "bias": [0.1, 0.0, 0.0], "val_score": 0.8919, "val_total": 3828, "base_total": 4408, "base_best5_total": 4277, "greedy_total": 7667}; round-1 score 0.9054, round-2 score 0.8919
+[04:52] held-out test, once (results/n24_eval.log)
+# N24: SplitRL (rollout-trained network) on held-out real graphs
+
+CEVS on held-out real graphs, never used for training or for choosing anything (test set: the TEST half of the PACE 2021 graphs with 20-120 vertices + 4 social networks; training: crops of 21 train-half graphs; 6 other train-half graphs chose the checkpoint and the margin). Every game ran on one CPU core.
+Gap = % above the proven optimum (ILP, 60 s), else above the best cost known among all players. W/T/L = per graph, lower cost wins; p = two-sided sign test. Base = the in-game greedy with an add penalty (tuned on the train half), the player SplitRL N24 learned to improve.
+
+## Gap to the reference (mean over graphs)
+
+| graphs | count | proven | GHCEVS (published) | in-game greedy | greedy best of 5 | SplitRL N21 best of 5 (N22) | base greedy | base best of 5 | base best of 10 | base, same time as SplitRL best of 10 | **SplitRL N24 one run** | **SplitRL N24 best of 5** | **SplitRL N24 best of 10** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 32 | 7 | 188.46% | 23.57% | 6.65% | 105.03% | 13.16% | 10.54% | 10.43% | 10.13% | 7.93% | 6.87% | 5.99% |
+| PACE action-seq | 26 | 3 | 216.21% | 28.19% | 7.47% | 111.08% | 12.78% | 10.80% | 10.66% | 10.34% | 6.77% | 6.57% | 5.49% |
+| PACE jena | 2 | 0 | 122.38% | 2.16% | 1.83% | 183.60% | 19.64% | 11.87% | 11.87% | 11.87% | 4.05% | 4.05% | 4.05% |
+| social | 4 | 4 | 41.09% | 4.28% | 3.74% | 26.42% | 12.41% | 8.20% | 8.20% | 7.90% | 17.42% | 10.19% | 10.19% |
+| 15-40 vertices | 11 | 6 | 195.86% | 10.42% | 9.71% | 15.05% | 13.86% | 13.29% | 13.29% | 12.90% | 6.26% | 6.26% | 5.64% |
+| 41-80 vertices | 11 | 1 | 192.01% | 23.88% | 5.60% | 93.81% | 12.93% | 10.42% | 10.11% | 9.62% | 8.63% | 6.00% | 5.04% |
+| 81-120 vertices | 10 | 0 | 176.42% | 37.70% | 4.44% | 216.35% | 12.65% | 7.64% | 7.63% | 7.63% | 9.00% | 8.48% | 7.41% |
+
+## Total cost over the graphs (sum of operations)
+
+| graphs | GHCEVS (published) | in-game greedy | greedy best of 5 | SplitRL N21 best of 5 (N22) | base greedy | base best of 5 | base best of 10 | base, same time as SplitRL best of 10 | **SplitRL N24 one run** | **SplitRL N24 best of 5** | **SplitRL N24 best of 10** |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| all | 35992 | 20603 | 15485 | 40138 | 16396 | 15818 | 15790 | 15777 | 16241 | 16139 | 15916 |
+| PACE action-seq | 30925 | 18360 | 13246 | 32499 | 13953 | 13460 | 13432 | 13420 | 13986 | 13908 | 13685 |
+| PACE jena | 4737 | 2018 | 2015 | 7367 | 2191 | 2120 | 2120 | 2120 | 1997 | 1997 | 1997 |
+| social | 330 | 225 | 224 | 272 | 252 | 238 | 238 | 237 | 258 | 234 | 234 |
+| 15-40 vertices | 1615 | 638 | 634 | 705 | 675 | 673 | 673 | 669 | 663 | 663 | 655 |
+| 41-80 vertices | 10087 | 6035 | 4322 | 8985 | 4523 | 4426 | 4400 | 4391 | 4373 | 4349 | 4291 |
+| 81-120 vertices | 24290 | 13930 | 10529 | 30448 | 11198 | 10719 | 10717 | 10717 | 11205 | 11127 | 10970 |
+
+## Per graph wins / ties / losses (SplitRL N24 first)
+
+| graphs | best10 vs base best10 | best10 vs base same time | best10 vs greedy best5 | best10 vs GHCEVS | best10 vs N21 best5 | one run vs base | one run vs greedy | one run vs GHCEVS |
+|---|---|---|---|---|---|---|---|---|
+| all | 21/1/10 (p=0.071) | 20/2/10 (p=0.099) | 14/1/17 (p=0.72) | 30/2/0 (p=1.9e-09) | 23/3/6 (p=0.0023) | 22/1/9 (p=0.029) | 19/0/13 (p=0.38) | 30/2/0 (p=1.9e-09) |
+| PACE action-seq | 18/1/7 (p=0.043) | 17/2/7 (p=0.064) | 13/1/12 (p=1) | 25/1/0 (p=6e-08) | 19/3/4 (p=0.0026) | 20/0/6 (p=0.0094) | 18/0/8 (p=0.076) | 25/1/0 (p=6e-08) |
+| PACE jena | 2/0/0 (p=0.5) | 2/0/0 (p=0.5) | 1/0/1 (p=1) | 2/0/0 (p=0.5) | 2/0/0 (p=0.5) | 2/0/0 (p=0.5) | 1/0/1 (p=1) | 2/0/0 (p=0.5) |
+| social | 1/0/3 (p=0.62) | 1/0/3 (p=0.62) | 0/0/4 (p=0.12) | 3/1/0 (p=0.25) | 2/0/2 (p=1) | 0/1/3 (p=0.25) | 0/0/4 (p=0.12) | 3/1/0 (p=0.25) |
+| 15-40 vertices | 7/0/4 (p=0.55) | 6/1/4 (p=0.75) | 4/1/6 (p=0.75) | 9/2/0 (p=0.0039) | 5/3/3 (p=0.73) | 7/0/4 (p=0.55) | 5/0/6 (p=1) | 9/2/0 (p=0.0039) |
+| 41-80 vertices | 8/1/2 (p=0.11) | 8/1/2 (p=0.11) | 6/0/5 (p=1) | 11/0/0 (p=0.00098) | 8/0/3 (p=0.23) | 8/1/2 (p=0.11) | 7/0/4 (p=0.55) | 11/0/0 (p=0.00098) |
+| 81-120 vertices | 6/0/4 (p=0.75) | 6/0/4 (p=0.75) | 4/0/6 (p=0.75) | 10/0/0 (p=0.002) | 10/0/0 (p=0.002) | 7/0/3 (p=0.34) | 7/0/3 (p=0.34) | 10/0/0 (p=0.002) |
+[05:11] ALL DONE

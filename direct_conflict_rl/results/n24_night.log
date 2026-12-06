@@ -1,0 +1,8 @@
+[03:06] round-1 data done: 10095 labelled states
+[03:06] training round 1 (results/n24_train_r1.log)
+[03:06:42] data: 9595 training states, 500 held out; moves per state 11.6; greedy move not best in 35.0% of states
+[03:06:43] epoch 0 (0.0 min) loss nan | held-out loss 11.0877, regret network 7.856 vs greedy 7.890 ops/state, network move best 50.0%
+[03:07:14] epoch 10 (0.5 min) loss 5.0754 | held-out loss 4.2127, regret network 9.710 vs greedy 7.890 ops/state, network move best 62.0%
+[03:07:47] epoch 20 (1.1 min) loss 5.0623 | held-out loss 4.2085, regret network 9.306 vs greedy 7.890 ops/state, network move best 64.6%
+[03:08:28] epoch 30 (1.7 min) loss 5.0698 | held-out loss 4.2078, regret network 8.834 vs greedy 7.890 ops/state, network move best 64.8%
+[03:08] choosing checkpoint + margin on the validation graphs (results/n24_select_r1.log)

@@ -26,7 +26,7 @@ import networkx as nx
 import numpy as np
 
 from direct_conflict_rl.env import ConflictEnv, clique_sides
-from direct_conflict_rl.game import DEL, SPLIT, SplitGame, imm
+from direct_conflict_rl.game import ADD, DEL, SPLIT, Candidates, SplitGame, imm
 
 
 # ================================================================ split-only
@@ -308,11 +308,41 @@ class SplitOnlyPlain(SplitOnlyGame):
         return 0
 
 
+# ====================================================== N24: CEVS, top moves only
+class CEVSTop(ConflictEnv):
+    """CEVS with a short candidate list (N24): per operation type (add / delete /
+    split) the TOP candidates that remove the most conflicts (ties: lower
+    candidate index first). The game, its rules, costs and checks are those of
+    CEVS; only the list of moves offered is shorter. The deterministic greedy
+    move (most conflicts removed, first on ties) is always on the list, so the
+    in-game greedy plays exactly as on the full list. A learned player chooses
+    among these few moves: when to leave the greedy move is what it learns."""
+    name = "cevs_top"
+    TOP = 4
+
+    def _analyse_extra(self):
+        super()._analyse_extra()
+        self._top = None
+
+    def candidates(self) -> Candidates:
+        if self._top is not None:
+            return self._top
+        c = super().candidates()
+        keep = []
+        for k in (ADD, DEL, SPLIT):
+            idx = np.flatnonzero(c.kind == k)
+            if len(idx):
+                keep.append(idx[np.lexsort((idx, c.dconf[idx]))][:self.TOP])
+        keep = np.sort(np.concatenate(keep)) if keep else np.zeros(0, dtype=np.int64)
+        self._top = Candidates(c.kind[keep], c.a[keep], c.b[keep], c.dconf[keep], c.feat[keep], c.var[keep])
+        return self._top
+
+
 # ================================================================== registry
 PROBLEMS = {"cevs": ConflictEnv, "splitonly": SplitOnlyGame, "twoclub": TwoClubGame,
-            "twoclub_r2": TwoClubReach2, "splitonly_plain": SplitOnlyPlain}
+            "twoclub_r2": TwoClubReach2, "splitonly_plain": SplitOnlyPlain, "cevs_top": CEVSTop}
 BASELINE_NAME = {"cevs": "GHCEVS", "splitonly": "greedy clique cover", "twoclub": "2CCEDVS",
-                 "twoclub_r2": "2CCEDVS", "splitonly_plain": "greedy clique cover"}
+                 "twoclub_r2": "2CCEDVS", "splitonly_plain": "greedy clique cover", "cevs_top": "GHCEVS"}
 
 
 def base_problem(problem: str) -> str:

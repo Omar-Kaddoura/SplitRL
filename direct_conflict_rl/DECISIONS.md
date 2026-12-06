@@ -533,3 +533,13 @@ checkpoints/n23_cevs_pace/last.pt). All choices below use the train half only; t
   rollout; the greedy finish stops as soon as it cannot win, api.run_capped). Round 1 (5,415 states): held-out
   states, network move better than the base move in 7.7%, worse in 7.2%; validation 0.998 of the base cost (v1:
   0.892). Round 2 (3,387 states from games of the round-1 v2 player; 8,339 training states): held-out, better than the base move in 10.8%, worse in 5.2%; validation 0.903. v1 (0.892) stays the final network, so the test graphs were used once only (v2 was not tested). The v1 test ran with the in-game greedy best of 5 (commit 79c09a7); n24_eval.py now also plays greedy best of 10 and the 5 + 5 mix.
+
+## N25: is SplitRL useful where the greedy breaks down? (2026-12-06, user request)
+The user asks whether SplitRL helps on big dense graphs, where the in-game greedy chains additions until the budget
+rule (N24). Test only, no training, no choices: the N24 network (checkpoints/n24_api, as tested in N24) on 5 big
+dense PACE graphs, all bigger than any training graph (training: <= 120 vertices): exact059 (121 vertices, 30% of
+pairs are edges), exact064 (129, 47%), exact068 (139, 47%), exact074 (140, 57%), exact087 (160, 72%)
+(experiments/pace.py DENSE; picked by size and density before any run). Players and rules as the N24 test
+(experiments/n24_eval.py --set dense): GHCEVS, in-game greedy 1 run and best of 10, base greedy, SplitRL 1 run and
+best of 10. No ILP (too big): reference = best known. Only 5 graphs: a look, not a significance test.
+Run: scripts/n25.sh -> results/n24_dense.md, results/n25_eval.log.

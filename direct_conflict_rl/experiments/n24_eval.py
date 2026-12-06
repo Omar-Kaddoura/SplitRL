@@ -212,16 +212,16 @@ def main():
     ap.add_argument("--workers", type=int, default=13)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--summary", action="store_true")
-    ap.add_argument("--set", default="test", choices=("test", "val"),
-                    help="val: the 6 validation graphs of the train half")
+    ap.add_argument("--set", default="test", choices=("test", "val", "dense"),
+                    help="val: the 6 validation graphs of the train half; dense: the 5 big dense graphs of N25")
     ap.add_argument("--tag", default="", help="suffix of the output files")
     ap.add_argument("--delta", type=float, default=None, help="deviation margin; default: best.json next to the checkpoint")
     ap.add_argument("--bias", type=float, nargs=3, default=None, help="base player; default: best.json")
     a = ap.parse_args()
     global OUT, MD, TITLE
     TITLE = a.title
-    if a.set == "val" or a.tag:
-        tag = a.tag or "val"
+    if a.set != "test" or a.tag:
+        tag = a.tag or a.set
         OUT = ROOT / "results" / f"n24_{tag}.csv"
         MD = ROOT / "results" / f"n24_{tag}.md"
     if a.summary:
@@ -235,6 +235,9 @@ def main():
     if a.set == "val":
         from experiments.pace import n24_split
         graphs = [(nm, f, G) for nm, f, G in n24_split()[1] if not make_game("cevs", G).done]
+    elif a.set == "dense":
+        from experiments.pace import dense_graphs
+        graphs = dense_graphs()
     else:
         graphs = [(nm, f, G) for nm, f, G in real_graphs(20, 120, "test") if not make_game("cevs", G).done]
     if a.limit:

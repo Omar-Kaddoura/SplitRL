@@ -60,3 +60,15 @@ def pace_graphs(nmin, nmax, split="all"):
         fam = r["original instance"].split("/")[2].replace("_converted", "").replace("_", "-")
         out.append((r["file"].replace(".gr", ""), f"PACE {fam}", load_gr(PACE / "exact" / r["file"])))
     return out
+
+
+# N25: big dense graphs, all larger than anything SplitRL trained on (<= 120 vertices):
+# 121-160 vertices, 30-72% of all vertex pairs are edges.
+DENSE = ["exact059", "exact064", "exact068", "exact074", "exact087"]
+
+
+def dense_graphs():
+    """[(name, family, G)] of the N25 big dense graphs."""
+    out = [(nm, f, G) for nm, f, G in pace_graphs(121, 160) if nm in DENSE]
+    assert [nm for nm, _, _ in out] == DENSE, out
+    return out

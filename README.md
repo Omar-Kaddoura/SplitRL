@@ -28,6 +28,8 @@ deletions and vertex splits; a problem plug-in defines conflicts, legal operatio
 
 Requires Python 3.10+ and, for training, an NVIDIA GPU (CPU works, but slowly).
 
+Tested with: Python 3.14.4, PyTorch 2.14.1 (CUDA 12.6), NumPy 2.5.3, SciPy 1.18.1, networkx 3.7 on Ubuntu 26.04.1 LTS (WSL2), GPU NVIDIA RTX A4500.
+
 ```bash
 git clone https://github.com/Omar-Kaddoura/rl-vertex-splitting.git
 cd rl-vertex-splitting

@@ -11,15 +11,26 @@ venv/
 # Downloaded data (scripts/get_pace2021.sh)
 data/
 
-# Checkpoints: training writes many large files here. Only the final network
-# of each training stage (best.pt, plus best.json for N24) is committed.
-checkpoints/**
-!checkpoints/*/
+# Checkpoints: training writes many large files here. Only the final network of
+# each training stage of the paper is committed (listed below; see README).
+checkpoints/*
+!checkpoints/m1/
+!checkpoints/m1_splitonly_fromcevs/
+!checkpoints/m1_twoclub_fromcevs/
+!checkpoints/m2_fresh/
+!checkpoints/m2_warm/
+!checkpoints/m3_cevs/
+!checkpoints/m3_splitonly/
+!checkpoints/m3_twoclub/
+!checkpoints/n20_cevs/
+!checkpoints/n20_splitonly/
+!checkpoints/n20_twoclub/
+!checkpoints/n21_cevs/
+!checkpoints/n21_twoclub/
+!checkpoints/n24_api/
+checkpoints/*/*
 !checkpoints/*/best.pt
 !checkpoints/n24_api/best.json
-checkpoints/sets/
-checkpoints/n24_data/
-checkpoints/*smoke*/
 
 # Results: everything except tables (.csv), logs (.log) and summaries (.md)
 results/*

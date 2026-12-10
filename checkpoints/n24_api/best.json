@@ -1,0 +1,1 @@
+{"ckpt": "e10", "delta": 0.0, "bias": [0.1, 0.0, 0.0], "val_score": 0.8919, "val_total": 3828, "base_total": 4408, "base_best5_total": 4277, "greedy_total": 7667}

@@ -1,4 +1,4 @@
-# Shared repository ignores
+# OS / editor / Python
 .DS_Store
 __pycache__/
 *.pyc
@@ -8,18 +8,29 @@ venv/
 .idea/
 .vscode/
 
-# New-project generated artifacts
-direct_conflict_rl/results/*
-!direct_conflict_rl/results/.gitkeep
-!direct_conflict_rl/results/*.csv
-!direct_conflict_rl/results/*.log
-direct_conflict_rl/checkpoints/
-direct_conflict_rl/runs/
-*.pt
+# Downloaded data (scripts/get_pace2021.sh)
+data/
 
-# Licensed papers and third-party material - keep local only
-Exam_Papers/*.pdf
-framwork/CSC689_*.pdf
-ghcevs_improvement/docs/examples/
-ghcevs_improvement/docs/presentation/claude_design_package/reference/
-ghcevs_improvement/docs/presentation/claude_design_package.zip
+# Checkpoints: training writes many large files here. Only the final network
+# of each training stage (best.pt, plus best.json for N24) is committed.
+checkpoints/**
+!checkpoints/*/
+!checkpoints/*/best.pt
+!checkpoints/n24_api/best.json
+checkpoints/sets/
+checkpoints/n24_data/
+checkpoints/*smoke*/
+
+# Results: everything except tables (.csv), logs (.log) and summaries (.md)
+results/*
+!results/*.csv
+!results/*.log
+!results/*.md
+!results/.gitkeep
+runs/
+
+# Paper: only the LaTeX source and the PDF are tracked
+paper/*
+!paper/README.md
+!paper/main_TNNLS_revised.tex
+!paper/SplitRL_TNNLS_revised.pdf

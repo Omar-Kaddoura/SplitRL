@@ -1,4 +1,0 @@
-# The learned player (checkpoint M1 on), on top of requirements.txt.
-# On the GPU PC (WSL): python3 -m pip install torch --index-url https://download.pytorch.org/whl/cu124
-# check: python3 -c "import torch; print(torch.cuda.is_available())"   -> True
-torch>=2.3

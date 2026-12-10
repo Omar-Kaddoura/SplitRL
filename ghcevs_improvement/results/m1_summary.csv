@@ -1,4 +1,0 @@
-player,gap_pct,optimum_pct,steps_to_opt,env_steps,minutes
-random,29.082,11.7,35.7,625200,30.0
-greedy,1.178,86.7,18.32,625200,30.0
-learned,0.653,90.0,14.78,625200,30.0

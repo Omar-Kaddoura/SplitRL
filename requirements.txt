@@ -1,0 +1,6 @@
+# Python >= 3.10
+networkx>=3.2
+numpy>=1.26
+scipy>=1.11   # HiGHS (via scipy.optimize.milp) for the exact ILP solvers
+torch>=2.3    # the learned player; for an NVIDIA GPU install the CUDA build, e.g.
+              #   pip install torch --index-url https://download.pytorch.org/whl/cu124

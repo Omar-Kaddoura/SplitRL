@@ -1,4 +1,0 @@
-source,family,n,seed,m,density,ghcevs,ls_1s,ls_10s,ls_60s,ls_120s,best_known,exact_status,opt,lb,lb_converged,lp_value,lb_iters,t_lb,error,t_total,peak_mem_mb
-synthetic,planted_dense,40,0,386,0.495,371,86,86,86,86,86,too many candidate clusters,,0,False,86.0,13,900.0,,1276.3,642
-synthetic,planted_dense,40,1,353,0.453,338,88,88,88,88,88,too many candidate clusters,,0,False,87.99,16,900.0,,1312.6,374
-synthetic,planted_dense,40,2,367,0.471,368,79,79,79,79,79,too many candidate clusters,,0,False,79.0,16,900.0,,1272.3,489

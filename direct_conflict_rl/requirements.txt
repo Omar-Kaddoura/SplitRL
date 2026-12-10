@@ -1,4 +1,0 @@
-networkx>=3.2
-numpy>=1.26
-scipy>=1.11   # exact solver (cover ILP) only
-# torch is added at checkpoint M1 (the learned player)

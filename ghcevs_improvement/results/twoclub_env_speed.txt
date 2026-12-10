@@ -1,8 +1,0 @@
-problem twoclub
-graph                 n  steps  ms/step random  ms/step greedy  start k  best k (greedy)
-er30                 40     80            47.8            28.6       92               58
-er30                 60    120           148.0           102.7       86               58
-er30                100    200           582.7           352.1       33               18
-planted_dense        40     80            26.1            16.9       10               10
-planted_dense        60    120            66.5            62.2        0                0
-planted_dense       100    200           799.7           750.9      512              356

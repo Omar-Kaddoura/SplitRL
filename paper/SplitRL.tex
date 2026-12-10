@@ -1,6 +1,6 @@
   % SplitRL paper, target: IEEE Transactions on Neural Networks and Learning Systems (TNNLS).
   % One file: the reference list below is written out to refs.bib when compiled.
-  % Overleaf: upload main.tex alone and compile. Locally: pdflatex main && bibtex main && pdflatex main && pdflatex main
+  % Overleaf: upload SplitRL.tex alone and compile. Locally: pdflatex SplitRL && bibtex SplitRL && pdflatex SplitRL && pdflatex SplitRL
   \begin{filecontents*}[overwrite]{refs.bib}
   % Reference metadata and exact-version DOI matching checked on 2026-12-10.
   % IEEEtran.bst does not print the doi field, so each DOI is also given as a clickable note.
@@ -810,7 +810,7 @@
   edge additions until it costs more than deleting every edge, SplitRL needs
   55\% fewer operations than the best of them.
   The code, configurations, trained networks and the logs of every run
-  reported here are available at \url{https://github.com/Omar-Kaddoura/rl-vertex-splitting}.
+  reported here are available at \url{https://github.com/Omar-Kaddoura/SplitRL}.
 
   The rest of the paper is organized as follows. Section~\ref{sec:related}
   reviews related work. Section~\ref{sec:problems} defines the three problems,
@@ -1491,7 +1491,7 @@
   matrix after every step. On the real graphs every game ran as a separate job
   on one CPU core, and times are per game on one core; on the synthetic graphs
   times are wall-clock seconds per graph of the batched evaluation.
-  The repository \url{https://github.com/Omar-Kaddoura/rl-vertex-splitting} gives the command, configuration and result files
+  The repository \url{https://github.com/Omar-Kaddoura/SplitRL} gives the command, configuration and result files
   behind every table and figure.
 
   % ======================================================================

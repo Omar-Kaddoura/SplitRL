@@ -43,5 +43,5 @@ runs/
 # Paper: only the LaTeX source and the PDF are tracked
 paper/*
 !paper/README.md
-!paper/main_TNNLS_revised.tex
-!paper/SplitRL_TNNLS_revised.pdf
+!paper/SplitRL.tex
+!paper/SplitRL.pdf

@@ -31,8 +31,8 @@ Requires Python 3.10+ and, for training, an NVIDIA GPU (CPU works, but slowly).
 Tested with: Python 3.14.4, PyTorch 2.14.1 (CUDA 12.6), NumPy 2.5.3, SciPy 1.18.1, networkx 3.7 on Ubuntu 26.04.1 LTS (WSL2), GPU NVIDIA RTX A4500.
 
 ```bash
-git clone https://github.com/Omar-Kaddoura/rl-vertex-splitting.git
-cd rl-vertex-splitting
+git clone https://github.com/Omar-Kaddoura/SplitRL.git
+cd SplitRL
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # for CUDA: pip install torch --index-url https://download.pytorch.org/whl/cu124
 bash scripts/get_pace2021.sh             # PACE 2021 real graphs (pinned commit, ~13 MB) -> data/pace2021/
@@ -159,6 +159,6 @@ and training are time-bounded, so a rerun gives networks of similar, not identic
   title  = {{SplitRL}: Deep Graph Reinforcement Learning for Overlapping Clustering by Vertex Splitting},
   note   = {Manuscript},
   year   = {2026},
-  url    = {https://github.com/Omar-Kaddoura/rl-vertex-splitting}
+  url    = {https://github.com/Omar-Kaddoura/SplitRL}
 }
 ```
